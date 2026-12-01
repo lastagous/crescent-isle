@@ -47,6 +47,17 @@ def events_enemy_only(view, code, start, end, **kw):
 
 build.events = events_enemy_only
 
+# フォークタワーは 1 つの戦闘が 1 ボス戦。複数体のボス（星頭の三人組など）を別々に区切らないよう、戦闘全体を 1 つにする
+NAMES = {"2062": "デモンズ・タブレット", "2063": "星頭の三人組", "2065": "マーブルドラゴン", "2066": "マギタウロス",
+         "2075": "ツーヘッド・エイビス", "2076": "ソードダンサー", "2077": "ネクロフォビア", "2078": "インデックス"}
+NAME = NAMES[enc]
+build.boss_windows = lambda code, fight, enemies: ([NAME], [(NAME, fight["start_time"], fight["end_time"])])
+if base:  # 基準の挑戦の json のキーもこの名前にそろえる
+    import json
+    spec = next(iter(json.load(open(base, encoding="utf-8")).values()))
+    base = os.path.join(os.path.dirname(os.path.abspath(out)), f"_base_{enc}.json")
+    json.dump({NAME: spec}, open(base, "w", encoding="utf-8"), ensure_ascii=False)
+
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 sys.argv = [build.__file__, enc, out, count] + ([base] if base else [])
 build.main()
