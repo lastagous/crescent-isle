@@ -1,4 +1,5 @@
 <script>
+  import { palette } from '../../styles/palette.mjs';
   /** @type {{ title: string; badge?: string; badgeColor?: string; content: string; icon?: string }[]} */
   export let items = [];
   export let allowMultiple = false;
@@ -30,7 +31,7 @@
           {#if item.badge}
             <span
               class="item-badge"
-              style="--badge-color: {item.badgeColor ?? '#2dd4bf'}"
+              style="--badge-color: {item.badgeColor ?? palette.teal.DEFAULT}"
             >{item.badge}</span>
           {/if}
         </span>
@@ -60,12 +61,12 @@
   .accordion { display: flex; flex-direction: column; gap: 0.5rem; }
 
   .accordion-item {
-    border: 1px solid rgba(30, 48, 80, 0.8);
+    border: 1px solid theme('colors.night.line / 80%');
     border-radius: 0.625rem;
     overflow: hidden;
     transition: border-color 0.2s;
   }
-  .accordion-item.is-open { border-color: rgba(45, 212, 191, 0.35); }
+  .accordion-item.is-open { border-color: theme('colors.teal.DEFAULT / 35%'); }
 
   .accordion-header {
     display: flex;
@@ -73,15 +74,15 @@
     justify-content: space-between;
     width: 100%;
     padding: 0.875rem 1.125rem;
-    background: #111828;
+    background: theme('colors.night.100');
     border: none;
-    color: #c8d8f0;
+    color: theme('colors.moon.DEFAULT');
     cursor: pointer;
     text-align: left;
     transition: background 0.2s;
   }
-  .accordion-header:hover { background: #1a2540; }
-  .is-open .accordion-header { background: #1a2540; }
+  .accordion-header:hover { background: theme('colors.night.200'); }
+  .is-open .accordion-header { background: theme('colors.night.200'); }
 
   .header-left {
     display: flex;
@@ -105,25 +106,25 @@
   .chevron {
     width: 1rem;
     height: 1rem;
-    color: #6b8aad;
+    color: theme('colors.moon.faint');
     flex-shrink: 0;
     transition: transform 0.3s ease, color 0.2s;
   }
-  .chevron.rotated { transform: rotate(180deg); color: #2dd4bf; }
+  .chevron.rotated { transform: rotate(180deg); color: theme('colors.teal.DEFAULT'); }
 
   .accordion-body {
     padding: 1rem 1.125rem 1.25rem;
-    background: rgba(10, 20, 37, 0.6);
+    background: theme('colors.night.50 / 60%');
     font-size: 0.9rem;
     line-height: 1.75;
-    color: #94a3b8;
+    color: theme('colors.slate.DEFAULT');
     animation: slide-down 0.25s ease;
   }
 
   :global(.accordion-body h4) {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #c8d8f0;
+    color: theme('colors.moon.DEFAULT');
     margin: 0.75rem 0 0.35rem;
     font-family: 'Noto Sans JP', sans-serif;
   }
@@ -141,11 +142,11 @@
     content: '›';
     position: absolute;
     left: 0;
-    color: #2dd4bf;
+    color: theme('colors.teal.DEFAULT');
   }
-  :global(.accordion-body strong) { color: #e2ecff; }
-  :global(.accordion-body .warn)  { color: #f43f5e; }
-  :global(.accordion-body .tip)   { color: #2dd4bf; }
+  :global(.accordion-body strong) { color: theme('colors.moon.light'); }
+  :global(.accordion-body .warn)  { color: theme('colors.crimson.DEFAULT'); }
+  :global(.accordion-body .tip)   { color: theme('colors.teal.DEFAULT'); }
 
   @keyframes slide-down {
     from { opacity: 0; transform: translateY(-6px); }

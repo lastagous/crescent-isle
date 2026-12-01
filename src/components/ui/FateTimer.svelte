@@ -128,7 +128,7 @@
   }
 
   .title {
-    color: #6b8aad;
+    color: theme('colors.moon.faint');
     font-size: 0.72rem;
     line-height: 1.3;
   }
@@ -152,15 +152,15 @@
     text-align: center;
   }
   .btn.north {
-    border-color: #60a5fa66;
-    color: #93c5fd;
+    border-color: theme('colors.blue.400 / 40%');
+    color: theme('colors.blue.300');
   }
-  .btn.north:hover { background: rgba(96,165,250,0.15); border-color: #60a5fa; }
+  .btn.north:hover { background: theme('colors.blue.400 / 15%'); border-color: theme('colors.blue.400'); }
   .btn.south {
-    border-color: #fb923c66;
-    color: #fdba74;
+    border-color: theme('colors.orange.400 / 40%');
+    color: theme('colors.orange.300');
   }
-  .btn.south:hover { background: rgba(249,115,22,0.15); border-color: #fb923c; }
+  .btn.south:hover { background: theme('colors.orange.500 / 15%'); border-color: theme('colors.orange.400'); }
   .info {
     display: flex;
     flex-direction: column;
@@ -173,8 +173,8 @@
     gap: 0.35rem;
     min-width: 0;
   }
-  .label { color: #6b8aad; font-size: 0.7rem; white-space: nowrap; flex-shrink: 0; }
-  .val   { color: #c8d8f0; display: flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; min-width: 0; flex-wrap: wrap; }
+  .label { color: theme('colors.moon.faint'); font-size: 0.7rem; white-space: nowrap; flex-shrink: 0; }
+  .val   { color: theme('colors.moon.DEFAULT'); display: flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; min-width: 0; flex-wrap: wrap; }
 
   .side {
     display: inline-block;
@@ -184,8 +184,8 @@
     font-weight: 700;
     flex-shrink: 0;
   }
-  .side-north { background: rgba(96,165,250,0.15); color: #93c5fd; border: 1px solid #60a5fa44; }
-  .side-south { background: rgba(249,115,22,0.15);  color: #fdba74;  border: 1px solid #fb923c44; }
+  .side-north { background: theme('colors.blue.400 / 15%'); color: theme('colors.blue.300'); border: 1px solid theme('colors.blue.400 / 27%'); }
+  .side-south { background: theme('colors.orange.500 / 15%');  color: theme('colors.orange.300');  border: 1px solid theme('colors.orange.400 / 27%'); }
 
   .countdown {
     position: relative;
@@ -196,8 +196,8 @@
     justify-content: center;
     gap: 0.15rem;
     padding: 0.5rem;
-    background: rgba(45,212,191,0.08);
-    border: 1px solid rgba(45,212,191,0.25);
+    background: theme('colors.teal.DEFAULT / 8%');
+    border: 1px solid theme('colors.teal.DEFAULT / 25%');
     border-radius: 0.5rem;
     min-height: 0;
   }
@@ -208,7 +208,7 @@
     right: 0.35rem;
     background: transparent;
     border: none;
-    color: #3d5166;
+    color: theme('colors.moon.ghost');
     cursor: pointer;
     font-size: 1rem;
     line-height: 1;
@@ -216,32 +216,32 @@
     border-radius: 0.2rem;
     transition: color 0.15s;
   }
-  .btn-reset:hover { color: #f87171; }
+  .btn-reset:hover { color: theme('colors.red.400'); }
   .countdown.overdue {
-    background: rgba(248,113,113,0.08);
-    border-color: rgba(248,113,113,0.35);
+    background: theme('colors.red.400 / 8%');
+    border-color: theme('colors.red.400 / 35%');
   }
-  .placeholder { color: #3d5166; font-variant-numeric: tabular-nums; }
-  .cd-prefix { color: #6b8aad; font-size: 0.7rem; }
+  .placeholder { color: theme('colors.moon.ghost'); font-variant-numeric: tabular-nums; }
+  .cd-prefix { color: theme('colors.moon.faint'); font-size: 0.7rem; }
   .cd-time {
     font-size: 1.2rem;
     font-weight: 700;
-    color: #5eead4;
+    color: theme('colors.teal.glow');
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
   }
-  .countdown.overdue .cd-time { color: #f87171; }
+  .countdown.overdue .cd-time { color: theme('colors.red.400'); }
 
   .tip {
     display: flex;
     align-items: flex-start;
     gap: 0.3rem;
     font-size: 0.68rem;
-    color: #6b8aad;
+    color: theme('colors.moon.faint');
     line-height: 1.4;
     flex-shrink: 0;
   }
   .tip-icon { flex-shrink: 0; }
-  .tip-link { color: #5eead4; text-decoration: none; }
+  .tip-link { color: theme('colors.teal.glow'); text-decoration: none; }
   .tip-link:hover { text-decoration: underline; }
 </style>

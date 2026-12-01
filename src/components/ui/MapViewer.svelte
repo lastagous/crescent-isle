@@ -1,5 +1,6 @@
 <script>
   import { onDestroy } from 'svelte';
+  import { palette, tw } from '../../styles/palette.mjs';
   import FateTimer from './FateTimer.svelte';
 
   /** @type {{ id: string; x: number; y: number; label: string; type: 'chest'|'copper'|'pot'|'carrot'|'aetheryte'|'fate'|'fate_pot'|'ce'|'ce_multi'|'record'; desc?: string }[]} */
@@ -17,16 +18,16 @@
   export let zones = [];
 
   const ICONS = {
-    chest:     { icon: '/crescent-isle/icons/chest.png',     color: '#60a5fa', label: '銀箱' },
-    copper:    { icon: '/crescent-isle/icons/copper.png',    color: '#f87171', label: '銅箱' },
-    pot:       { icon: '/crescent-isle/icons/pot.png',       color: '#2dd4bf', label: 'マジックポット' },
-    carrot:    { icon: '/crescent-isle/icons/carrot.png',    color: '#f97316', label: 'にんじん' },
-    aetheryte: { icon: '/crescent-isle/icons/aetheryte.png', color: '#a78bfa', label: 'エーテライト' },
-    fate:      { icon: '/crescent-isle/icons/060722.png',    color: '#4ade80', label: '通常FATE' },
-    fate_pot:  { icon: '/crescent-isle/icons/060958.png',    color: '#fbbf24', label: 'ポットFATE' },
-    ce:        { icon: '/crescent-isle/icons/063909.png',    color: '#f43f5e', label: 'CE' },
-    ce_multi:  { icon: '/crescent-isle/icons/063911.png',    color: '#f43f5e', label: 'CE（複数・内部用）' },
-    record:    { icon: '/crescent-isle/icons/060442.png',    color: '#34d399', label: '探査記録', size: 48 },
+    chest:     { icon: '/crescent-isle/icons/chest.png',     color: tw.blue[400], label: '銀箱' },
+    copper:    { icon: '/crescent-isle/icons/copper.png',    color: tw.red[400], label: '銅箱' },
+    pot:       { icon: '/crescent-isle/icons/pot.png',       color: palette.teal.DEFAULT, label: 'マジックポット' },
+    carrot:    { icon: '/crescent-isle/icons/carrot.png',    color: tw.orange[500], label: 'にんじん' },
+    aetheryte: { icon: '/crescent-isle/icons/aetheryte.png', color: tw.violet[400], label: 'エーテライト' },
+    fate:      { icon: '/crescent-isle/icons/060722.png',    color: tw.green[400], label: '通常FATE' },
+    fate_pot:  { icon: '/crescent-isle/icons/060958.png',    color: palette.gold.DEFAULT, label: 'ポットFATE' },
+    ce:        { icon: '/crescent-isle/icons/063909.png',    color: palette.crimson.DEFAULT, label: 'CE' },
+    ce_multi:  { icon: '/crescent-isle/icons/063911.png',    color: palette.crimson.DEFAULT, label: 'CE（複数・内部用）' },
+    record:    { icon: '/crescent-isle/icons/060442.png',    color: tw.emerald[400], label: '探査記録', size: 48 },
   };
 
   // ce_multi はフィルター上 ce と同一扱い
@@ -206,10 +207,10 @@
       >
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(45,212,191,0.08)" stroke-width="1"/>
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke={palette.teal.DEFAULT} stroke-opacity="0.08" stroke-width="1"/>
           </pattern>
           <filter id="glow-idle" x="-60%" y="-60%" width="220%" height="220%">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ffffff" flood-opacity="0.6"/>
+            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color={tw.white} flood-opacity="0.6"/>
           </filter>
           {#each Object.entries(ICONS) as [type, info]}
             <filter id="glow-{type}" x="-60%" y="-60%" width="220%" height="220%">
@@ -217,7 +218,7 @@
             </filter>
           {/each}
         </defs>
-        <rect width={mapWidth} height={mapHeight} fill="#0d1e35"/>
+        <rect width={mapWidth} height={mapHeight} fill={palette.night.ocean}/>
         {#if mapSrc}
           <image href={mapSrc} x="0" y="0" width={mapWidth} height={mapHeight} preserveAspectRatio="xMidYMid meet"/>
         {:else}
@@ -228,7 +229,7 @@
           <text
             x={area.x} y={area.y}
             text-anchor="middle" dominant-baseline="middle"
-            font-size="18" fill="rgba(200,216,240,0.25)"
+            font-size="18" fill={palette.moon.DEFAULT} fill-opacity="0.25"
             font-family="ui-sans-serif, system-ui, sans-serif"
             font-weight="600" letter-spacing="1" pointer-events="none"
           >{area.name}</text>
@@ -259,10 +260,10 @@
           <text
             x={lx} y={ly + 10}
             text-anchor="middle" dominant-baseline="middle"
-            font-size="13" fill="rgba(230,240,255,0.9)"
+            font-size="13" fill={palette.moon.light} fill-opacity="0.9"
             font-family="ui-sans-serif, system-ui, sans-serif"
             font-weight="700"
-            stroke="#0d1e35" stroke-width="3.5" paint-order="stroke"
+            stroke={palette.night.ocean} stroke-width="3.5" paint-order="stroke"
             pointer-events="none"
           >{zone.label}</text>
         {/each}
@@ -351,7 +352,7 @@
           </label>
         {/each}
         {#if zones.length > 0}
-          <label class="filter-item" style="--accent: #2dd4bf">
+          <label class="filter-item" style="--accent: {palette.teal.DEFAULT}">
             <input type="checkbox" checked={activeZones.size > 0} on:change={toggleAllZones}/>
             {#if zones[0]?.icon}<img src={zones[0].icon} alt="ゾーン" class="filter-icon" class:dim={activeZones.size === 0}/>{/if}
             <span class="filter-label" class:dim={activeZones.size === 0}>デミアートマ表示</span>
@@ -381,8 +382,8 @@
 
 <style>
   .map-viewer {
-    background: #0a1425;
-    border: 1px solid rgba(45,212,191,0.2);
+    background: theme('colors.night.50');
+    border: 1px solid theme('colors.teal.DEFAULT / 20%');
     border-radius: 0.75rem;
     overflow: hidden;
     display: flex;
@@ -427,25 +428,25 @@
 
   .tooltip {
     position: absolute;
-    background: #111828;
-    border: 1px solid rgba(45,212,191,0.4);
+    background: theme('colors.night.100');
+    border: 1px solid theme('colors.teal.DEFAULT / 40%');
     border-radius: 0.5rem;
     padding: 0.5rem 0.75rem;
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
     font-size: 0.82rem;
-    color: #c8d8f0;
+    color: theme('colors.moon.DEFAULT');
     pointer-events: none;
     z-index: 20;
     min-width: 140px;
     max-width: 260px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    box-shadow: 0 8px 24px theme('colors.black / 50%');
     white-space: nowrap;
   }
   .tooltip-icon  { width: 1.5rem; height: 1.5rem; flex-shrink: 0; object-fit: contain; }
-  .tooltip-label { font-weight: 600; color: #e2ecff; }
-  .tooltip-desc  { font-size: 0.76rem; color: #6b8aad; margin-top: 0.15rem; white-space: normal; }
+  .tooltip-label { font-weight: 600; color: theme('colors.moon.light'); }
+  .tooltip-desc  { font-size: 0.76rem; color: theme('colors.moon.faint'); margin-top: 0.15rem; white-space: normal; }
 
   .maximize-btn {
     position: absolute;
@@ -456,17 +457,17 @@
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    background: rgba(10, 20, 37, 0.75);
-    border: 1px solid rgba(45,212,191,0.3);
+    background: theme('colors.night.50 / 75%');
+    border: 1px solid theme('colors.teal.DEFAULT / 30%');
     border-radius: 0.375rem;
-    color: #2dd4bf;
+    color: theme('colors.teal.DEFAULT');
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
     backdrop-filter: blur(4px);
   }
   .maximize-btn:hover {
-    background: rgba(45,212,191,0.15);
-    border-color: rgba(45,212,191,0.6);
+    background: theme('colors.teal.DEFAULT / 15%');
+    border-color: theme('colors.teal.DEFAULT / 60%');
   }
   .maximize-btn .material-icons { font-size: 1.25rem; line-height: 1; }
 
@@ -478,21 +479,21 @@
     width: 1.5rem;
     height: 1.5rem;
     background: transparent;
-    border: 1px solid rgba(45,212,191,0.2);
+    border: 1px solid theme('colors.teal.DEFAULT / 20%');
     border-radius: 0.25rem;
-    color: #4a6580;
+    color: theme('colors.moon.ghost');
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
     flex-shrink: 0;
   }
-  .close-btn:hover { background: rgba(45,212,191,0.1); color: #2dd4bf; }
+  .close-btn:hover { background: theme('colors.teal.DEFAULT / 10%'); color: theme('colors.teal.DEFAULT'); }
   .close-btn .material-icons { font-size: 1rem; line-height: 1; }
 
   .filter-panel {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    border-left: 1px solid rgba(45,212,191,0.12);
+    border-left: 1px solid theme('colors.teal.DEFAULT / 12%');
     flex-shrink: 0;
     min-width: 160px;
   }
@@ -503,7 +504,7 @@
     gap: 0.35rem;
     font-size: 0.7rem;
     font-weight: 700;
-    color: #4a6580;
+    color: theme('colors.moon.ghost');
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 0.6rem;
@@ -513,20 +514,20 @@
   .hint-panel {
     margin-top: auto;
     padding: 0.75rem 1rem;
-    border-top: 1px solid rgba(45,212,191,0.08);
+    border-top: 1px solid theme('colors.teal.DEFAULT / 8%');
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
   }
-  .hint-item { font-size: 0.68rem; color: #3a5068; line-height: 1.4; }
+  .hint-item { font-size: 0.68rem; color: theme('colors.moon.ghost'); line-height: 1.4; }
   kbd {
     display: inline-block;
     padding: 0.05em 0.3em;
     font-size: 0.65rem;
     font-family: ui-monospace, monospace;
-    color: #4a6580;
-    background: rgba(45,212,191,0.06);
-    border: 1px solid rgba(45,212,191,0.15);
+    color: theme('colors.moon.ghost');
+    background: theme('colors.teal.DEFAULT / 6%');
+    border: 1px solid theme('colors.teal.DEFAULT / 15%');
     border-radius: 0.2rem;
   }
 
@@ -534,14 +535,14 @@
     .map-viewer { flex-direction: column; }
     .filter-panel {
       border-left: none;
-      border-top: 1px solid rgba(45,212,191,0.12);
+      border-top: 1px solid theme('colors.teal.DEFAULT / 12%');
       min-width: 0;
     }
     .filter-checks { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1rem; }
     .timer-wrap { flex: none; }
     .map-viewer.fullscreen { flex-direction: row; }
     .map-viewer.fullscreen .filter-panel {
-      border-left: 1px solid rgba(45,212,191,0.12);
+      border-left: 1px solid theme('colors.teal.DEFAULT / 12%');
       border-top: none;
       min-width: 160px;
     }
@@ -561,13 +562,13 @@
     height: 1rem;
     cursor: pointer;
     flex-shrink: 0;
-    accent-color: var(--accent, #5eead4);
+    accent-color: var(--accent, theme('colors.teal.glow'));
     margin: 0;
   }
   .filter-icon { width: 1.1rem; height: 1.1rem; object-fit: contain; flex-shrink: 0; transition: opacity 0.15s; }
-  .filter-label { font-size: 0.78rem; color: #c8d8f0; white-space: nowrap; transition: color 0.15s; }
+  .filter-label { font-size: 0.78rem; color: theme('colors.moon.DEFAULT'); white-space: nowrap; transition: color 0.15s; }
   .dim { opacity: 0.3; }
 
-  .timer-divider { border-top: 1px solid rgba(45,212,191,0.12); margin: 0; flex-shrink: 0; }
+  .timer-divider { border-top: 1px solid theme('colors.teal.DEFAULT / 12%'); margin: 0; flex-shrink: 0; }
   .timer-wrap { flex: 1; display: flex; flex-direction: column; padding: 0.75rem 1rem; min-height: 0; }
 </style>

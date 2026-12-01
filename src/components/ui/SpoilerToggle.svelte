@@ -42,7 +42,7 @@
     margin: 1.5rem 0;
     border-radius: 0.75rem;
     overflow: hidden;
-    border: 1px solid rgba(251, 191, 36, 0.2);
+    border: 1px solid theme('colors.gold.DEFAULT / 20%');
   }
 
   .spoiler-btn {
@@ -51,9 +51,9 @@
     gap: 0.5rem;
     width: 100%;
     padding: 0.875rem 1.25rem;
-    background: rgba(251, 191, 36, 0.06);
+    background: theme('colors.gold.DEFAULT / 6%');
     border: none;
-    color: #fde68a;
+    color: theme('colors.gold.pale');
     font-family: 'Noto Sans JP', sans-serif;
     font-size: 0.9rem;
     cursor: pointer;
@@ -61,8 +61,8 @@
     text-align: left;
   }
 
-  .spoiler-btn:hover { background: rgba(251, 191, 36, 0.12); }
-  .spoiler-btn.revealed { background: rgba(251, 191, 36, 0.08); }
+  .spoiler-btn:hover { background: theme('colors.gold.DEFAULT / 12%'); }
+  .spoiler-btn.revealed { background: theme('colors.gold.DEFAULT / 8%'); }
 
   .icon { font-size: 1rem; }
 
@@ -76,13 +76,13 @@
 
   .spoiler-content {
     padding: 1.25rem;
-    background: rgba(17, 24, 40, 0.5);
+    background: theme('colors.night.100 / 50%');
     animation: reveal 0.3s ease;
   }
 
   .spoiler-blur {
     padding: 1.25rem;
-    background: rgba(17, 24, 40, 0.5);
+    background: theme('colors.night.100 / 50%');
     filter: blur(6px);
     user-select: none;
     pointer-events: none;

@@ -69,7 +69,7 @@ npm run preview
 
 ## カスタマイズ
 
-- **カラーパレット** → `tailwind.config.mjs` の `colors` を変更
+- **カラーパレット** → `src/styles/palette.mjs` を変更（tailwind.config.mjs はここを読み込む）
 - **フォント** → `src/styles/global.css` の Google Fonts インポートを変更
 - **ナビゲーション** → `src/components/layout/Header.svelte` の `navItems` を更新
 - **マップデータ** → chests / fate / records ページ内のマーカー配列に座標を入力

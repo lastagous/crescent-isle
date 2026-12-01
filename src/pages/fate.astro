@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { palette, tw } from '../styles/palette.mjs';
 import MapViewer from '../components/ui/MapViewer.svelte';
 import { itemIconUrl } from '../data/items';
 
@@ -80,22 +81,22 @@ const allMarkers = [...fateMarkers, ...fatePotMarkers, ...ceMarkers, ...ceMultiM
 //   緑晶: ヒンキーパンク(178,336)、シジフォス(314,418)、水晶竜(235,427)等
 //   蒼晶: マッドマッド(166,525)、ディヒューミディファイア(254,654)等
 const zones = [
-  { id: 'realgar',       color: '#fb923c', label: '橙晶のデミアートマ', icon: '/icons/demiatma/realgar.png',
+  { id: 'realgar',       color: tw.orange[400], label: '橙晶のデミアートマ', icon: '/icons/demiatma/realgar.png',
     points: '0,0 800,0 800,210 620,240 430,295 265,370 0,220',
     labelPos: { x: 100, y: 90 } },
-  { id: 'caput_mortuum', color: '#c084fc', label: '紫晶のデミアートマ', icon: '/icons/demiatma/caput_mortuum.png',
+  { id: 'caput_mortuum', color: tw.purple[400], label: '紫晶のデミアートマ', icon: '/icons/demiatma/caput_mortuum.png',
     points: '800,210 800,550 600,550 545,390 620,240',
     labelPos: { x: 760, y: 320 } },
-  { id: 'malachite',     color: '#4ade80', label: '緑晶のデミアートマ', icon: '/icons/demiatma/malachite.png',
+  { id: 'malachite',     color: tw.green[400], label: '緑晶のデミアートマ', icon: '/icons/demiatma/malachite.png',
     points: '0,220 265,370 360,420 315,450 200,510 0,515',
     labelPos: { x: 70, y: 440 } },
-  { id: 'orpiment',      color: '#fbbf24', label: '黄晶のデミアートマ', icon: '/icons/demiatma/orpiment.png',
+  { id: 'orpiment',      color: palette.gold.DEFAULT, label: '黄晶のデミアートマ', icon: '/icons/demiatma/orpiment.png',
     points: '265,370 430,295 620,240 545,390 600,550 340,555 200,510 315,450 360,420',
     labelPos: { x: 480, y: 430 } },
-  { id: 'verdigris',     color: '#2dd4bf', label: '蒼晶のデミアートマ', icon: '/icons/demiatma/verdigris.png',
+  { id: 'verdigris',     color: palette.teal.DEFAULT, label: '蒼晶のデミアートマ', icon: '/icons/demiatma/verdigris.png',
     points: '0,515 200,510 340,555 320,800 0,800',
     labelPos: { x: 80, y: 720 } },
-  { id: 'azurite',       color: '#60a5fa', label: '青晶のデミアートマ', icon: '/icons/demiatma/azurite.png',
+  { id: 'azurite',       color: tw.blue[400], label: '青晶のデミアートマ', icon: '/icons/demiatma/azurite.png',
     points: '340,555 600,550 800,550 800,800 320,800',
     labelPos: { x: 720, y: 750 } },
 ];
@@ -250,7 +251,7 @@ const ceTable: CeRow[] = [
               <tr>
                 <td class="font-semibold">
                   <span class="job-name-cell">
-                    <img src={crestIconUrl(j.id)} alt={j.name} class="job-crest-icon" style="filter:drop-shadow(0 0 3px rgba(212,175,55,0.5))" />
+                    <img src={crestIconUrl(j.id)} alt={j.name} class="job-crest-icon crest-glow" />
                     <span class="text-moon">{j.name}</span>
                   </span>
                 </td>
@@ -322,8 +323,8 @@ const ceTable: CeRow[] = [
   /* .job-name-cell / .job-crest-icon は global.css に集約 */
 
   .fate-pot-card {
-    background: rgba(10,20,37,0.6);
-    border: 1px solid rgba(45,212,191,0.15);
+    background: theme('colors.night.50 / 60%');
+    border: 1px solid theme('colors.teal.DEFAULT / 15%');
     border-radius: 0.5rem;
     padding: 0.75rem 1rem;
   }
@@ -339,11 +340,11 @@ const ceTable: CeRow[] = [
     font-size: 0.72rem;
     font-weight: 700;
   }
-  .side-north { background: rgba(96,165,250,0.15); color: #93c5fd; border: 1px solid #60a5fa44; }
-  .side-south { background: rgba(249,115,22,0.15);  color: #fdba74;  border: 1px solid #fb923c44; }
+  .side-north { background: theme('colors.blue.400 / 15%'); color: theme('colors.blue.300'); border: 1px solid theme('colors.blue.400 / 27%'); }
+  .side-south { background: theme('colors.orange.500 / 15%');  color: theme('colors.orange.300');  border: 1px solid theme('colors.orange.400 / 27%'); }
 
   h4 {
-    color: #8aa8d0;
+    color: theme('colors.moon.dim');
     font-size: 0.78rem;
     font-weight: 700;
     margin: 0.6rem 0 0.3rem;
@@ -351,7 +352,7 @@ const ceTable: CeRow[] = [
     letter-spacing: 0.04em;
   }
   ul { padding-left: 1.2rem; margin: 0; }
-  li { color: #c8d8f0; font-size: 0.82rem; line-height: 1.65; }
-  li strong { color: #e2ecff; }
-  .tip { color: #fbbf24; font-weight: 700; }
+  li { color: theme('colors.moon.DEFAULT'); font-size: 0.82rem; line-height: 1.65; }
+  li strong { color: theme('colors.moon.light'); }
+  .tip { color: theme('colors.gold.DEFAULT'); font-weight: 700; }
 </style>

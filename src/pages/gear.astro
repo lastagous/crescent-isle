@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { palette, tw } from '../styles/palette.mjs';
 import GearFilter from '../components/ui/GearFilter.svelte';
 
 // ─── データ出典 ─────────────────────────────────────────────────────────────
@@ -60,7 +61,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'defender',
     typeName: 'ディフェンダー',
     roleLabel: 'タンク',
-    color: '#fbbf24',
+    color: palette.gold.DEFAULT,
     jobs: [...JOB_GROUPS.tank],
     mainStat: 'STR / VIT',
     pieces: [
@@ -75,7 +76,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'slayer',
     typeName: 'スレイヤー',
     roleLabel: '竜騎士 / リーパー',
-    color: '#f87171',
+    color: tw.red[400],
     jobs: ['竜騎士', 'リーパー'],
     mainStat: 'STR / VIT',
     pieces: [
@@ -90,7 +91,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'striker',
     typeName: 'ストライカー',
     roleLabel: 'モンク / 侍',
-    color: '#fb923c',
+    color: tw.orange[400],
     jobs: ['モンク', '侍'],
     mainStat: 'STR / VIT',
     pieces: [
@@ -105,7 +106,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'scout',
     typeName: 'スカウト',
     roleLabel: '忍者 / ヴァイパー',
-    color: '#a78bfa',
+    color: tw.violet[400],
     jobs: ['忍者', 'ヴァイパー'],
     mainStat: 'DEX / VIT',
     pieces: [
@@ -120,7 +121,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'ranger',
     typeName: 'レンジャー',
     roleLabel: '',
-    color: '#60a5fa',
+    color: tw.blue[400],
     jobs: [...JOB_GROUPS.ranged],
     mainStat: 'DEX / VIT',
     pieces: [
@@ -135,7 +136,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'healer',
     typeName: 'ヒーラー',
     roleLabel: '',
-    color: '#34d399',
+    color: tw.emerald[400],
     jobs: [...JOB_GROUPS.healer],
     mainStat: 'MND / VIT',
     pieces: [
@@ -150,7 +151,7 @@ const crescentNoteSets: GearSet[] = [
     id: 'caster',
     typeName: 'キャスター',
     roleLabel: '',
-    color: '#c084fc',
+    color: tw.purple[400],
     jobs: [...JOB_GROUPS.caster],
     mainStat: 'INT / VIT',
     pieces: [
@@ -167,7 +168,7 @@ const magiAccessories = [
   {
     id: 'magi-fighter',
     variant: 'ファイター系',
-    color: '#fbbf24',
+    color: palette.gold.DEFAULT,
     mainStat: 'STR / VIT',
     mainStat1Val: 317,
     mainStat2Val: 341,
@@ -184,7 +185,7 @@ const magiAccessories = [
   {
     id: 'magi-sorcerer',
     variant: 'ソーサラー系',
-    color: '#c084fc',
+    color: tw.purple[400],
     mainStat: 'MND / VIT',
     mainStat1Val: 317,
     mainStat2Val: 307,
@@ -255,7 +256,7 @@ const magiAccessories = [
               <div class="overflow-x-auto">
                 <table class="text-xs border-collapse w-full">
                   <thead>
-                    <tr class="border-b border-[var(--color-border)]">
+                    <tr class="border-b border-night-line">
                       <th class="text-left py-1.5 px-3 text-moon-dim font-normal">段階</th>
                       <th class="text-left py-1.5 px-3 text-moon-dim font-normal">素材①</th>
                       <th class="text-left py-1.5 px-3 text-moon-dim font-normal">素材②</th>
@@ -338,7 +339,7 @@ const magiAccessories = [
               <div class="overflow-x-auto">
                 <table class="w-full text-xs border-collapse">
                   <thead>
-                    <tr class="border-b border-[var(--color-border)]">
+                    <tr class="border-b border-night-line">
                       <th class="text-left py-1.5 px-2 text-moon-dim font-normal w-8">部位</th>
                       <th class="text-left py-1.5 px-2 text-moon-dim font-normal">装備名</th>
                       <th class="text-center py-1.5 px-2 text-moon-dim font-normal w-10">IL</th>
@@ -461,7 +462,7 @@ const magiAccessories = [
               <div class="overflow-x-auto">
                 <table class="w-full text-xs border-collapse">
                   <thead>
-                    <tr class="border-b border-[var(--color-border)]">
+                    <tr class="border-b border-night-line">
                       <th class="text-left py-1.5 px-2 text-moon-dim font-normal w-16">部位</th>
                       <th class="text-left py-1.5 px-2 text-moon-dim font-normal">装備名</th>
                       <th class="text-center py-1.5 px-2 text-moon-dim font-normal w-10">IL</th>
@@ -558,8 +559,8 @@ const magiAccessories = [
 }
 .job-tag-icon--active {
   opacity: 1;
-  filter: drop-shadow(0 0 3px rgba(45,212,191,0.8));
-  outline: 1px solid rgba(45,212,191,0.6);
+  filter: drop-shadow(0 0 3px theme('colors.teal.DEFAULT / 80%'));
+  outline: 1px solid theme('colors.teal.DEFAULT / 60%');
   outline-offset: 1px;
 }
 .job-tag-icon--dim {

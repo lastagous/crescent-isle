@@ -6,23 +6,13 @@
 
 /* ── Base ───────────────────────────────────────────── */
 @layer base {
-  :root {
-    --color-bg:      #0a0f1e;
-    --color-surface: #111828;
-    --color-border:  #1e3050;
-    --color-text:    #c8d8f0;
-    --color-muted:   #6b8aad;
-    --color-accent:  #2dd4bf;
-    --color-gold:    #fbbf24;
-  }
-
   html { scroll-behavior: smooth; }
 
   body {
     @apply bg-night text-moon font-body antialiased;
     background-image:
-      radial-gradient(ellipse 60% 30% at 70% 10%, rgba(45,212,191,0.04) 0%, transparent 60%),
-      radial-gradient(ellipse 80% 40% at 20% 80%, rgba(251,191,36,0.03) 0%, transparent 60%);
+      radial-gradient(ellipse 60% 30% at 70% 10%, theme('colors.teal.DEFAULT / 4%') 0%, transparent 60%),
+      radial-gradient(ellipse 80% 40% at 20% 80%, theme('colors.gold.DEFAULT / 3%') 0%, transparent 60%);
     min-height: 100vh;
   }
 
@@ -42,7 +32,7 @@
 /* ── Components ─────────────────────────────────────── */
 @layer components {
   .section-card {
-    @apply bg-night-200 border border-[var(--color-border)] rounded-xl p-6
+    @apply bg-night-200 border border-night-line rounded-xl p-6
            shadow-moon-glow backdrop-blur-sm;
   }
 
@@ -75,7 +65,7 @@
   }
 
   .btn-ghost {
-    @apply btn border border-[var(--color-border)] text-moon
+    @apply btn border border-night-line text-moon
            hover:bg-night-200 hover:border-teal/40;
   }
 
@@ -85,7 +75,7 @@
   }
 
   .divider {
-    @apply border-t border-[var(--color-border)] my-6;
+    @apply border-t border-night-line my-6;
   }
 
   .page-hero {
@@ -102,7 +92,7 @@
   }
   .data-table th {
     @apply text-left py-3 px-4 text-moon-dim font-medium uppercase tracking-wider
-           text-xs border-b border-[var(--color-border)];
+           text-xs border-b border-night-line;
   }
   .data-table td {
     @apply py-3 px-4 border-b border-night-300/50;
@@ -115,5 +105,9 @@
   }
   .job-crest-icon {
     @apply w-5 h-5 object-contain flex-shrink-0;
+  }
+  /* ジョブ紋章アイコンの金色の光（fate / story / support-jobs） */
+  .crest-glow {
+    filter: drop-shadow(0 0 3px theme('colors.gold.antique / 50%'));
   }
 }

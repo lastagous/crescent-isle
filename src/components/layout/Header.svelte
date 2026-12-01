@@ -109,7 +109,7 @@
 
   <!-- Mobile Menu -->
   {#if mobileOpen}
-    <div class="lg:hidden bg-night-100 border-t border-[var(--color-border)] px-4 py-3">
+    <div class="lg:hidden bg-night-100 border-t border-night-line px-4 py-3">
       <nav class="grid grid-cols-2 gap-1">
         {#each navItems as item}
           {#if item.href}
@@ -159,10 +159,10 @@
     background: transparent;
   }
   header.scrolled {
-    background: rgba(10, 15, 30, 0.95);
+    background: theme('colors.night.DEFAULT / 95%');
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(45, 212, 191, 0.1);
-    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    border-bottom: 1px solid theme('colors.teal.DEFAULT / 10%');
+    box-shadow: 0 4px 24px theme('colors.black / 40%');
   }
 
   /* ─── セパレーター ─── */
@@ -170,7 +170,7 @@
     display: inline-block;
     width: 1px;
     height: 1rem;
-    background: rgba(45, 212, 191, 0.25);
+    background: theme('colors.teal.DEFAULT / 25%');
     margin: 0 0.375rem;
     flex-shrink: 0;
   }
@@ -183,7 +183,7 @@
     padding: 0.375rem 0.625rem;
     border-radius: 0.5rem;
     font-size: 0.8rem;
-    color: #8aa8d0;
+    color: theme('colors.moon.dim');
     text-decoration: none;
     background: transparent;
     border: none;
@@ -191,8 +191,8 @@
     white-space: nowrap;
   }
   .nav-item:hover {
-    color: #2dd4bf;
-    background: rgba(45,212,191,0.08);
+    color: theme('colors.teal.DEFAULT');
+    background: theme('colors.teal.DEFAULT / 8%');
   }
 
   /* ─── ドロップダウン ─── */
@@ -202,11 +202,11 @@
     left: 50%;
     transform: translateX(-50%);
     min-width: 10rem;
-    background: rgba(10, 15, 30, 0.97);
-    border: 1px solid rgba(45,212,191,0.2);
+    background: theme('colors.night.DEFAULT / 97%');
+    border: 1px solid theme('colors.teal.DEFAULT / 20%');
     border-radius: 0.5rem;
     padding: 0.375rem;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    box-shadow: 0 8px 24px theme('colors.black / 50%');
     backdrop-filter: blur(12px);
     z-index: 60;
   }
@@ -217,14 +217,14 @@
     padding: 0.4rem 0.625rem;
     border-radius: 0.375rem;
     font-size: 0.75rem;
-    color: #8aa8d0;
+    color: theme('colors.moon.dim');
     text-decoration: none;
     transition: color 0.15s, background 0.15s;
     white-space: nowrap;
   }
   .dropdown-item:hover {
-    color: #c8d8f0;
-    background: rgba(255,255,255,0.06);
+    color: theme('colors.moon.DEFAULT');
+    background: theme('colors.white / 6%');
   }
 
   /* ─── ゾーンドット ─── */
@@ -235,8 +235,8 @@
     border-radius: 50%;
     flex-shrink: 0;
   }
-  .zone-south .zone-dot { background: #2dd4bf; }
-  .zone-north .zone-dot { background: #fbbf24; }
+  .zone-south .zone-dot { background: theme('colors.teal.DEFAULT'); }
+  .zone-north .zone-dot { background: theme('colors.gold.DEFAULT'); }
 
   /* ─── モバイル ─── */
   .mobile-item {
@@ -246,13 +246,13 @@
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
     font-size: 0.8rem;
-    color: #8aa8d0;
+    color: theme('colors.moon.dim');
     text-decoration: none;
     transition: color 0.15s, background 0.15s;
   }
   .mobile-item:hover {
-    color: #2dd4bf;
-    background: rgba(45,212,191,0.08);
+    color: theme('colors.teal.DEFAULT');
+    background: theme('colors.teal.DEFAULT / 8%');
   }
   .mobile-group-label {
     display: flex;
@@ -260,7 +260,7 @@
     gap: 0.5rem;
     padding: 0.4rem 0.75rem 0.2rem;
     font-size: 0.7rem;
-    color: #6b8aad;
+    color: theme('colors.moon.faint');
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 600;
@@ -272,6 +272,6 @@
     border-radius: 50%;
     flex-shrink: 0;
   }
-  .zone-south .zone-dot-sm { background: #2dd4bf; }
-  .zone-north .zone-dot-sm { background: #fbbf24; }
+  .zone-south .zone-dot-sm { background: theme('colors.teal.DEFAULT'); }
+  .zone-north .zone-dot-sm { background: theme('colors.gold.DEFAULT'); }
 </style>

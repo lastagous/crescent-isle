@@ -1,28 +1,29 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { palette, tw } from '../../styles/palette.mjs';
 
   export let base = '';
 
   // ジョブ定義
   export const ROLES = [
     {
-      role: 'タンク', color: '#fbbf24',
+      role: 'タンク', color: palette.gold.DEFAULT,
       jobs: ['ナイト', '戦士', '暗黒騎士', 'ガンブレイカー'],
     },
     {
-      role: 'ヒーラー', color: '#34d399',
+      role: 'ヒーラー', color: tw.emerald[400],
       jobs: ['白魔道士', '学者', '占星術師', '賢者'],
     },
     {
-      role: '近接DPS', color: '#f87171',
+      role: '近接DPS', color: tw.red[400],
       jobs: ['モンク', '竜騎士', '忍者', '侍', 'リーパー', 'ヴァイパー'],
     },
     {
-      role: '遠隔物理DPS', color: '#60a5fa',
+      role: '遠隔物理DPS', color: tw.blue[400],
       jobs: ['吟遊詩人', '機工士', '踊り子'],
     },
     {
-      role: 'キャスター', color: '#c084fc',
+      role: 'キャスター', color: tw.purple[400],
       jobs: ['黒魔道士', '召喚士', '赤魔道士', 'ピクトマンサー', '青魔道士'],
     },
   ];
@@ -113,16 +114,16 @@
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #7a8ea8;
+  color: theme('colors.moon.faint');
   margin-bottom: 0.6rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid theme('colors.white / 8%');
 }
 .clear-btn {
   font-size: 0.65rem;
-  color: #2dd4bf;
-  background: rgba(45,212,191,0.08);
-  border: 1px solid rgba(45,212,191,0.25);
+  color: theme('colors.teal.DEFAULT');
+  background: theme('colors.teal.DEFAULT / 8%');
+  border: 1px solid theme('colors.teal.DEFAULT / 25%');
   border-radius: 0.25rem;
   padding: 0.15rem 0.5rem;
   cursor: pointer;
@@ -159,16 +160,16 @@
   padding: 0.1rem 0.3rem;
   border-radius: 0.2rem;
   cursor: pointer;
-  color: #5a6e82;
+  color: theme('colors.moon.faint');
   transition: color 0.1s, background 0.1s;
 }
-.job-check:hover { color: #9ab0c8; }
+.job-check:hover { color: theme('colors.moon.dim'); }
 .job-check.checked {
-  color: #c8d8f0;
-  background: rgba(255,255,255,0.04);
+  color: theme('colors.moon.DEFAULT');
+  background: theme('colors.white / 4%');
 }
 .job-check input {
-  accent-color: #2dd4bf;
+  accent-color: theme('colors.teal.DEFAULT');
   width: 11px;
   height: 11px;
   flex-shrink: 0;

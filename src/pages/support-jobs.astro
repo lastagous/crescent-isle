@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { palette, tw } from '../styles/palette.mjs';
 import TableOfContents from '../components/ui/TableOfContents.svelte';
 
 // ─── データ出典 ────────────────────────────────────────────────────────────────
@@ -70,7 +71,7 @@ const groups: Group[] = [
     label: 'デフォルト',
     jobs: [
       {
-        id: 'freelancer', name: 'すっぴん', color: '#94a3b8',
+        id: 'freelancer', name: 'すっぴん', color: palette.slate.DEFAULT,
         acquire: '最初から選択可能',
         specialExp: '他のサポートジョブをマスターするごとにLvが1上がる特殊仕様。すっぴん自体のEXP稼ぎは不要。',
         exps: [], masterExp: 237200,
@@ -89,7 +90,7 @@ const groups: Group[] = [
     label: 'クエスト進行で自動入手',
     jobs: [
       {
-        id: 'knight', name: 'ナイト', color: '#fbbf24',
+        id: 'knight', name: 'ナイト', color: palette.gold.DEFAULT,
         acquire: 'クレセントアイルのクエスト進行で自動入手',
         exps: [{ lv:2,exp:400},{ lv:3,exp:2400},{ lv:4,exp:3200},{ lv:5,exp:4800},{ lv:6,exp:6000}],
         masterExp: 16800,
@@ -103,7 +104,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'monk', name: 'モンク', color: '#f87171',
+        id: 'monk', name: 'モンク', color: tw.red[400],
         acquire: 'クレセントアイルのクエスト進行で自動入手',
         exps: [{ lv:2,exp:400},{ lv:3,exp:2000},{ lv:4,exp:4000},{ lv:5,exp:4800},{ lv:6,exp:5600}],
         masterExp: 16800,
@@ -117,7 +118,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'bard', name: '吟遊詩人', color: '#f0abfc',
+        id: 'bard', name: '吟遊詩人', color: tw.fuchsia[300],
         acquire: 'クレセントアイルのクエスト進行で自動入手',
         exps: [{ lv:2,exp:400},{ lv:3,exp:4400},{ lv:4,exp:9600},{ lv:5,exp:null},{ lv:6,exp:null}],
         masterExp: 14400,
@@ -138,7 +139,7 @@ const groups: Group[] = [
     label: 'クリティカルエンカウント（CE）ドロップ',
     jobs: [
       {
-        id: 'berserker', name: 'バーサーカー', color: '#fda4af',
+        id: 'berserker', name: 'バーサーカー', color: tw.rose[300],
         acquire: 'CE「クレセント・バーサーカー」ドロップ',
         exps: [{ lv:2,exp:2400},{ lv:3,exp:12000},{ lv:4,exp:null},{ lv:5,exp:null},{ lv:6,exp:null}],
         masterExp: 14400,
@@ -149,7 +150,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'ranger', name: '狩人', color: '#6ee7b7',
+        id: 'ranger', name: '狩人', color: tw.emerald[300],
         acquire: 'CE「黒の連隊」ドロップ',
         exps: [{ lv:2,exp:400},{ lv:3,exp:2000},{ lv:4,exp:3200},{ lv:5,exp:4800},{ lv:6,exp:6400}],
         masterExp: 16800,
@@ -163,7 +164,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'oracle', name: '予言士', color: '#c4b5fd',
+        id: 'oracle', name: '予言士', color: tw.violet[300],
         acquire: 'CE「二足の獅子ランパントライオン」ドロップ',
         exps: [{ lv:2,exp:400},{ lv:3,exp:3600},{ lv:4,exp:5600},{ lv:5,exp:7200},{ lv:6,exp:null}],
         masterExp: 16800,
@@ -184,7 +185,7 @@ const groups: Group[] = [
     label: '十二都市銀貨 1,000 枚で購入',
     jobs: [
       {
-        id: 'timemage', name: '時魔道士', color: '#818cf8',
+        id: 'timemage', name: '時魔道士', color: tw.indigo[400],
         acquire: '十二都市銀貨 1,000 枚',
         exps: [{ lv:2,exp:400},{ lv:3,exp:3600},{ lv:4,exp:5600},{ lv:5,exp:7200},{ lv:6,exp:null}],
         masterExp: 16800,
@@ -197,7 +198,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'chemist', name: '薬師', color: '#34d399',
+        id: 'chemist', name: '薬師', color: tw.emerald[400],
         acquire: '十二都市銀貨 1,000 枚',
         exps: [{ lv:2,exp:400},{ lv:3,exp:5200},{ lv:4,exp:8400},{ lv:5,exp:null},{ lv:6,exp:null}],
         masterExp: 14000,
@@ -209,7 +210,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'cannoneer', name: '砲撃士', color: '#fdba74',
+        id: 'cannoneer', name: '砲撃士', color: tw.orange[300],
         acquire: '十二都市銀貨 1,000 枚',
         exps: [{ lv:2,exp:400},{ lv:3,exp:2000},{ lv:4,exp:2800},{ lv:5,exp:4000},{ lv:6,exp:5200}],
         masterExp: 14400,
@@ -223,7 +224,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'mystknight', name: '魔法剣士', color: '#67e8f9',
+        id: 'mystknight', name: '魔法剣士', color: tw.cyan[300],
         acquire: '十二都市銀貨 1,000 枚',
         patch: '7.4',
         exps: [{ lv:2,exp:400},{ lv:3,exp:4400},{ lv:4,exp:9600},{ lv:5,exp:null},{ lv:6,exp:null}],
@@ -236,7 +237,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'dancer', name: '踊り子', color: '#f9a8d4',
+        id: 'dancer', name: '踊り子', color: tw.pink[300],
         acquire: '十二都市銀貨 1,000 枚',
         patch: '7.4',
         exps: [{ lv:2,exp:400},{ lv:3,exp:6000},{ lv:4,exp:8000},{ lv:5,exp:null},{ lv:6,exp:null}],
@@ -257,7 +258,7 @@ const groups: Group[] = [
     label: '十二都市金貨 1,600 枚で購入',
     jobs: [
       {
-        id: 'geomancer', name: '風水士', color: '#86efac',
+        id: 'geomancer', name: '風水士', color: tw.green[300],
         acquire: '十二都市金貨 1,600 枚',
         exps: [{ lv:2,exp:400},{ lv:3,exp:2400},{ lv:4,exp:4800},{ lv:5,exp:6800},{ lv:6,exp:null}],
         masterExp: 14400,
@@ -270,7 +271,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'samurai', name: '侍', color: '#fca5a5',
+        id: 'samurai', name: '侍', color: tw.red[300],
         acquire: '十二都市金貨 1,600 枚',
         exps: [{ lv:2,exp:400},{ lv:3,exp:3600},{ lv:4,exp:6800},{ lv:5,exp:8400},{ lv:6,exp:null}],
         masterExp: 19200,
@@ -283,7 +284,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'thief', name: 'シーフ', color: '#94a3b8',
+        id: 'thief', name: 'シーフ', color: palette.slate.DEFAULT,
         acquire: '十二都市金貨 1,600 枚',
         exps: [{ lv:2,exp:400},{ lv:3,exp:2400},{ lv:4,exp:3200},{ lv:5,exp:4800},{ lv:6,exp:8400}],
         masterExp: 19200,
@@ -297,7 +298,7 @@ const groups: Group[] = [
         ],
       },
       {
-        id: 'gladiator', name: '剣闘士', color: '#fb923c',
+        id: 'gladiator', name: '剣闘士', color: tw.orange[400],
         acquire: '十二都市金貨 1,600 枚',
         patch: '7.4',
         exps: [{ lv:2,exp:400},{ lv:3,exp:null},{ lv:4,exp:null},{ lv:5,exp:null},{ lv:6,exp:null}],
@@ -378,7 +379,7 @@ const tocItems = [
           <div class="section-card">
             <table class="w-full text-sm border-collapse">
               <thead>
-                <tr class="border-b border-[var(--color-border)]">
+                <tr class="border-b border-night-line">
                   <th class="text-left py-2 px-3 text-moon-dim font-normal text-xs">マスター合計EXP</th>
                   <th class="text-left py-2 px-3 text-moon-dim font-normal text-xs">ジョブ</th>
                 </tr>
@@ -426,7 +427,7 @@ const tocItems = [
                       </div>
                     </div>
                     <div class="flex items-center gap-4">
-                      <img src={crestIconUrl(job.id)} alt={job.name} class="w-7 h-7 object-contain" style="filter:drop-shadow(0 0 3px rgba(212,175,55,0.5))" />
+                      <img src={crestIconUrl(job.id)} alt={job.name} class="w-7 h-7 object-contain crest-glow" />
                       <div class="text-right">
                         <div class="text-[0.65rem] text-slate uppercase tracking-wider">マスター EXP</div>
                         <div class="font-mono text-teal font-semibold text-xl">{job.masterExp.toLocaleString()}</div>
@@ -450,7 +451,7 @@ const tocItems = [
                           <col style="width:5.5rem" />
                         </colgroup>
                         <thead>
-                          <tr class="border-b border-[var(--color-border)]">
+                          <tr class="border-b border-night-line">
                             {job.exps.map(r => (
                               <th class="text-center py-1 px-3 text-moon-dim font-normal whitespace-nowrap">Lv{r.lv}</th>
                             ))}
@@ -480,7 +481,7 @@ const tocItems = [
                   <div class="overflow-x-auto">
                     <table class="w-full text-xs border-collapse">
                       <thead>
-                        <tr class="border-b border-[var(--color-border)]">
+                        <tr class="border-b border-night-line">
                           <th class="text-left py-1.5 px-2 text-moon-dim font-normal w-6">Lv</th>
                           <th class="text-left py-1.5 px-2 text-moon-dim font-normal w-36">アクション名</th>
                           <th class="text-center py-1.5 px-2 text-moon-dim font-normal w-20">キャスト</th>
