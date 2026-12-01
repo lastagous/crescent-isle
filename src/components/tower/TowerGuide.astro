@@ -27,11 +27,10 @@ interface Props {
   entryTitle: string;
   entry: EntryColumn[][];    // 2列。列ごとに複数の小見出し
   sections: TowerSection[];
-  rewards: { item: string; how: string; icon?: string }[];
-  sources: { label: string; href: string }[];
+  rewards: { item: string; total: string; how: string; icon?: string }[];  // 1周で手に入る報酬の合計
   note?: string;
 }
-const { title, lead, entryTitle, entry, sections, rewards, sources, note } = Astro.props;
+const { title, lead, entryTitle, entry, sections, rewards, note } = Astro.props;
 const HEADER = { boss: 'boss-header', trash: 'trash-header', final: 'final-header' } as const;
 const BADGE  = { boss: 'badge-boss',  trash: 'badge-trash',  final: 'badge-final' } as const;
 const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' } as const;
@@ -47,6 +46,17 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
     const [id, name] = ACTION_JOB[act];
     return `<img src="/crescent-isle/icons/support-jobs/${id}.png" alt="" class="job-icon" />${name}の「${act}」`;
   }).join('、') + '</span>');
+
+// 説明文の ((バフ・デバフ名)) を、ゲームのアイコン付きの名前にする（アイコンは FF Logs の記録とゲームデータの Status）
+const STATUS: Record<string, number[]> = {
+  '死の宣告': [215503], '沈黙': [215005], '被ダメージ上昇': [217101], '無敵': [215024], '破滅の刻印': [219861],
+  '決戦α': [214255], '決戦β': [214256], '決戦：フォーボス': [229942], '決戦：トライトン': [229940], '決戦：ネレゲイド': [229941],
+  '共鳴呪詛': [229993, 229994, 229995, 229996], 'カースドウォーター': [229938], 'アイスジェイル': [229939],
+  'トワイライトクローク': [214392, 214393], '封印されし武器：弓': [214417], '封印されし武器：ハープ': [214418],
+  '回避力アップ': [215062], 'ダメージ上昇': [217061], '闇の防勢': [229948], '魔法ダメージ上昇': [215054],
+};
+const rich = (text: string) => withJobs(text).replace(/\(\(([^)]+)\)\)/g, (_, name: string) =>
+  '<span class="status-ref">' + STATUS[name].map(id => `<img src="/crescent-isle/icons/status/${id}.png" alt="" class="status-icon" />`).join('') + name + '</span>');
 ---
 
 <div class="page-hero">
@@ -70,11 +80,11 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
                   <h3 class={`subsection-label ${i > 0 ? 'mt-4' : ''}`}>{blk.label}</h3>
                   {blk.ordered ? (
                     <ol class="space-y-1.5 text-xs text-slate leading-relaxed list-decimal list-inside">
-                      {blk.items.map(t => <li set:html={t} />)}
+                      {blk.items.map(t => <li set:html={rich(t)} />)}
                     </ol>
                   ) : (
                     <ul class="space-y-1.5 text-xs text-slate leading-relaxed">
-                      {blk.items.map(t => <li set:html={t} />)}
+                      {blk.items.map(t => <li set:html={rich(t)} />)}
                     </ul>
                   )}
                 </>
@@ -97,7 +107,7 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
             {sec.blocks?.map(b => (
               <>
                 <h4>{b.label}</h4>
-                <ul>{b.items.map(t => <li set:html={withJobs(t)} />)}</ul>
+                <ul>{b.items.map(t => <li set:html={rich(t)} />)}</ul>
               </>
             ))}
             {sec.gimmicks && (
@@ -105,7 +115,7 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
                 <h4>ギミック</h4>
                 <ul>
                   {sec.gimmicks.map(g => (
-                    <li><strong>{g.name}</strong> — <Fragment set:html={withJobs(g.text)} /></li>
+                    <li><strong>{g.name}</strong> — <Fragment set:html={rich(g.text)} /></li>
                   ))}
                 </ul>
               </>
@@ -151,7 +161,6 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
                     </tbody>
                   </table>
                 </div>
-                <p class="dmg-note">ダメージは FF Logs の上位の撃破記録から、同じ攻撃の中央値を 500 単位に丸めた軽減前の値（ひとり当たり。頭割りは合計）。装備や人数で変わります。撃破記録が終わった後の時刻は、いちばん長く続いた挑戦のものです。AA は通常攻撃で、間にほかの攻撃が無いものは1行にまとめています。種類は攻略記事に書かれているものだけ入れています。時間切れは、記事の記載か、同じ時刻で終わる全滅が複数の記録にあることで判断しています。</p>
               </div>
             )}
             {sec.refs && (
@@ -164,14 +173,15 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
       ))}
 
       <section id="rewards" class="section-card mb-8">
-        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">報酬</h2>
+        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">報酬の合計（1周）</h2>
         <div class="overflow-x-auto">
           <table class="data-table">
-            <thead><tr><th>報酬</th><th>入手</th></tr></thead>
+            <thead><tr><th>報酬</th><th class="text-right w-24">合計</th><th>内訳</th></tr></thead>
             <tbody>
               {rewards.map(r => (
                 <tr>
-                  <td class="text-moon-light text-sm">{r.icon && <img src={r.icon} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />}{r.item}</td>
+                  <td class="text-moon-light text-sm whitespace-nowrap">{r.icon && <img src={r.icon} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />}{r.item}</td>
+                  <td class="font-mono text-sm text-right text-moon whitespace-nowrap">{r.total}</td>
                   <td class="text-sm text-slate" set:html={r.how} />
                 </tr>
               ))}
@@ -179,9 +189,6 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
           </table>
         </div>
         {note && <p class="text-xs text-slate mt-4 leading-relaxed">{note}</p>}
-        <p class="text-xs text-slate mt-3 leading-relaxed">
-          出典：{sources.map((s, i) => <>{i > 0 && '、'}<a href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}
-        </p>
       </section>
 
     </div>
@@ -194,7 +201,7 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
           <div class="toc-divider"></div>
           {sections.map(sec => <a href={`#${sec.id}`} class={`toc-item ${TOC[sec.kind]}`}>{sec.badge} {sec.title}</a>)}
           <div class="toc-divider"></div>
-          <a href="#rewards" class="toc-item toc-info">報酬</a>
+          <a href="#rewards" class="toc-item toc-info">報酬の合計</a>
         </nav>
       </div>
     </aside>
@@ -276,6 +283,8 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
   /* 表は枠の高さを決めて、その中だけスクロールする。列見出しは枠の上に残す */
   .dmg-scroll { max-height: 32rem; overflow: auto; border: 1px solid theme('colors.white / 7%'); border-radius: 0.5rem; }
   .dmg-scroll thead th { position: sticky; top: 0; z-index: 1; background: theme('colors.night.100'); }
+  :global(.status-icon) { display: inline-block; height: 1.25rem; width: auto; margin: 0 0.1rem; vertical-align: middle; }
+  :global(.status-ref) { white-space: nowrap; }
   :global(.sj-ref) { color: theme('colors.moon.light'); }
   :global(.job-icon) { display: inline-block; height: 1.5rem; width: auto; margin: 0 0.15rem; vertical-align: middle; image-rendering: pixelated; }
   .boss-rewards { list-style: none; padding-left: 0 !important; }
@@ -481,5 +490,4 @@ const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: s
   .dmg-table th, .dmg-table td { padding: 0.4rem 0.5rem; }
   .dmg-enrage td { color: theme('colors.red.400'); }
   .dmg-aa td { color: theme('colors.slate.DEFAULT'); }
-  .dmg-note { font-size: 0.7rem; color: theme('colors.slate.DEFAULT'); margin-top: 0.5rem; }
 </style>
