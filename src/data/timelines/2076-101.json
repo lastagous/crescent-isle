@@ -1,0 +1,486 @@
+{
+ "ソードダンサー": {
+  "rows": [
+   {
+    "t": "0:05",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:13",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:16",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:30",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:02",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:06",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:12",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:30",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "1:39",
+    "name": "回転",
+    "kind": "",
+    "total": 92000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:42",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:51",
+    "name": "ソードダンス",
+    "kind": "全体",
+    "total": 90500,
+    "split": null,
+    "count": 7
+   },
+   {
+    "t": "1:55",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 5
+   },
+   {
+    "t": "2:13",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:22",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:45",
+    "name": "剣気衝撃",
+    "kind": "",
+    "total": 26000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:46",
+    "name": "剣気炎上",
+    "kind": "",
+    "total": 132000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:50",
+    "name": "剣気衝撃",
+    "kind": "",
+    "total": 26000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:54",
+    "name": "剣気炎上",
+    "kind": "",
+    "total": 132000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:57",
+    "name": "剣気衝撃",
+    "kind": "",
+    "total": 26000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "3:02",
+    "name": "突進",
+    "kind": "",
+    "total": 78500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:03",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:07",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:29",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:33",
+    "name": "回転",
+    "kind": "",
+    "total": 92000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:40",
+    "name": "ソードダンス",
+    "kind": "全体",
+    "total": 90500,
+    "split": null,
+    "count": 7
+   },
+   {
+    "t": "3:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:53",
+    "name": "ソードダンス",
+    "kind": "全体",
+    "total": 90500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:04",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:04",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:05",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:22",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:24",
+    "name": "旋回",
+    "kind": "",
+    "total": 99500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:26",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:32",
+    "name": "旋回",
+    "kind": "",
+    "total": 99500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:36",
+    "name": "突進",
+    "kind": "",
+    "total": 78500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:38",
+    "name": "ミスティックソード",
+    "kind": "",
+    "total": 96000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:41",
+    "name": "突進",
+    "kind": "",
+    "total": 78500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:47",
+    "name": "ミスティックソード",
+    "kind": "",
+    "total": 96000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:54",
+    "name": "突進",
+    "kind": "",
+    "total": 78500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "4:56",
+    "name": "ミスティックソード",
+    "kind": "",
+    "total": 96000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:58",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:07",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:10",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:24",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "5:36",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:40",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:41",
+    "name": "回転",
+    "kind": "",
+    "total": 92000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:45",
+    "name": "回転",
+    "kind": "",
+    "total": 92000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:49",
+    "name": "回転",
+    "kind": "",
+    "total": 92000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:54",
+    "name": "ソードダンス",
+    "kind": "全体",
+    "total": 90500,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "5:59",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:04",
+    "name": "ソードダンス",
+    "kind": "全体",
+    "total": 90500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:05",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:06",
+    "name": "ソードダンス",
+    "kind": "全体",
+    "total": 90500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:08",
+    "name": "AA",
+    "kind": "AA",
+    "total": 71000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:16",
+    "name": "ソードストーム",
+    "kind": "全体",
+    "total": 287500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:23",
+    "name": "回る剣の範囲",
+    "kind": "",
+    "total": 113000,
+    "split": null,
+    "count": 6
+   }
+  ]
+ }
+}

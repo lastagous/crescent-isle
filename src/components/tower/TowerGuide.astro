@@ -109,20 +109,21 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
                     <thead><tr><th class="w-16">時間</th><th>攻撃名</th><th class="w-24">種類</th><th class="w-28 text-right">ダメージ</th></tr></thead>
                     <tbody>
                       {sec.damage.rows.map(r => (
-                        <tr class={r.kind === '時間切れ' ? 'dmg-enrage' : ''}>
+                        <tr class={r.kind === '時間切れ' ? 'dmg-enrage' : r.kind === 'AA' ? 'dmg-aa' : ''}>
                           <td class="font-mono text-xs text-slate">{r.t}</td>
                           <td class="text-sm text-moon">{r.name}{r.count && r.count > 1 && <span class="text-xs text-slate ml-1">×{r.count}</span>}</td>
                           <td class="text-xs text-slate">{r.kind || '—'}</td>
                           <td class="font-mono text-sm text-right text-moon">
                             {r.total == null ? '—' : r.total.toLocaleString()}
                             {r.split && r.split > 1 && <span class="text-xs text-slate block">{r.split}人で頭割り</span>}
+                            {r.kind === '頭割り' && !r.split && <span class="text-xs text-slate block">ひとり当たり</span>}
                           </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <p class="dmg-note">ダメージは FF Logs の上位の撃破記録から、同じ攻撃の中央値を 500 単位に丸めた軽減前の値（ひとり当たり。頭割りは合計）。装備や人数で変わります。後半の時刻は、時間切れまで続いた記録のものです。{sec.damage.aa && `通常攻撃（AA）は表に載せていません（約 ${sec.damage.aa.toLocaleString()}）。`}</p>
+                <p class="dmg-note">ダメージは FF Logs の上位の撃破記録から、同じ攻撃の中央値を 500 単位に丸めた軽減前の値（ひとり当たり。頭割りは合計）。装備や人数で変わります。撃破記録が終わった後の時刻は、いちばん長く続いた挑戦のものです。AA は通常攻撃で、3秒以内に続いたものは1行にまとめています。種類は攻略記事に書かれているものだけ入れています。</p>
               </>
             )}
             {sec.refs && (
@@ -433,5 +434,6 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
   }
   .dmg-table td { padding-top: 0.4rem; padding-bottom: 0.4rem; }
   .dmg-enrage td { color: theme('colors.red.400'); }
+  .dmg-aa td { color: theme('colors.slate.DEFAULT'); }
   .dmg-note { font-size: 0.7rem; color: theme('colors.slate.DEFAULT'); margin-top: 0.5rem; }
 </style>

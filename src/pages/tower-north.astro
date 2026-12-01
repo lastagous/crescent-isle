@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TowerGuide from '../components/tower/TowerGuide.astro';
+import tl2078 from '../data/timelines/2078-100.json';
+import tl2077 from '../data/timelines/2077-100.json';
+import tl2076 from '../data/timelines/2076-100.json';
+import tl2075 from '../data/timelines/2075-100.json';
 import type { TowerSection, EntryColumn } from '../components/tower/TowerGuide.astro';
 import { itemIconUrl } from '../data/items';
 
@@ -26,6 +30,7 @@ const entry: EntryColumn[][] = [
 const sections: TowerSection[] = [
   {
     id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'ツーヘッド・エイビス',
+    damage: tl2075['ツーヘッド・エイビス'],
     gimmicks: [
       { name: '決戦', text: '開幕に「決戦α」か「決戦β」のデバフが付く。' },
       { name: 'ストームブレス', text: '発動地点からのノックバック。' },
@@ -42,6 +47,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss2', kind: 'boss', badge: 'Boss 2', title: 'ソードダンサー',
+    damage: tl2076['ソードダンサー'],
     gimmicks: [
       { name: 'ミスティックソード', text: 'ボスと剣が線でつながり、剣のある側に半面範囲。' },
       { name: 'サイクロソード', text: '剣の向きで範囲の形が変わる（内向きなら円、外向きならドーナツ）。' },
@@ -55,6 +61,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'ネクロフォビア',
+    damage: tl2077['ネクロフォビア'],
     blocks: [{ label: '弱点', items: ['炎・風'] }],
     gimmicks: [
       { name: '魔具連動ファイガ', text: '魔具と本体から円範囲。' },
@@ -69,6 +76,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss4', kind: 'final', badge: 'Final', title: 'インデックス',
+    damage: tl2078['インデックス'],
     gimmicks: [
       { name: '封印されし武器：よいちのゆみ', text: '外周に円範囲。弓が光るか、敵に弓のバフマークが付くことで分かる。' },
       { name: '封印されし武器：アポロンのハープ', text: 'ボス中心に円範囲。竪琴が光るか、敵に竪琴のバフマークが付くことで分かる。' },

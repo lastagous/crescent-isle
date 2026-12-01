@@ -2,12 +2,44 @@
  "デモンズ・タブレット": {
   "rows": [
    {
+    "t": "0:05",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 1
+   },
+   {
     "t": "0:11",
     "name": "デモンズダーラ",
     "kind": "全体",
     "total": 187000,
     "split": null,
     "count": 1
+   },
+   {
+    "t": "0:13",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:29",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:42",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
    },
    {
     "t": "0:54",
@@ -18,11 +50,27 @@
     "count": 1
    },
    {
+    "t": "0:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
+   },
+   {
     "t": "1:10",
     "name": "落着",
     "kind": "頭割り",
     "total": 391500,
     "split": 4,
+    "count": 1
+   },
+   {
+    "t": "1:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
     "count": 1
    },
    {
@@ -34,12 +82,36 @@
     "count": 1
    },
    {
-    "t": "1:44",
+    "t": "1:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:19",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:45",
     "name": "グリフストリーム",
     "kind": "",
     "total": 87500,
     "split": null,
     "count": 6
+   },
+   {
+    "t": "1:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
    },
    {
     "t": "2:12",
@@ -50,11 +122,51 @@
     "count": 2
    },
    {
+    "t": "2:16",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:55",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:11",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 20
+   },
+   {
+    "t": "4:02",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 1
+   },
+   {
     "t": "4:14",
     "name": "落着",
     "kind": "頭割り",
     "total": 391500,
     "split": 4,
+    "count": 1
+   },
+   {
+    "t": "4:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
     "count": 1
    },
    {
@@ -74,6 +186,22 @@
     "count": 1
    },
    {
+    "t": "4:30",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:06",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
+   },
+   {
     "t": "5:20",
     "name": "落着",
     "kind": "頭割り",
@@ -90,12 +218,28 @@
     "count": 2
    },
    {
+    "t": "5:31",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 1
+   },
+   {
     "t": "5:34",
     "name": "デモンズコメテオ",
     "kind": "頭割り",
     "total": 357500,
     "split": 4,
     "count": 1
+   },
+   {
+    "t": "5:34",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 3
    },
    {
     "t": "5:50",
@@ -106,12 +250,28 @@
     "count": 1
    },
    {
+    "t": "5:53",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
+   },
+   {
     "t": "6:04",
     "name": "グリフマギア",
     "kind": "タンク強",
     "total": 734500,
     "split": null,
     "count": 1
+   },
+   {
+    "t": "6:08",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 2
    },
    {
     "t": "6:16",
@@ -122,6 +282,14 @@
     "count": 1
    },
    {
+    "t": "6:19",
+    "name": "AA",
+    "kind": "AA",
+    "total": 57000,
+    "split": null,
+    "count": 4
+   },
+   {
     "t": "6:38",
     "name": "マギ・アポカリプス",
     "kind": "時間切れ",
@@ -129,7 +297,6 @@
     "split": null,
     "count": 1
    }
-  ],
-  "aa": 57000
+  ]
  }
 }

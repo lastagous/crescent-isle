@@ -1,0 +1,246 @@
+{
+ "星頭の三人組": {
+  "rows": [
+   {
+    "t": "0:04",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "0:17",
+    "name": "決戦",
+    "kind": "",
+    "total": 111000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "0:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:27",
+    "name": "切り裂き",
+    "kind": "タンク強",
+    "total": 787500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:28",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "0:56",
+    "name": "毒々パラダイス",
+    "kind": "全体",
+    "total": 102000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:11",
+    "name": "毒だるま飛ばし",
+    "kind": "",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:17",
+    "name": "毒だるま飛ばし",
+    "kind": "",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:22",
+    "name": "毒だるま飛ばし",
+    "kind": "",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:28",
+    "name": "毒だるま飛ばし",
+    "kind": "",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:38",
+    "name": "毒素爆散",
+    "kind": "",
+    "total": 205000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:52",
+    "name": "リベンジファイガ",
+    "kind": "",
+    "total": 99500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:52",
+    "name": "リベンジブリザガ",
+    "kind": "",
+    "total": 107500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:59",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:10",
+    "name": "デルタアタック",
+    "kind": "全体",
+    "total": 160500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:13",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:22",
+    "name": "重火砲",
+    "kind": "頭割り",
+    "total": 97000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:24",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:51",
+    "name": "豪雪球",
+    "kind": "",
+    "total": 163500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "3:02",
+    "name": "アイスインパクト",
+    "kind": "",
+    "total": 25000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:04",
+    "name": "跳ね飛び豪雪球",
+    "kind": "",
+    "total": 168000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:36",
+    "name": "リベンジバイオガ",
+    "kind": "",
+    "total": 96500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:36",
+    "name": "リベンジファイガ",
+    "kind": "",
+    "total": 99500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:44",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "3:54",
+    "name": "デルタアタック",
+    "kind": "全体",
+    "total": 160500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "3:58",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 5
+   },
+   {
+    "t": "4:06",
+    "name": "切り裂き",
+    "kind": "タンク強",
+    "total": 787500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:07",
+    "name": "重火砲",
+    "kind": "頭割り",
+    "total": 97000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:10",
+    "name": "AA",
+    "kind": "AA",
+    "total": 61500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "7:01",
+    "name": "融合爆発",
+    "kind": "時間切れ",
+    "total": null,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

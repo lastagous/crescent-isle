@@ -1,0 +1,606 @@
+{
+ "インデックス": {
+  "rows": [
+   {
+    "t": "0:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "0:13",
+    "name": "フレア",
+    "kind": "全体",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "0:32",
+    "name": "あいのうた",
+    "kind": "",
+    "total": 130000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:42",
+    "name": "あいのうた",
+    "kind": "",
+    "total": 130000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:43",
+    "name": "ねらう",
+    "kind": "",
+    "total": 117000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:54",
+    "name": "ねらう",
+    "kind": "",
+    "total": 117000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:54",
+    "name": "あいのうた",
+    "kind": "",
+    "total": 130000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:05",
+    "name": "あいのうた",
+    "kind": "",
+    "total": 130000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:05",
+    "name": "ねらう",
+    "kind": "",
+    "total": 117000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:15",
+    "name": "フレア",
+    "kind": "全体",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:17",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:27",
+    "name": "元素制御",
+    "kind": "",
+    "total": 141000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:30",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:36",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "1:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:05",
+    "name": "ブリザジャ",
+    "kind": "",
+    "total": 136500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:06",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:19",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:28",
+    "name": "元素統合",
+    "kind": "全体",
+    "total": 145000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:28",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:32",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:41",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:47",
+    "name": "衝撃波",
+    "kind": "",
+    "total": 63500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:48",
+    "name": "あいのうた",
+    "kind": "",
+    "total": 130000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:52",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:58",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "3:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:16",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:33",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:39",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "4:08",
+    "name": "フレア",
+    "kind": "全体",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:12",
+    "name": "フレア",
+    "kind": "全体",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:14",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "4:25",
+    "name": "元素制御",
+    "kind": "",
+    "total": 141000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:27",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:33",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "5:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "5:14",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 5
+   },
+   {
+    "t": "5:39",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:39",
+    "name": "元素統合",
+    "kind": "全体",
+    "total": 145000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:42",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:58",
+    "name": "衝撃波",
+    "kind": "",
+    "total": 63500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:03",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "6:22",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:27",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:37",
+    "name": "全知の爆炎",
+    "kind": "",
+    "total": 84000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:38",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "6:50",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:54",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "7:19",
+    "name": "フレア",
+    "kind": "全体",
+    "total": 95500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "7:25",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "7:36",
+    "name": "元素制御",
+    "kind": "",
+    "total": 141000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:38",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:44",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "8:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 5
+   },
+   {
+    "t": "8:30",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 5
+   },
+   {
+    "t": "8:49",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "8:50",
+    "name": "元素統合",
+    "kind": "全体",
+    "total": 145000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "8:52",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "9:02",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "9:09",
+    "name": "衝撃波",
+    "kind": "",
+    "total": 63500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "9:14",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "9:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "9:33",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "9:38",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "9:55",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "10:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "10:30",
+    "name": "フレア",
+    "kind": "全体",
+    "total": 95500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "10:35",
+    "name": "AA",
+    "kind": "AA",
+    "total": 7500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "10:47",
+    "name": "元素制御",
+    "kind": "",
+    "total": 141000,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

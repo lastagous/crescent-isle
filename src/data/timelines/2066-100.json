@@ -1,0 +1,446 @@
+{
+ "マギタウロス": {
+  "rows": [
+   {
+    "t": "0:03",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:07",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:16",
+    "name": "アンシール・オーラ",
+    "kind": "全体",
+    "total": 226000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:39",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "0:56",
+    "name": "アサシンダガー",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:04",
+    "name": "アサシンダガー",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:06",
+    "name": "クリティカルアクス",
+    "kind": "",
+    "total": 114000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:26",
+    "name": "フォークフューリー",
+    "kind": "タンク強",
+    "total": 430000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:32",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "1:49",
+    "name": "反応砲撃",
+    "kind": "",
+    "total": 2275000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:57",
+    "name": "オーラバースト",
+    "kind": "全体",
+    "total": 209500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:00",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:17",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:28",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:31",
+    "name": "マナプロ―ジョン",
+    "kind": "",
+    "total": 77000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:36",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:44",
+    "name": "クリティカルランス",
+    "kind": "",
+    "total": 123000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:44",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:49",
+    "name": "マナプロ―ジョン",
+    "kind": "",
+    "total": 77000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:53",
+    "name": "アンシール・オーラ",
+    "kind": "全体",
+    "total": 226000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:54",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "3:13",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "3:36",
+    "name": "ルイナスルーン",
+    "kind": "",
+    "total": 105500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:40",
+    "name": "ルイナスルーン",
+    "kind": "",
+    "total": 105500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:40",
+    "name": "カーヴィングルーン",
+    "kind": "",
+    "total": 109000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:40",
+    "name": "アクスオーラ",
+    "kind": "",
+    "total": 96500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:42",
+    "name": "カーヴィングルーン",
+    "kind": "",
+    "total": 109000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:42",
+    "name": "クリティカルランス",
+    "kind": "",
+    "total": 123000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:44",
+    "name": "カーヴィングルーン",
+    "kind": "",
+    "total": 109000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:48",
+    "name": "ルイナスルーン",
+    "kind": "",
+    "total": 105500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:48",
+    "name": "アクスオーラ",
+    "kind": "",
+    "total": 96500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:00",
+    "name": "フォークフューリー",
+    "kind": "タンク強",
+    "total": 430000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:06",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "4:19",
+    "name": "反応砲撃",
+    "kind": "",
+    "total": 2275000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:21",
+    "name": "反応魔光",
+    "kind": "",
+    "total": 12000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:26",
+    "name": "反応砲撃",
+    "kind": "",
+    "total": 2275000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:31",
+    "name": "オーラバースト",
+    "kind": "全体",
+    "total": 209500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:34",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:42",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:52",
+    "name": "アサシンダガー",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:53",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:56",
+    "name": "アサシンダガー",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:00",
+    "name": "アサシンダガー",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:04",
+    "name": "クリティカルアクス",
+    "kind": "",
+    "total": 114000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:07",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:19",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:23",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "6:11",
+    "name": "クリティカルアクス",
+    "kind": "",
+    "total": 114000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:20",
+    "name": "アンシール・オーラ",
+    "kind": "全体",
+    "total": 226000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:30",
+    "name": "フォークフューリー",
+    "kind": "タンク強",
+    "total": 430000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:36",
+    "name": "AA",
+    "kind": "AA",
+    "total": 62500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:51",
+    "name": "反応砲撃",
+    "kind": "",
+    "total": 2275000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "7:01",
+    "name": "ホーリー",
+    "kind": "全体",
+    "total": 229500,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

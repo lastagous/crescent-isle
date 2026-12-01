@@ -1,0 +1,582 @@
+{
+ "ネクロフォビア": {
+  "rows": [
+   {
+    "t": "0:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:12",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:14",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:16",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "0:52",
+    "name": "魔具連動ファイガ",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:00",
+    "name": "エンシェントブリザガ",
+    "kind": "",
+    "total": 84500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:18",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:22",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "1:32",
+    "name": "デスリーレイ",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:32",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:40",
+    "name": "デスリーレイ",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:41",
+    "name": "真空波",
+    "kind": "",
+    "total": 93000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:43",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:51",
+    "name": "コープスマングラー",
+    "kind": "タンク強",
+    "total": 830500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:54",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:44",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:51",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:55",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:55",
+    "name": "エンシェントサンダガ",
+    "kind": "",
+    "total": 99000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:01",
+    "name": "真空波",
+    "kind": "",
+    "total": 93000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:04",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:12",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:14",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:16",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "3:26",
+    "name": "ファータイルグラウンド",
+    "kind": "全体",
+    "total": 213000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:02",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:02",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:08",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:08",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:14",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:14",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:14",
+    "name": "エンシェントブリザガ",
+    "kind": "",
+    "total": 84500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:20",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:20",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:26",
+    "name": "エンシェントファイガ",
+    "kind": "",
+    "total": 96500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:26",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:26",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:32",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:38",
+    "name": "エンシェントブリザガ",
+    "kind": "",
+    "total": 84500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:38",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:38",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:44",
+    "name": "ソーイングパニック",
+    "kind": "",
+    "total": 27500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:44",
+    "name": "ソーイングドレッド",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:51",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "4:54",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:55",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:57",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:57",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "5:06",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:06",
+    "name": "デスリーレイ",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:08",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:14",
+    "name": "真空波",
+    "kind": "",
+    "total": 93000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:16",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:27",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:31",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:29",
+    "name": "ダークストリーム",
+    "kind": "",
+    "total": 86500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:38",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:46",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:46",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:47",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "6:52",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:53",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 117500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:55",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:06",
+    "name": "ニヒリティ",
+    "kind": "時間切れ",
+    "total": null,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:29",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:52",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "8:03",
+    "name": "AA",
+    "kind": "AA",
+    "total": 70500,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

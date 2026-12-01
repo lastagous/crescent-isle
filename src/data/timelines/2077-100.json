@@ -1,0 +1,398 @@
+{
+ "ネクロフォビア": {
+  "rows": [
+   {
+    "t": "0:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:12",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "0:18",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:19",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:36",
+    "name": "エンシェントファイガ",
+    "kind": "",
+    "total": 109500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:39",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:47",
+    "name": "コープスマングラー",
+    "kind": "タンク強",
+    "total": 159500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:50",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:25",
+    "name": "エンシェントファイガ",
+    "kind": "",
+    "total": 109500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:25",
+    "name": "魔具連動ファイガ",
+    "kind": "",
+    "total": 141500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:28",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:02",
+    "name": "魔具連動ブリザガ",
+    "kind": "",
+    "total": 132500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:11",
+    "name": "魔具連動ファイガ",
+    "kind": "",
+    "total": 141500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:14",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:22",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:42",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:57",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:21",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:57",
+    "name": "エンシェントブリザガ",
+    "kind": "",
+    "total": 114000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:11",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:19",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:19",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:21",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "4:25",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:26",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:31",
+    "name": "コープスマングラー",
+    "kind": "タンク強",
+    "total": 159500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:33",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:09",
+    "name": "エンシェントブリザガ",
+    "kind": "",
+    "total": 114000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:09",
+    "name": "魔具連動ブリザガ",
+    "kind": "",
+    "total": 132500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:18",
+    "name": "魔具連動ファイガ",
+    "kind": "",
+    "total": 141500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:28",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:29",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:30",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:32",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:33",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:32",
+    "name": "エンシェントファイガ",
+    "kind": "",
+    "total": 109500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:47",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:55",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:55",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:56",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "7:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:02",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:07",
+    "name": "コープスマングラー",
+    "kind": "タンク強",
+    "total": 159500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 10000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "7:45",
+    "name": "エンシェントファイガ",
+    "kind": "",
+    "total": 109500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:54",
+    "name": "エンシェントブリザガ",
+    "kind": "",
+    "total": 114000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "7:54",
+    "name": "魔具連動ブリザガ",
+    "kind": "",
+    "total": 132500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "8:04",
+    "name": "フレアレイン",
+    "kind": "全体",
+    "total": 28500,
+    "split": null,
+    "count": 5
+   }
+  ]
+ }
+}

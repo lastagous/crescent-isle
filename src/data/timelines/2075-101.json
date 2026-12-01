@@ -1,0 +1,390 @@
+{
+ "ツーヘッド・エイビス": {
+  "rows": [
+   {
+    "t": "0:05",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "0:18",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:38",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:40",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:58",
+    "name": "ブレイズ",
+    "kind": "",
+    "total": 83000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:00",
+    "name": "リングブレイズ",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:10",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:17",
+    "name": "アルケオレイジ",
+    "kind": "タンク強",
+    "total": 598500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "1:43",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:45",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:49",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:05",
+    "name": "ツインヘッド・テラー",
+    "kind": "",
+    "total": 82500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:07",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:39",
+    "name": "アイスクラスター",
+    "kind": "",
+    "total": 89000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:39",
+    "name": "氷流",
+    "kind": "",
+    "total": 91500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:49",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:53",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:11",
+    "name": "アイシクルフーガ",
+    "kind": "",
+    "total": 87500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:15",
+    "name": "魔陣光",
+    "kind": "",
+    "total": 91000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:15",
+    "name": "サンダリングフーガ",
+    "kind": "",
+    "total": 92500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:23",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:31",
+    "name": "アルケオレイジ",
+    "kind": "タンク強",
+    "total": 598500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:34",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:38",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:45",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:02",
+    "name": "クロスブレイズ",
+    "kind": "",
+    "total": 97500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:06",
+    "name": "リングブレイズ",
+    "kind": "",
+    "total": 89500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:20",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:23",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "4:45",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:07",
+    "name": "アイシクルフーガ",
+    "kind": "",
+    "total": 87500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:07",
+    "name": "魔陣光",
+    "kind": "",
+    "total": 91000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:17",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:47",
+    "name": "アイスクラスター",
+    "kind": "",
+    "total": 89000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:47",
+    "name": "氷流",
+    "kind": "",
+    "total": 91500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:51",
+    "name": "ライトニングクラスター",
+    "kind": "",
+    "total": 98500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:51",
+    "name": "アイスクラスター",
+    "kind": "",
+    "total": 89000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:55",
+    "name": "雷流",
+    "kind": "",
+    "total": 91000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:58",
+    "name": "アイスクラスター",
+    "kind": "",
+    "total": 89000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:09",
+    "name": "アルケオレイジ",
+    "kind": "タンク強",
+    "total": 598500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:12",
+    "name": "AA",
+    "kind": "AA",
+    "total": 60500,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "6:32",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:40",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 104000,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

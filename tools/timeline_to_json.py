@@ -36,14 +36,18 @@ for ws in wb.worksheets:
             "total": None if enrage else int(total),
             "split": r[col["Split"]] if "Split" in col and r[col["Split"]] else None,
         })
-    # AA は表に載せない（数が多く表が読めなくなるため。ダメージは aa に1つだけ残す）
-    aa = [r["total"] for r in rows if r["kind"] == "AA" and r["total"]]
-    rows = [r for r in rows if r["kind"] != "AA"]
+    # AA も行で残す（2026-12-01 本人の指示）。続く AA は下で 1 行にまとめる
     # 同じ名前・同じ種類・同じダメージが 3 秒以内に続く行（連続攻撃、詠唱の重複、時間切れの連打）は 1 行にまとめて回数を数える
     sec = lambda t: int(t.split(":")[0]) * 60 + int(t.split(":")[1])
     merged = []
     for r in rows:
         prev = merged[-1] if merged else None
+        same_aa = prev and r["kind"] == "AA" and prev["kind"] == "AA" and sec(r["t"]) - prev["_last"] <= 3
+        if same_aa:
+            prev["_last"] = sec(r["t"])
+            prev["count"] += 1
+            prev["total"] = max(prev["total"] or 0, r["total"] or 0)
+            continue
         if prev and prev["name"] == r["name"] and prev["kind"] == r["kind"] and prev["total"] == r["total"] and sec(r["t"]) - prev["_last"] <= 3:
             prev["_last"] = sec(r["t"])
             prev["count"] += 1
@@ -53,6 +57,6 @@ for ws in wb.worksheets:
         r.pop("_last")
         if r["kind"] == "時間切れ":
             r["count"] = 1
-    out[ws.title] = {"rows": merged, "aa": max(set(aa), key=aa.count) if aa else None}
+    out[ws.title] = {"rows": merged}
 json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("書き出しました:", dst, {k: len(v["rows"]) for k, v in out.items()})

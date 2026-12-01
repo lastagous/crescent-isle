@@ -1,0 +1,414 @@
+{
+ "ツーヘッド・エイビス": {
+  "rows": [
+   {
+    "t": "0:05",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "0:19",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:29",
+    "name": "ポイズンブレス",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:32",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "0:47",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:54",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:05",
+    "name": "ツインヘッド・テラー",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:18",
+    "name": "ツインヘッド・テラー",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:21",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "1:31",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "1:44",
+    "name": "ポイズンブレス",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:47",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "1:57",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:08",
+    "name": "氷砕",
+    "kind": "",
+    "total": 94000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:08",
+    "name": "放電",
+    "kind": "",
+    "total": 105000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:13",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:16",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:16",
+    "name": "放電",
+    "kind": "",
+    "total": 105000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:41",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:43",
+    "name": "放電",
+    "kind": "",
+    "total": 105000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:43",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "2:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "3:25",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:33",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:40",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "3:57",
+    "name": "氷砕",
+    "kind": "",
+    "total": 94000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:57",
+    "name": "放電",
+    "kind": "",
+    "total": 105000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:03",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:05",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:36",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "4:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:05",
+    "name": "ツインヘッド・テラー",
+    "kind": "",
+    "total": 95500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:08",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "5:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:27",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:34",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "5:49",
+    "name": "アイスクラスター",
+    "kind": "",
+    "total": 118500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:52",
+    "name": "放電",
+    "kind": "",
+    "total": 105000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:52",
+    "name": "氷砕",
+    "kind": "",
+    "total": 94000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:57",
+    "name": "サンダーフロスト・テンペスト",
+    "kind": "全体",
+    "total": 56500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:59",
+    "name": "氷砕",
+    "kind": "",
+    "total": 94000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:00",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:04",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "6:31",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "6:50",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "7:02",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "7:14",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "7:22",
+    "name": "AA",
+    "kind": "AA",
+    "total": 5000,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,526 @@
+{
+ "マーブルドラゴン": {
+  "rows": [
+   {
+    "t": "0:04",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:14",
+    "name": "イミテイトスター",
+    "kind": "全体",
+    "total": 192500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "0:28",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "0:32",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:54",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:54",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "1:06",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:08",
+    "name": "ドレッドデリージュ",
+    "kind": "タンク強",
+    "total": 690000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "1:14",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:30",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "1:40",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:42",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:48",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:49",
+    "name": "ドレッドデリージュ",
+    "kind": "タンク強",
+    "total": 690000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:06",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:08",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 21
+   },
+   {
+    "t": "2:18",
+    "name": "フロストダイブ",
+    "kind": "",
+    "total": 380000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:18",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 8
+   },
+   {
+    "t": "2:22",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:23",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 8
+   },
+   {
+    "t": "2:26",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:27",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 9
+   },
+   {
+    "t": "2:31",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "2:32",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 16
+   },
+   {
+    "t": "2:47",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "2:47",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "2:51",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:34",
+    "name": "ライフレス・レガシー",
+    "kind": "全体",
+    "total": 277500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:38",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "3:48",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:50",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "3:51",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:09",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:12",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:15",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:23",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:30",
+    "name": "イミテイトスター",
+    "kind": "全体",
+    "total": 192500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:31",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 4
+   },
+   {
+    "t": "4:42",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:43",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:57",
+    "name": "ドラゴニックムーブ",
+    "kind": "",
+    "total": 116500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "4:58",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:01",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:01",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:01",
+    "name": "氷結",
+    "kind": "",
+    "total": 107500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:04",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:05",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:07",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:13",
+    "name": "イミテイトレイン",
+    "kind": "",
+    "total": 53000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:13",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:20",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:25",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:26",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:28",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "5:29",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:31",
+    "name": "イミテイトブリザード",
+    "kind": "",
+    "total": 81000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:32",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 3
+   },
+   {
+    "t": "5:45",
+    "name": "イミテイトスター",
+    "kind": "全体",
+    "total": 192500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:56",
+    "name": "AA",
+    "kind": "AA",
+    "total": 43500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "5:57",
+    "name": "ドレッドデリージュ",
+    "kind": "タンク強",
+    "total": 690000,
+    "split": null,
+    "count": 1
+   }
+  ]
+ }
+}

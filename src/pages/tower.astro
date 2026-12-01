@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TowerGuide from '../components/tower/TowerGuide.astro';
+import tl2066 from '../data/timelines/2066-100.json';
+import tl2065 from '../data/timelines/2065-100.json';
+import tl2063 from '../data/timelines/2063-100.json';
 import type { TowerSection, EntryColumn } from '../components/tower/TowerGuide.astro';
 import { TOMES } from '../data/tomes';
 import { itemIconUrl, ITEM_ICONS } from '../data/items';
@@ -74,7 +77,8 @@ const sections: TowerSection[] = [
     ],
   },
   {
-    id: 'boss2', kind: 'boss', badge: 'Boss 2', title: 'デッドスターズ',
+    id: 'boss2', kind: 'boss', badge: 'Boss 2', title: '星頭の三人組',
+    damage: tl2063['星頭の三人組'],
     blocks: [{ label: '構成', items: ['フォーボス（緑）・トライトン（赤）・ネレゲイド（青）の3体。', '「決戦」の詠唱中に当てた攻撃の属性デバフが付き、以後はそのボスにしかダメージが入らなくなる。'] }],
     gimmicks: [
       { name: 'サテライトコンビネーション 1', text: 'フォーボスが無敵になり、残り2体がスライムになって床に色を残す。' },
@@ -110,6 +114,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'マーブルドラゴン',
+    damage: tl2065['マーブルドラゴン'],
     gimmicks: [
       { name: 'イミテイトレイン（氷柱）', text: '棘付きの水の円4つと通常の水の円4つ。氷の円（イミテイト・アイシクル）と触れると凍って連鎖する。' },
       { name: 'イミテイトレイン（竜巻）', text: '氷の竜巻（フリジッド・ツイスター）2つが時計回りか反時計回りに動き、水たまりと重なって範囲攻撃になる。' },
@@ -147,6 +152,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss4', kind: 'final', badge: 'Final', title: 'マギタウロス',
+    damage: tl2066['マギタウロス'],
     blocks: [
       { label: 'フィールド', items: ['A（北西）・B（北東）・C（南）の3つの島。攻撃が島の辺に当たると、内外に伝わって広がる。'] },
       { label: 'コンデュイット', items: [

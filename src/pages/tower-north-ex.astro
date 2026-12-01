@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TowerGuide from '../components/tower/TowerGuide.astro';
+import tl2078 from '../data/timelines/2078-101.json';
+import tl2077 from '../data/timelines/2077-101.json';
+import tl2076 from '../data/timelines/2076-101.json';
+import tl2075 from '../data/timelines/2075-101.json';
 import type { TowerSection, EntryColumn } from '../components/tower/TowerGuide.astro';
 import { itemIconUrl } from '../data/items';
 
@@ -34,6 +38,7 @@ const entry: EntryColumn[][] = [
 const sections: TowerSection[] = [
   {
     id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'ツーヘッド・エイビス',
+    damage: tl2075['ツーヘッド・エイビス'],
     gimmicks: [
       { name: '決戦', text: 'ブルーヘッドとグリーンヘッドがそれぞれ詠唱し、プレイヤーとボスが線でつながってデバフが付く。以後、つながった頭にしか攻撃が通らない。' },
       { name: 'ストームブレス／ポイズンブレス', text: 'グリーンヘッドのストームブレスは中央から外へのノックバック、ブルーヘッドのポイズンブレスは中央を中心にした大きな円。' },
@@ -62,6 +67,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss2', kind: 'boss', badge: 'Boss 2', title: 'ソードダンサー',
+    damage: tl2076['ソードダンサー'],
     gimmicks: [
       { name: 'ソードストーム', text: '痛い全体攻撃。何度も来る。' },
       { name: 'スローイングソード', text: '数字マーカーとアルファベットマーカーの上に直線範囲が出て、その先に剣が刺さる。剣は外周が反時計回り、内側が時計回りに90度ずつ動きながら円範囲を出し続ける。数字側の剣は 1-4 と 2-3 のラインを往復する。2回目はボスも大きく動く。' },
@@ -87,6 +93,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'ネクロフォビア',
+    damage: tl2077['ネクロフォビア'],
     gimmicks: [
       { name: 'フレアレイン', text: '連続の全体攻撃。初撃が大きい。' },
       { name: '魔具連動ファイガ／サンダガ／ブリザガ', text: 'ボスの周りに6つの頭が出て、氷・雷・炎の力が入った後、六角形に並ぶ。ブリザガは十字、サンダガは斜めの扇、ファイガは大きな円で、順番は決まっていない。氷の頭は必ず片方が A か C に置かれ、雷と炎の頭は隣り合わない。' },
@@ -109,6 +116,7 @@ const sections: TowerSection[] = [
   },
   {
     id: 'boss4', kind: 'final', badge: 'Final', title: 'インデックス',
+    damage: tl2078['インデックス'],
     gimmicks: [
       { name: 'れんぞくま → フレア×2', text: '2連続の全体攻撃。2回目は詠唱なしで着弾する。' },
       { name: '飛翔命令 → 4連召喚・封印されし武器', text: '飛翔命令はノックバックの予約で、着弾はかなり後。ボスの周りの4つの武器が光った順に攻撃する。弓＝外側の床に円、剣＝ABC の床の区画に扇、ベル＝123 の床の区画に扇、ハープ＝内側に円。' },
