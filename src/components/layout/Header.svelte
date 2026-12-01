@@ -17,7 +17,10 @@
     { href: '/crescent-isle/support-jobs/', label: 'サポートジョブ一覧' },
     {
       label: '装備一覧',
-      sub: [{ href: '/crescent-isle/gear/',   label: 'クレセントアイル', zone: 'south' }],
+      sub: [
+        { href: '/crescent-isle/gear/',       label: '南征編', zone: 'south' },
+        { href: '/crescent-isle/gear-north/', label: '北征編', zone: 'north' },
+      ],
     },
     { href: '/crescent-isle/records/',      label: '探査記録一覧' },
     {

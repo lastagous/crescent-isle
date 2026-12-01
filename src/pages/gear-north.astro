@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { palette, tw } from '../styles/palette.mjs';
+import { itemIconUrl } from '../data/items';
+
+// ─── データ出典 ────────────────────────────────────────────────────────────────
+// 装備名・能力値・島内の特殊効果: FF14ゲームデータ（Item の BaseParam と特殊補正、2026.11.03版）。生成: tools/gen_gear_north.py
+// 購入・強化・交換の費用: ゲームデータ SpecialShop
+//   1771027「十二都市白銀貨の取引（ILv780装備）」、1771031〜1771033「ファントムヴィジョン装備の強化」、
+//   1771034・1771035「クレセントノート装備+1／+2の交換」
+// 強化 NPC: https://game8.jp/ff14/694939（探査隊の被服係 X:39.4 Y:39.0）
+
+type JobGroup = 'tank' | 'healer' | 'melee' | 'ranged' | 'caster';
+const JOB_GROUPS: Record<JobGroup, string[]> = {
+  tank:   ['ナイト', '戦士', '暗黒騎士', 'ガンブレイカー'],
+  healer: ['白魔道士', '学者', '占星術師', '賢者'],
+  melee:  ['モンク', '竜騎士', '忍者', '侍', 'リーパー', 'ヴァイパー'],
+  ranged: ['吟遊詩人', '機工士', '踊り子'],
+  caster: ['黒魔道士', '召喚士', '赤魔道士', 'ピクトマンサー', '青魔道士'],
+};
+
+type Piece = { slot: string; name: string; icon: number; mainStat1Val: number; mainStat2Val: number; subStat1: string; subStat1Val: number; subStat2: string; subStat2Val: number };
+type VisionSet = { id: string; typeName: string; roleLabel: string; color: string; jobs: string[]; mainStat: string; pieces: Piece[] };
+
+const visionSets: VisionSet[] = [
+  {
+    id: 'defender', typeName: 'ディフェンダー', roleLabel: 'タンク', color: palette.gold.DEFAULT, jobs: [...JOB_GROUPS.tank], mainStat: 'STR / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・ディフェンダーマスク', icon: 56947, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・ディフェンダーコースリット', icon: 57376, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: '不屈', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・ディフェンダーヴァンブレイス', icon: 56451, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・ディフェンダーボトム', icon: 57469, mainStat1Val: 770, mainStat2Val: 856, subStat1: '意思力', subStat1Val: 418, subStat2: 'CR', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・ディフェンダーソルレット', icon: 57961, mainStat1Val: 485, mainStat2Val: 539, subStat1: '不屈', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+    ],
+  },
+  {
+    id: 'slayer', typeName: 'スレイヤー', roleLabel: '竜騎士 / リーパー', color: tw.red[400], jobs: ['竜騎士', 'リーパー'], mainStat: 'STR / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・スレイヤーマスク', icon: 56948, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・スレイヤーコースリット', icon: 57377, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・スレイヤーヴァンブレイス', icon: 56452, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'DH', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・スレイヤーボトム', icon: 57470, mainStat1Val: 770, mainStat2Val: 856, subStat1: '意思力', subStat1Val: 418, subStat2: 'CR', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・スレイヤーソルレット', icon: 57962, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'DH', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+    ],
+  },
+  {
+    id: 'striker', typeName: 'ストライカー', roleLabel: 'モンク / 侍', color: tw.orange[400], jobs: ['モンク', '侍'], mainStat: 'STR / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・ストライカーターバン', icon: 56950, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・ストライカーローブ', icon: 57379, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'DH', subStat1Val: 418, subStat2: 'CR', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・ストライカーリストラップ', icon: 56454, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'DH', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・ストライカーサルエル', icon: 57472, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・ストライカーブーツ', icon: 57964, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+    ],
+  },
+  {
+    id: 'ranger', typeName: 'レンジャー', roleLabel: '', color: tw.blue[400], jobs: [...JOB_GROUPS.ranged], mainStat: 'DEX / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・レンジャーターバン', icon: 56949, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'DH', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・レンジャーローブ', icon: 57378, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・レンジャーリストラップ', icon: 56453, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・レンジャーサルエル', icon: 57471, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'DH', subStat1Val: 418, subStat2: 'CR', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・レンジャーブーツ', icon: 57963, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+    ],
+  },
+  {
+    id: 'scout', typeName: 'スカウト', roleLabel: '忍者 / ヴァイパー', color: tw.violet[400], jobs: ['忍者', 'ヴァイパー'], mainStat: 'DEX / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・スカウトターバン', icon: 56951, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: 'DH', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・スカウトローブ', icon: 57380, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: '意思力', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・スカウトリストラップ', icon: 56455, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'DH', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・スカウトサルエル', icon: 57473, mainStat1Val: 770, mainStat2Val: 856, subStat1: '意思力', subStat1Val: 418, subStat2: 'CR', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・スカウトブーツ', icon: 57965, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: 'DH', subStat2Val: 184 },
+    ],
+  },
+  {
+    id: 'healer', typeName: 'ヒーラー', roleLabel: '', color: tw.emerald[400], jobs: [...JOB_GROUPS.healer], mainStat: 'MND / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・ヒーラーナイトキャップ', icon: 56946, mainStat1Val: 485, mainStat2Val: 485, subStat1: 'CR', subStat1Val: 263, subStat2: '信仰心', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・ヒーラーアクトン', icon: 57375, mainStat1Val: 770, mainStat2Val: 770, subStat1: 'CR', subStat1Val: 418, subStat2: '信仰心', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・ヒーラーリストラップ', icon: 56450, mainStat1Val: 485, mainStat2Val: 485, subStat1: 'CR', subStat1Val: 263, subStat2: 'SpS', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・ヒーラーサルエル', icon: 57468, mainStat1Val: 770, mainStat2Val: 770, subStat1: 'CR', subStat1Val: 418, subStat2: '意思力', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・ヒーラークラコー', icon: 57960, mainStat1Val: 485, mainStat2Val: 485, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+    ],
+  },
+  {
+    id: 'caster', typeName: 'キャスター', roleLabel: '', color: tw.purple[400], jobs: [...JOB_GROUPS.caster], mainStat: 'INT / VIT',
+    pieces: [
+      { slot: '頭', name: 'ファントムヴィジョン・キャスターナイトキャップ', icon: 56945, mainStat1Val: 485, mainStat2Val: 485, subStat1: 'CR', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
+      { slot: '胴', name: 'ファントムヴィジョン・キャスターアクトン', icon: 57374, mainStat1Val: 770, mainStat2Val: 770, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
+      { slot: '手', name: 'ファントムヴィジョン・キャスターリストラップ', icon: 56449, mainStat1Val: 485, mainStat2Val: 485, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+      { slot: '脚', name: 'ファントムヴィジョン・キャスターサルエル', icon: 57467, mainStat1Val: 770, mainStat2Val: 770, subStat1: 'CR', subStat1Val: 418, subStat2: '意思力', subStat2Val: 293 },
+      { slot: '足', name: 'ファントムヴィジョン・キャスタークラコー', icon: 57959, mainStat1Val: 485, mainStat2Val: 485, subStat1: 'DH', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
+    ],
+  },
+];
+
+
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const gearIconUrl = (icon: number) => `${BASE}/icons/gear/${String(icon).padStart(6, '0')}.png`;
+const silver = itemIconUrl(65142);
+const fixative = itemIconUrl(27627);
+
+// 島内で上乗せされる効果（ゲームデータの特殊補正）
+const levels = [
+  { lv: '未強化', main: 40,  special: 1, cost: '—' },
+  { lv: '+1',    main: 80,  special: 2, cost: 'ラストフィキサチーフ ×3' },
+  { lv: '+2',    main: 120, special: 3, cost: 'ラストフィキサチーフ ×4' },
+  { lv: '+3',    main: 160, special: 4, cost: 'ラストフィキサチーフ ×8' },
+];
+---
+
+<BaseLayout
+  title="装備一覧（北征編） | クレセントアイル | FF14"
+  description="FF14 クレセントアイル：北征編（パッチ 7.55）のファントムヴィジョン装備（IL780）全7種。パラメータ、島内での追加効果、十二都市白銀貨での購入と +1〜+3 の強化方法をまとめています。"
+>
+  <div class="page-hero">
+    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
+      <h1 class="font-display text-4xl md:text-5xl text-moon-light">装備一覧（北征編）</h1>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-12 max-w-6xl">
+
+    <section class="mb-12">
+      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">ファントムヴィジョン装備（IL780）</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="section-card">
+          <h3 class="text-moon-light font-semibold mb-2">入手と強化</h3>
+          <ul class="text-sm text-slate space-y-2 leading-relaxed">
+            <li>購入：<img src={silver} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> 十二都市白銀貨 <span class="font-mono text-moon">4,000</span> 枚 / 1部位</li>
+            <li>交換：クレセントノート装備 +1 / +2 を、同じ部位のファントムヴィジョン +1 / +2 と 1 対 1 で交換できます。</li>
+            <li>強化：<img src={fixative} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> ラストフィキサチーフで +3 まで。強化は探査隊の被服係（北部ベースキャンプ X:39.4 Y:39.0）。</li>
+          </ul>
+        </div>
+        <div class="section-card">
+          <h3 class="text-moon-light font-semibold mb-2">島内で上乗せされる効果（1部位あたり）</h3>
+          <table class="data-table">
+            <thead><tr><th>段階</th><th>メイン能力値</th><th>特殊補正</th><th>強化に必要</th></tr></thead>
+            <tbody>
+              {levels.map(l => (
+                <tr>
+                  <td class="text-moon font-medium">{l.lv}</td>
+                  <td class="font-mono text-teal">+{l.main}</td>
+                  <td class="font-mono text-teal">+{l.special}</td>
+                  <td class="text-xs text-slate">{l.cost}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="text-xs text-slate/70 mt-2">島の外では、下の表の通常パラメータだけになります。</p>
+        </div>
+      </div>
+    </section>
+
+    {visionSets.map(set => (
+      <section class="mb-10" id={`set-${set.id}`}>
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
+          <h2 class="text-lg font-semibold text-moon-light">{set.typeName}</h2>
+          <span class="text-xs text-slate">{set.jobs.join('・')}</span>
+          <span class="text-xs font-mono text-moon-dim ml-auto">{set.mainStat}</span>
+        </div>
+        <div class="section-card p-0 overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr><th class="w-10">部位</th><th>装備名</th><th class="text-right">{set.mainStat.split(' / ')[0]}</th><th class="text-right">VIT</th><th>サブステータス</th></tr>
+            </thead>
+            <tbody>
+              {set.pieces.map(p => (
+                <tr>
+                  <td class="text-slate text-xs">{p.slot}</td>
+                  <td>
+                    <span class="flex items-center gap-2">
+                      <img src={gearIconUrl(p.icon)} alt="" class="w-6 h-6 rounded" loading="lazy" />
+                      <span class="text-moon text-sm">{p.name}</span>
+                    </span>
+                  </td>
+                  <td class="font-mono text-right text-moon">{p.mainStat1Val}</td>
+                  <td class="font-mono text-right text-slate">{p.mainStat2Val}</td>
+                  <td class="text-xs text-slate whitespace-nowrap">{p.subStat1} <span class="font-mono text-moon">{p.subStat1Val}</span> / {p.subStat2} <span class="font-mono text-moon">{p.subStat2Val}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+
+    <p class="text-xs text-slate"><a href="./gear" class="text-teal/80 hover:text-teal">南征編の装備（クレセントノートほか）はこちら →</a></p>
+  </div>
+</BaseLayout>
