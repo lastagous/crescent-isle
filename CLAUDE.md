@@ -2,6 +2,8 @@
 
 FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte + Tailwind CSS、GitHub Pages 配信（`base: /crescent-isle`）。ページ構成・セットアップは [README.md](README.md) 参照。
 
+**ページやコンポーネントを追加・修正するときは、作業の前に `app-ui-design` スキルを読むこと。** スキルの規則とこのファイルのデザインシステムが食い違う場合は、このファイルを優先する。
+
 このファイルは**デザインシステム**を記述する。新しいページ・コンポーネントを追加する際は、まずここに定義済みのトークン/クラスで表現できないか確認し、できない場合のみローカルに定義する。
 
 ## デザイントークン ([tailwind.config.mjs](tailwind.config.mjs))
@@ -9,7 +11,7 @@ FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte 
 | トークン | 値 | 用途 |
 |---|---|---|
 | `night` (DEFAULT/50/100/200/300) | `#0a0f1e` 〜 `#243254` | 背景階調。`night`=ページ背景、`night-200`=カード面、`night-300`=罫線/ホバー |
-| `moon` (DEFAULT/light/dim) | `#c8d8f0` / `#e2ecff` / `#8aa8d0` | 本文テキスト。`moon-light`=見出し・強調、`moon-dim`=補助ラベル |
+| `moon` (DEFAULT/light/dim/faint) | `#c8d8f0` / `#e2ecff` / `#8aa8d0` / `#6b8aad` | 本文テキスト。`moon-light`=見出し・強調、`moon-dim`=補助ラベル、`moon-faint`=注記などさらに控えめな文字 |
 | `teal` (DEFAULT/dark/glow) | `#2dd4bf` / `#0d9488` / `#5eead4` | アクセントカラー（リンク・アクティブ状態・強調枠） |
 | `gold` (DEFAULT/dim/pale) | `#fbbf24` / `#d97706` / `#fde68a` | 注意喚起・Tips・報酬系の強調 |
 | `crimson` (DEFAULT/dark) | `#f43f5e` / `#9f1239` | 警告・ボス・危険表示 |
@@ -18,7 +20,7 @@ FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte 
 フォント: `font-display`(Cinzel, 見出し用) / `font-body`(Noto Sans JP, 本文既定) / `font-mono`(JetBrains Mono, 数値・バッジ)。
 `h1`〜`h4` は `global.css` の `@layer base` で自動的に `font-display` になる。
 
-**新しい色が必要な場合は raw hex ではなく `tailwind.config.mjs` にトークンを追加すること。** ページ内 `<style>` で `#5eead4` のような raw hex を書かない（既存コードにいくつか残存、[既知の課題](#既知の課題backlog)参照）。
+**新しい色が必要な場合は raw hex ではなく `tailwind.config.mjs` にトークンを追加すること。** ページ内 `<style>` で `#5eead4` のような raw hex を書かない（既存コードに残存、[既知の課題](#既知の課題backlog)参照）。`<style>` 内でトークンを使うときは `theme('colors.teal.glow')` や `theme('colors.teal.DEFAULT / 15%')` と書く（例: [chests.astro](src/pages/chests.astro)）。
 
 ## 共通コンポーネントクラス ([global.css](src/styles/global.css) `@layer components`)
 
@@ -57,7 +59,7 @@ FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte 
 
 - **hero部分**（`.page-hero` + `h1.font-display.text-4xl.md:text-5xl.text-moon-light`）は全ページで完全に統一されている。維持すること。
 - **h2セクション見出し**（`font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2`）も定型。新セクションはこのクラス文字列をそのまま流用する。
-- **本文コンテナの `max-w-*`** は `max-w-6xl` が既定。`gear`（`max-w-7xl`、フィルターサイドバーが横に付くため）と `fate`（`max-w-5xl`）だけ異なる — 意図的な逸脱かは要確認（[既知の課題](#既知の課題backlog)）。
+- **本文コンテナの `max-w-*`** は `max-w-6xl` が既定。`gear` は `max-w-7xl`（フィルターサイドバーが横に付くため。意図的）。`fate`（`max-w-5xl`）は意図的か要確認（[既知の課題](#既知の課題backlog)）。上下の余白は全ページ `py-12`。
 - **右サイドTOC**: `TableOfContents.svelte`（`client:visible`、`items={tocItems}` で見出しリストを渡す）が leveling / records / story / support-jobs で使用。tower のみ独自の `TocObserver.svelte` を使用（階層ナビゲーションという別要件のため意図的）。
 
 ## 拡張時のルール
@@ -71,6 +73,5 @@ FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte 
 
 設計監査で見つかった、意図的な差別化ではなさそうな逸脱。対応時はこのセクションから削除する。
 
-- `fate.astro` / `gear.astro` の `max-w-5xl` / `max-w-7xl`、`gear.astro` / `tower.astro` の `py-10`（他は `py-12`）— 意図的か要確認。
-- `chests.astro` の `.chest-group-title` 等がトークンではなく raw hex（`#5eead4` `#6b8aad` 等）を使用。
-- `BaseLayout.astro` の `ogImage` 既定値が旧base名 `/crescent-isle-guide/og-default.png` のままで、`public/` に該当ファイルも存在しない（OGP画像が壊れている）。
+- `fate.astro` の `max-w-5xl`（他は `6xl`）— 画面で比べて 6xl にそろえるか決める。
+- raw hex / rgba が chests 以外に残っている（2026-12-01 時点で tower 57・MapViewer 45・FateTimer 23・Header 21 など、合計約250か所）。トークンの値と同じ色は `theme()` に置き換えられる。

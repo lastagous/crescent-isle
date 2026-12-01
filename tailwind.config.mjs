@@ -6,7 +6,7 @@ export default {
       colors: {
         // Crescent Isle カラーパレット
         night:    { DEFAULT: '#0a0f1e', 50: '#0d1425', 100: '#111828', 200: '#1a2540', 300: '#243254' },
-        moon:     { DEFAULT: '#c8d8f0', light: '#e2ecff', dim: '#8aa8d0' },
+        moon:     { DEFAULT: '#c8d8f0', light: '#e2ecff', dim: '#8aa8d0', faint: '#6b8aad' },
         teal:     { DEFAULT: '#2dd4bf', dark: '#0d9488', glow: '#5eead4' },
         gold:     { DEFAULT: '#fbbf24', dim: '#d97706', pale: '#fde68a' },
         crimson:  { DEFAULT: '#f43f5e', dark: '#9f1239' },

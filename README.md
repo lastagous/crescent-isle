@@ -15,26 +15,32 @@
 
 ```
 /crescent-isle/
-├── index          → トップページ（概要・ナビ）
-├── support-jobs   → サポートジョブ解説
-├── gear           → 装備ガイド
-├── story          → ストーリー攻略（ネタバレ機能付き）
-├── chests         → 宝箱マップ
-├── pots           → ポット採集マップ
-├── carrots        → にんじん採集マップ
-├── fate           → FATE 攻略一覧
-├── ce             → CE（大規模FATE）攻略
-└── tower          → 力の塔 階層攻略
+├── index          → support-jobs へリダイレクト
+├── leveling       → レベリングのすすめ
+├── story          → ストーリー一覧
+├── support-jobs   → サポートジョブ一覧
+├── gear           → 装備一覧（ジョブ・部位フィルター付き）
+├── records        → 探査記録一覧
+├── fate           → FATE・CE 一覧（マップ・FATEタイマー付き）
+├── chests         → 宝箱の配置（宝箱・にんじん・エーテライトのマップ）
+├── tower          → フォークタワー：力の塔 攻略ガイド（イディル式）
+└── 404            → ページが見つからないとき
 ```
 
 ## Svelte コンポーネント
 
-| コンポーネント | 機能 |
-|--------------|------|
-| `SpoilerToggle.svelte` | ストーリーのネタバレ ON/OFF トグル |
-| `MapViewer.svelte` | 宝箱・ポット・にんじん位置の SVG マップ |
-| `Accordion.svelte` | FATE/CE ギミック解説アコーディオン |
-| `TocObserver.svelte` | 力の塔ページの目次スクロール連動 |
+| コンポーネント | 機能 | 使用ページ |
+|--------------|------|-----------|
+| `layout/Header.svelte` | ヘッダーナビ（`navItems` で項目を定義） | 全ページ |
+| `ui/MapViewer.svelte` | マーカー付きのマップ表示 | chests / fate / records |
+| `ui/FateTimer.svelte` | FATE 発生タイマー | MapViewer 内 |
+| `ui/GearFilter.svelte` | 装備のジョブ・部位フィルター | gear |
+| `ui/TableOfContents.svelte` | 右サイドの目次 | leveling / records / story / support-jobs |
+| `ui/TocObserver.svelte` | 階層ナビの目次スクロール連動 | tower |
+| `ui/Accordion.svelte` | 開閉パネル | 未使用 |
+| `ui/SpoilerToggle.svelte` | ネタバレ ON/OFF トグル | 未使用 |
+
+デザインのルール（色トークン・共通クラス・ページの型）は [CLAUDE.md](CLAUDE.md) を参照。
 
 ## セットアップ
 
@@ -54,26 +60,19 @@ npm run preview
 
 ## GitHub Pages デプロイ
 
-1. `astro.config.mjs` の `site` と `base` をリポジトリに合わせて修正
+`main` ブランチに push すると [.github/workflows/deploy.yml](.github/workflows/deploy.yml) で自動デプロイされる。
 
-```js
-export default defineConfig({
-  site: 'https://your-username.github.io',
-  base: '/your-repo-name',
-  // ...
-});
-```
-
-2. GitHub リポジトリの Settings → Pages → Source を **GitHub Actions** に設定
-
-3. `main` ブランチに push すると自動デプロイ
+- 公開URL: `https://lastagous.com/crescent-isle/`
+- `astro.config.mjs` の設定は `site: 'https://lastagous.com'`、`base: '/crescent-isle'`
+- ページ内のリンクや画像のパスは `/crescent-isle/...` から始める（`import.meta.env.BASE_URL` を使うと base の変更に追従できる）
+- SNS 共有時の画像は `public/og-default.png`（1200×630）。ページごとに変える場合は `BaseLayout` の `ogImage` に base 付きのパスを渡す
 
 ## カスタマイズ
 
 - **カラーパレット** → `tailwind.config.mjs` の `colors` を変更
 - **フォント** → `src/styles/global.css` の Google Fonts インポートを変更
 - **ナビゲーション** → `src/components/layout/Header.svelte` の `navItems` を更新
-- **マップデータ** → 各ページの `markers` 配列に実際の座標を入力
+- **マップデータ** → chests / fate / records ページ内のマーカー配列に座標を入力
 
 ## ライセンス
 
