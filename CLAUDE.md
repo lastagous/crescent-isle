@@ -59,7 +59,7 @@ FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte 
 
 - **hero部分**（`.page-hero` + `h1.font-display.text-4xl.md:text-5xl.text-moon-light`）は全ページで完全に統一されている。維持すること。
 - **h2セクション見出し**（`font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2`）も定型。新セクションはこのクラス文字列をそのまま流用する。
-- **本文コンテナの `max-w-*`** は `max-w-6xl` が既定。`gear` は `max-w-7xl`（フィルターサイドバーが横に付くため。意図的）。`fate`（`max-w-5xl`）は意図的か要確認（[既知の課題](#既知の課題backlog)）。上下の余白は全ページ `py-12`。
+- **本文コンテナの `max-w-*`** は `max-w-6xl` が既定。例外は `gear` の `max-w-7xl` だけ（フィルターサイドバーが横に付くため。意図的）。上下の余白は全ページ `py-12`。
 - **右サイドTOC**: `TableOfContents.svelte`（`client:visible`、`items={tocItems}` で見出しリストを渡す）が leveling / records / story / support-jobs で使用。tower のみ独自の `TocObserver.svelte` を使用（階層ナビゲーションという別要件のため意図的）。
 
 ## 拡張時のルール
@@ -73,5 +73,4 @@ FF14 クレセントアイルの非公式攻略サイト。Astro (SSG) + Svelte 
 
 設計監査で見つかった、意図的な差別化ではなさそうな逸脱。対応時はこのセクションから削除する。
 
-- `fate.astro` の `max-w-5xl`（他は `6xl`）— 画面で比べて 6xl にそろえるか決める。
 - raw hex / rgba が chests 以外に残っている（2026-12-01 時点で tower 57・MapViewer 45・FateTimer 23・Header 21 など、合計約250か所）。トークンの値と同じ色は `theme()` に置き換えられる。
