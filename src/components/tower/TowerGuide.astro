@@ -36,17 +36,17 @@ const HEADER = { boss: 'boss-header', trash: 'trash-header', final: 'final-heade
 const BADGE  = { boss: 'badge-boss',  trash: 'badge-trash',  final: 'badge-final' } as const;
 const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' } as const;
 
-// 説明文にサポートジョブの技が出てきたら、そのジョブのアイコンを横に出す（技名はゲームデータの表記）
-const ACTION_JOB: [string, string, string][] = [
-  ['マギ・ディスペル', 'timemage', '時魔道士'], ['マギ・トード', 'blackmage', '黒魔道士'], ['トラップかんち', 'thief', 'シーフ'],
-  ['かぎあけ', 'thief', 'シーフ'], ['ぶきをぬすむ', 'thief', 'シーフ'], ['マギ・ファルコン', 'ranger', '狩人'],
-  ['ふゆう', 'geomancer', '風水士'], ['あいのうた', 'bard', '吟遊詩人'],
-];
-const jobsIn = (text: string) => {
-  const seen = new Map<string, string>();
-  for (const [act, id, name] of ACTION_JOB) if (text.includes(act) && !seen.has(id)) seen.set(id, name);
-  return [...seen].map(([id, name]) => ({ id, name, src: `/crescent-isle/icons/support-jobs/${id}.png` }));
+// 説明文の [[技名]]（複数は [[技A|技B]]）を「サポートジョブ：(アイコン)ジョブ名の「技名」」にする（技名はゲームデータの表記）
+const ACTION_JOB: Record<string, [string, string]> = {
+  'マギ・ディスペル': ['timemage', '時魔道士'], 'マギ・トード': ['blackmage', '黒魔道士'], 'トラップかんち': ['thief', 'シーフ'],
+  'かぎあけ': ['thief', 'シーフ'], 'ぶきをぬすむ': ['thief', 'シーフ'], 'マギ・ファルコン': ['ranger', '狩人'],
+  'ふゆう': ['geomancer', '風水士'], 'あいのうた': ['bard', '吟遊詩人'],
 };
+const withJobs = (text: string) => text.replace(/\[\[([^\]]+)\]\]/g, (_, acts: string) =>
+  '<span class="sj-ref">サポートジョブ：' + acts.split('|').map(act => {
+    const [id, name] = ACTION_JOB[act];
+    return `<img src="/crescent-isle/icons/support-jobs/${id}.png" alt="" class="job-icon" />${name}の「${act}」`;
+  }).join('、') + '</span>');
 ---
 
 <div class="page-hero">
@@ -97,9 +97,7 @@ const jobsIn = (text: string) => {
             {sec.blocks?.map(b => (
               <>
                 <h4>{b.label}</h4>
-                <ul>{b.items.map(t => (
-                  <li><span set:html={t} />{jobsIn(t).map(j => <img src={j.src} alt={j.name} title={j.name} class="job-icon" />)}</li>
-                ))}</ul>
+                <ul>{b.items.map(t => <li set:html={withJobs(t)} />)}</ul>
               </>
             ))}
             {sec.gimmicks && (
@@ -107,7 +105,7 @@ const jobsIn = (text: string) => {
                 <h4>ギミック</h4>
                 <ul>
                   {sec.gimmicks.map(g => (
-                    <li><strong>{g.name}</strong> — <Fragment set:html={g.text} />{jobsIn(g.text).map(j => <img src={j.src} alt={j.name} title={j.name} class="job-icon" />)}</li>
+                    <li><strong>{g.name}</strong> — <Fragment set:html={withJobs(g.text)} /></li>
                   ))}
                 </ul>
               </>
@@ -134,7 +132,7 @@ const jobsIn = (text: string) => {
             {sec.damage && sec.damage.rows.length > 0 && (
               <div class="ts-timeline">
                 <h4>タイムラインとダメージ</h4>
-                <div class="overflow-x-auto">
+                <div class="dmg-scroll">
                   <table class="data-table dmg-table">
                     <thead><tr><th class="w-24">時間</th><th>攻撃名</th><th class="w-16">種類</th><th class="w-24 text-right">ダメージ</th></tr></thead>
                     <tbody>
@@ -272,11 +270,14 @@ const jobsIn = (text: string) => {
   .ts-info + .ts-timeline { margin-top: 1rem; }
   @media (min-width: 1024px) {
     .ts-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-    .ts-split .ts-info { position: sticky; top: 8rem; max-height: calc(100vh - 9rem); overflow-y: auto; }
     .ts-split .ts-info + .ts-timeline { margin-top: 0; }
     .ts-split .ts-timeline h4 { margin-top: 0; }
   }
-  .job-icon { display: inline-block; height: 1.5rem; width: auto; margin-left: 0.4rem; vertical-align: middle; image-rendering: pixelated; }
+  /* 表は枠の高さを決めて、その中だけスクロールする。列見出しは枠の上に残す */
+  .dmg-scroll { max-height: 32rem; overflow: auto; border: 1px solid theme('colors.white / 7%'); border-radius: 0.5rem; }
+  .dmg-scroll thead th { position: sticky; top: 0; z-index: 1; background: theme('colors.night.100'); }
+  :global(.sj-ref) { color: theme('colors.moon.light'); }
+  :global(.job-icon) { display: inline-block; height: 1.5rem; width: auto; margin: 0 0.15rem; vertical-align: middle; image-rendering: pixelated; }
   .boss-rewards { list-style: none; padding-left: 0 !important; }
   .reward-icon { display: inline-block; width: 1rem; height: 1rem; border-radius: 0.2rem; margin-right: 0.3rem; vertical-align: middle; }
   .ts-body h4 {
