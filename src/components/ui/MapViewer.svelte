@@ -370,10 +370,10 @@
 
     {#if isFullscreen}
       <div class="hint-panel">
-        <div class="hint-item"><kbd>Ctrl</kbd>+スクロール：拡大縮小</div>
+        <div class="hint-item"><kbd>Ctrl</kbd>+スクロール：拡大縮小</div><!-- check-ui-ignore -->
         <div class="hint-item">スクロール：上下移動</div>
-        <div class="hint-item"><kbd>Shift</kbd>+スクロール：左右移動</div>
-        <div class="hint-item"><kbd>Esc</kbd>：閉じる</div>
+        <div class="hint-item"><kbd>Shift</kbd>+スクロール：左右移動</div><!-- check-ui-ignore -->
+        <div class="hint-item"><kbd>Esc</kbd>：閉じる</div><!-- check-ui-ignore -->
       </div>
     {/if}
   </div>
@@ -424,7 +424,8 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .marker:hover, .marker.active { transform: scale(1.3); }
+  /* 地図のマーカーは小さいので、押せる対象であることを拡大で示す */
+  .marker:hover, .marker.active { transform: scale(1.3); } /* check-ui-ignore */
 
   .tooltip {
     position: absolute;
@@ -505,8 +506,6 @@
     font-size: 0.7rem;
     font-weight: 700;
     color: theme('colors.moon.ghost');
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     margin-bottom: 0.6rem;
   }
   .filter-checks { display: flex; flex-direction: column; gap: 0.55rem; }

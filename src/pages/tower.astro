@@ -38,9 +38,9 @@ const videos = {
 >
   <!-- Hero -->
   <div class="page-hero">
-    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
-      <h1 class="font-display text-4xl md:text-5xl text-moon-light">
-        フォークタワー：<span class="text-crimson">力の塔</span>
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">
+        フォークタワー：力の塔
       </h1>
       <p class="text-xs text-slate mt-2">イディル式（野良標準）準拠</p>
     </div>
@@ -57,7 +57,7 @@ const videos = {
 
         <!-- ═══ 入場・概要 ══════════════════════════════════════════════ -->
         <section id="entry" class="section-card mb-8 border-teal">
-          <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">入場条件と蜃気楼ルール</h2>
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">入場条件と蜃気楼ルール</h2>
           <div class="grid md:grid-cols-2 gap-4 text-sm">
             <div>
               <h3 class="subsection-label">入場フロー</h3>
@@ -566,7 +566,7 @@ const videos = {
 
         <!-- ═══ サポートジョブ全体表 ════════════════════════════════ -->
         <section id="support-jobs" class="section-card mb-8">
-          <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">サポートジョブ 推奨構成</h2>
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">サポートジョブ 推奨構成</h2>
           <ul class="support-job-list">
             {supportJobs.map(j => (
               <li class="sj-row">
@@ -582,7 +582,7 @@ const videos = {
 
         <!-- ═══ 報酬 ════════════════════════════════════════════════ -->
         <section id="rewards" class="section-card mb-8">
-          <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">報酬（全クリア時）</h2>
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">報酬（全クリア時）</h2>
           <div class="overflow-x-auto mb-4">
             <table class="data-table">
               <thead>
@@ -716,7 +716,6 @@ const videos = {
     font-size: 0.72rem;
     font-weight: 700;
     margin: 1rem 0 0.3rem;
-    text-transform: uppercase;
     letter-spacing: 0.04em;
   }
   .ts-body h4:first-child { margin-top: 0; }
@@ -862,8 +861,6 @@ const videos = {
     font-size: 0.7rem;
     font-weight: 600;
     color: theme('colors.moon.faint');
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     margin-bottom: 0.5rem;
   }
 
@@ -885,7 +882,7 @@ const videos = {
     overflow-y: auto;
   }
   .toc-inner { padding: 0.75rem; background: theme('colors.night.50 / 60%'); border: 1px solid theme('colors.white / 7%'); border-radius: 0.75rem; }
-  .toc-label { font-size: 0.65rem; font-weight: 700; color: theme('colors.moon.faint'); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; padding: 0 0.25rem; }
+  .toc-label { font-size: 0.65rem; font-weight: 700; color: theme('colors.moon.faint'); margin-bottom: 0.5rem; padding: 0 0.25rem; }
   .toc-route { display: flex; flex-direction: column; gap: 0.1rem; }
   .toc-item {
     display: block;

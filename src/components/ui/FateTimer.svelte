@@ -112,7 +112,7 @@
         <tr><td> 20分</td><td><span class="side side-south">南側</span></td></tr>
       </tbody>
     </table>
-    <div class="tip-warn">⚠ 新島の場合は＋そのプレイヤーが現地にいるか確認</div>
+    <div class="tip-warn">新島の場合は＋そのプレイヤーが現地にいるか確認</div>
   </div>
 </div>
 
@@ -147,7 +147,7 @@
     cursor: pointer;
     font-size: 0.75rem;
     font-weight: 600;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
     width: 100%;
     text-align: center;
   }

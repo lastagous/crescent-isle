@@ -112,7 +112,6 @@
 }
 .filter-title {
   font-size: 0.65rem;
-  text-transform: uppercase;
   letter-spacing: 0.1em;
   color: theme('colors.moon.faint');
   margin-bottom: 0.6rem;
@@ -137,8 +136,6 @@
 }
 .role-label {
   font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   font-weight: 600;
   background: none;
   border: none;

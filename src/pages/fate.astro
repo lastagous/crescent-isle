@@ -157,8 +157,8 @@ const ceTable: CeRow[] = [
   description="FF14 クレセントアイル（パッチ 7.4）の通常FATE11種・ポットFATE2種・CE15種を解説。発生条件・ギミック・蜃晶ドロップ・ソウルシャード入手先を網羅。"
 >
   <div class="page-hero">
-    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
-      <h1 class="font-display text-4xl md:text-5xl text-moon-light">FATE・CE 一覧</h1>
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">FATE・CE 一覧</h1>
     </div>
   </div>
 
@@ -166,7 +166,7 @@ const ceTable: CeRow[] = [
 
     <!-- マップ -->
     <section class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">FATE・CE 出現位置マップ</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">FATE・CE 出現位置マップ</h2>
       <MapViewer
         client:visible
         markers={allMarkers}
@@ -182,7 +182,7 @@ const ceTable: CeRow[] = [
 
     <!-- CE一覧 -->
     <div class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">クリティカルエンカウント（CE）一覧</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">クリティカルエンカウント（CE）一覧</h2>
       <div class="section-card overflow-x-auto">
         <table class="data-table">
           <thead>
@@ -230,7 +230,7 @@ const ceTable: CeRow[] = [
 
     <!-- ファントムジョブ解放 -->
     <section class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
         ファントムジョブ解放（ソウルシャード）
       </h2>
       <div class="section-card">
@@ -269,7 +269,7 @@ const ceTable: CeRow[] = [
 
     <!-- デミアートマ入手先早見 -->
     <section id="section-demiatma" class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">デミアートマ入手先早見</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">デミアートマ入手先早見</h2>
       <div class="section-card">
       <p class="text-xs text-slate mb-4">ファントムウェポンクエスト「蜃気楼に包まれし武具」進行中のみドロップ。各色3個（計18個）が必要。</p>
       <div class="overflow-x-auto">
@@ -348,7 +348,6 @@ const ceTable: CeRow[] = [
     font-size: 0.78rem;
     font-weight: 700;
     margin: 0.6rem 0 0.3rem;
-    text-transform: uppercase;
     letter-spacing: 0.04em;
   }
   ul { padding-left: 1.2rem; margin: 0; }

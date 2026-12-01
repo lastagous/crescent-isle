@@ -101,7 +101,6 @@
 
 .toc-title {
   font-size: 0.65rem;
-  text-transform: uppercase;
   letter-spacing: 0.1em;
   color: theme('colors.moon.faint');
   margin-bottom: 0.75rem;

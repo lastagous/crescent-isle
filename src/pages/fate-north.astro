@@ -82,8 +82,8 @@ const silver = itemIconUrl(65142);
   description="FF14 クレセントアイル：北征編（パッチ 7.55）の通常FATE11種・ポットFATE2種・CE15種の出現位置をマップで表示。CE の湧かせ条件と報酬（ファントムディスペラー・アクセサリー・ソウルシャード）も一覧にしています。"
 >
   <div class="page-hero">
-    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
-      <h1 class="font-display text-4xl md:text-5xl text-moon-light">FATE・CE 一覧（北征編）</h1>
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">FATE・CE 一覧（北征編）</h1>
     </div>
   </div>
 
@@ -91,7 +91,7 @@ const silver = itemIconUrl(65142);
 
     <!-- マップ -->
     <section class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">FATE・CE 出現位置マップ</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">FATE・CE 出現位置マップ</h2>
       <MapViewer
         client:visible
         markers={allMarkers}
@@ -108,7 +108,7 @@ const silver = itemIconUrl(65142);
 
     <!-- CE一覧 -->
     <section class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">クリティカルエンカウント（CE）一覧</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">クリティカルエンカウント（CE）一覧</h2>
       <div class="section-card overflow-x-auto">
         <p class="text-xs text-slate mb-4 leading-relaxed">
           どの CE も <img src={silver} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> 十二都市白銀貨 200 枚と、ファントムディスペラー 10 個がもらえます。
@@ -163,7 +163,7 @@ const silver = itemIconUrl(65142);
 
     <!-- FATE一覧 -->
     <section class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">FATE 一覧</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">FATE 一覧</h2>
       <div class="section-card overflow-x-auto">
         <p class="text-xs text-slate mb-4">FATE では、ファントムウェポンの強化に使うファントムディスペラーが 3 個もらえます。</p>
         <table class="data-table">
@@ -196,7 +196,7 @@ const silver = itemIconUrl(65142);
 
     <!-- ソウルシャード -->
     <section class="mb-10">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">CE で入手するサポートジョブ</h2>
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">CE で入手するサポートジョブ</h2>
       <div class="section-card">
         <table class="data-table">
           <thead>

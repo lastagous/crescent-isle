@@ -149,8 +149,8 @@ const tocItems = regions.map(reg => ({
   description="FF14 クレセントアイル（パッチ 7.55）の三日月島探査記録帳 全60種（南征編30・北征編30）。ストーリー・フィールド・CE・FATE・フォークタワーごとの入手方法と探査地点の座標をまとめています。"
 >
   <div class="page-hero">
-    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
-      <h1 class="font-display text-4xl md:text-5xl text-moon-light">探査記録一覧</h1>
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">探査記録一覧</h1>
     </div>
   </div>
 
@@ -160,10 +160,10 @@ const tocItems = regions.map(reg => ({
 
     {regions.map(reg => (
       <div id={`sec-${reg.id}`} class="mb-16">
-        <h2 class="font-display text-2xl text-moon-light mb-8">{reg.label} <span class="text-sm text-moon-dim font-mono">{reg.range}</span></h2>
+        <h2 class="text-2xl text-moon-light mb-8">{reg.label} <span class="text-sm text-moon-dim font-mono">{reg.range}</span></h2>
 
         <section id={`sec-${reg.id}-field`} class="mb-12">
-          <h3 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">フィールド探索</h3>
+          <h3 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">フィールド探索</h3>
           <p class="text-slate text-xs mb-4">{howMeta.field.desc}</p>
           <div class="flex flex-col lg:flex-row gap-4 items-start">
             <div class="section-card p-0 overflow-hidden lg:flex-1 w-full">
@@ -192,7 +192,7 @@ const tocItems = regions.map(reg => ({
 
         {CARD_HOWS.filter(h => of(reg.id, h).length).map(h => (
           <section id={`sec-${reg.id}-${h}`} class="mb-12">
-            <h3 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">{howTitle(reg, h)}</h3>
+            <h3 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">{howTitle(reg, h)}</h3>
             <p class="text-slate text-xs mb-4">{howMeta[h].desc}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
               {of(reg.id, h).map(r => (

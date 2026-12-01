@@ -142,8 +142,8 @@ const tocItems = [
 >
   <!-- Hero -->
   <div class="page-hero">
-    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
-      <h1 class="font-display text-4xl md:text-5xl text-moon-light">ストーリー一覧（南征編）</h1>
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">ストーリー一覧（南征編）</h1>
     </div>
   </div>
 
@@ -164,7 +164,7 @@ const tocItems = [
 
     <!-- ━━━ クエスト一覧 ━━━ -->
     <section id="sec-quest" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
         クエスト進行
       </h2>
 
@@ -182,12 +182,9 @@ const tocItems = [
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <h3 class="font-display text-base text-moon-light">
+                  <h3 class="text-base text-moon-light">
                     <a href={`${QUEST_URL}${q.ldsId}/`} class="eorzeadb_link">{q.title}</a>
                   </h3>
-                  <span class={`badge text-xs ${q.type.includes('メイン') ? 'badge-teal' : 'badge-gold'}`}>
-                    {q.type}
-                  </span>
                 </div>
                 <p class="text-xs text-moon-dim mb-2">
                   受注 NPC：<span class="text-slate">{q.npc}</span>
@@ -208,7 +205,7 @@ const tocItems = [
 
     <!-- ━━━ エーテライト（魔道通路）開放 ━━━ -->
     <section id="sec-aetheryte" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
         エーテライト（魔道通路）開放
       </h2>
 
@@ -238,7 +235,7 @@ const tocItems = [
 
     <!-- ━━━ ナレッジレベル ━━━ -->
     <section id="sec-knowledge" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
         ナレッジレベル
       </h2>
 
@@ -250,7 +247,7 @@ const tocItems = [
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-sm">
           <div class="bg-teal/5 border border-teal/20 rounded-lg p-3">
-            <div class="text-teal text-xs uppercase tracking-wider mb-1">知見の主な獲得源</div>
+            <div class="text-teal text-xs mb-1">知見の主な獲得源</div>
             <ul class="text-slate text-xs space-y-1 leading-relaxed">
               <li>・フィールドモンスターの討伐</li>
               <li>・FATE 参加</li>
@@ -260,7 +257,7 @@ const tocItems = [
             </ul>
           </div>
           <div class="bg-crimson/5 border border-crimson/20 rounded-lg p-3">
-            <div class="text-crimson text-xs uppercase tracking-wider mb-1">デスペナルティ（Lv.5 以上）</div>
+            <div class="text-crimson text-xs mb-1">デスペナルティ（Lv.5 以上）</div>
             <ul class="text-slate text-xs space-y-1 leading-relaxed">
               <li>・死亡後に蘇生を受けずに離脱すると知見が減少</li>
               <li>・知見が 0 を下回るとナレッジレベルが 1 下がる</li>
@@ -274,7 +271,7 @@ const tocItems = [
 
     <!-- ━━━ サポートジョブ獲得 ━━━ -->
     <section id="sec-support" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+      <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
         サポートジョブ獲得（クエスト進行分）
       </h2>
 

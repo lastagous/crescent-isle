@@ -11,7 +11,6 @@
     on:click={() => revealed = !revealed}
     aria-expanded={revealed}
   >
-    <span class="icon">{revealed ? '🙈' : '👁️'}</span>
     <span>{revealed ? labelHide : label}</span>
     <svg
       class="chevron"

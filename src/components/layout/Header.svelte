@@ -59,13 +59,13 @@
 </script>
 
 <header
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
   class:scrolled
 >
   <div class="container mx-auto px-4 flex items-center justify-between h-16">
 
     <!-- Logo -->
-    <span class="font-display text-lg font-semibold text-moon-light">
+    <span class="text-lg font-semibold text-moon-light">
       クレセントアイル攻略サイト
     </span>
 
@@ -300,9 +300,7 @@
     gap: 0.5rem;
     padding: 0.4rem 0.75rem 0.2rem;
     font-size: 0.7rem;
-    color: theme('colors.moon.faint');
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: theme('colors.moon.faint');
     font-weight: 600;
   }
   .zone-dot-sm {

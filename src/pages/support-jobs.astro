@@ -474,8 +474,8 @@ const tocItems = [
   description="FF14 クレセントアイル（パッチ 7.55）のサポートジョブ全24種（南征編16種・北征編8種）。入手方法・各レベル必要EXP・アクション詳細一覧。"
 >
   <div class="page-hero">
-    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
-      <h1 class="font-display text-4xl md:text-5xl text-moon-light">サポートジョブ一覧</h1>
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">サポートジョブ一覧</h1>
     </div>
   </div>
 
@@ -488,7 +488,7 @@ const tocItems = [
 
         <!-- ジョブマスターボーナス -->
         <section id="section-master-bonus" class="mb-8" data-toc>
-          <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">ジョブマスターボーナス</h2>
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">ジョブマスターボーナス</h2>
           <div class="section-card">
             <p class="text-slate text-sm leading-relaxed mb-4">
               サポートジョブをマスター（レベル上限まで育成）するたびに、<span class="text-teal font-semibold">与ダメージ・与回復量が恒久的に +2%</span> されます。効果はジョブ変更後も持続し、クレセントアイル滞在中は常に有効です。
@@ -497,7 +497,7 @@ const tocItems = [
             <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm text-center">
               {[1,6,12,18,24].map(n => (
                 <div class="bg-teal/5 border border-teal/20 rounded-lg py-2 px-2">
-                  <div class="text-[0.65rem] text-moon-dim tracking-wider mb-0.5">{n}種マスター</div>
+                  <div class="text-[0.65rem] text-moon-dim mb-0.5">{n}種マスター</div>
                   <div class="font-mono text-teal font-semibold text-lg">+{n*2}%</div>
                 </div>
               ))}
@@ -508,7 +508,7 @@ const tocItems = [
 
         <!-- EXP早見表 -->
         <section id="section-exp-summary" class="mb-8" data-toc>
-          <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">マスター必要EXP早見表</h2>
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">マスター必要EXP早見表</h2>
           <div class="section-card">
             <table class="w-full text-sm border-collapse">
               <thead>
@@ -532,7 +532,7 @@ const tocItems = [
         <!-- ジョブ一覧 -->
         {groups.map(group => (
           <div class="mb-12" id={group.id} data-toc>
-            <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+            <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
               <Fragment set:html={withIcons(group.label)} />
             </h2>
 
@@ -551,7 +551,7 @@ const tocItems = [
                       />
                       <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                          <span class="font-display font-semibold text-moon-light text-lg">{job.name}</span>
+                          <span class="font-semibold text-moon-light text-lg">{job.name}</span>
                           {job.patch && (
                             <span class="text-[0.65rem] px-1.5 py-0.5 rounded border bg-crimson/10 text-crimson border-crimson/30 font-mono">Patch {job.patch}</span>
                           )}
@@ -562,7 +562,7 @@ const tocItems = [
                     <div class="flex items-center gap-4">
                       <img src={crestIconUrl(job.id)} alt={job.name} class="w-7 h-7 object-contain crest-glow" />
                       <div class="text-right">
-                        <div class="text-[0.65rem] text-slate uppercase tracking-wider">マスター EXP</div>
+                        <div class="text-[0.65rem] text-slate">マスター EXP</div>
                         <div class="font-mono text-teal font-semibold text-xl">{job.masterExp.toLocaleString()}</div>
                       </div>
                     </div>

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,13 +8,16 @@
 
   body {
     @apply bg-night text-moon font-body antialiased;
-    background-image:
-      radial-gradient(ellipse 60% 30% at 70% 10%, theme('colors.teal.DEFAULT / 4%') 0%, transparent 60%),
-      radial-gradient(ellipse 80% 40% at 20% 80%, theme('colors.gold.DEFAULT / 3%') 0%, transparent 60%);
+    line-height: 1.75;
+    font-feature-settings: "palt" 1;
     min-height: 100vh;
   }
 
-  h1, h2, h3, h4 { @apply font-display; }
+  h1, h2, h3, h4 { @apply font-bold; line-height: 1.4; }
+  h3, h4 { @apply font-semibold; }
+
+  /* 表や数字の桁をそろえる */
+  .font-mono, table { font-variant-numeric: tabular-nums; }
 
   a { @apply text-teal transition-colors duration-200; }
   a:hover { @apply text-teal-glow; }
@@ -32,12 +33,11 @@
 /* ── Components ─────────────────────────────────────── */
 @layer components {
   .section-card {
-    @apply bg-night-200 border border-night-line rounded-xl p-6
-           shadow-moon-glow backdrop-blur-sm;
+    @apply bg-night-200 border border-night-line rounded-lg p-6;
   }
 
   .badge {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs
            font-medium border;
   }
 
@@ -55,13 +55,13 @@
   .badge-final { @apply bg-red-600/20 text-red-300 border border-red-600/50; }
 
   .btn {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium
-           transition-all duration-200 active:scale-95;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-medium
+           transition-colors duration-150;
   }
 
   .btn-teal {
     @apply btn bg-teal text-night font-semibold
-           hover:bg-teal-glow shadow-teal-glow hover:shadow-lg;
+           hover:bg-teal-glow;
   }
 
   .btn-ghost {
@@ -79,19 +79,14 @@
   }
 
   .page-hero {
-    @apply relative text-center py-20 overflow-hidden;
-  }
-
-  .page-hero::before {
-    content: '';
-    @apply absolute inset-0 bg-moonlight;
+    @apply relative border-b border-night-line;
   }
 
   .data-table {
     @apply w-full text-sm border-collapse;
   }
   .data-table th {
-    @apply text-left py-3 px-4 text-moon-dim font-medium uppercase tracking-wider
+    @apply text-left py-3 px-4 text-moon-dim font-medium
            text-xs border-b border-night-line;
   }
   .data-table td {
@@ -106,8 +101,6 @@
   .job-crest-icon {
     @apply w-5 h-5 object-contain flex-shrink-0;
   }
-  /* ジョブ紋章アイコンの金色の光（fate / story / support-jobs） */
-  .crest-glow {
-    filter: drop-shadow(0 0 3px theme('colors.gold.antique / 50%'));
-  }
+  /* ジョブ紋章アイコン（以前は金色の光を付けていた。光る影は外し、クラス名は互換のため残す） */
+  .crest-glow { }
 }
