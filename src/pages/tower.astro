@@ -12,6 +12,7 @@ import tl2062 from '../data/timelines/2062-100.json';
 // ギミックの内容のみを載せ、攻略のやり方（割り当て・マーカー・担当ジョブ）は載せない方針。
 // 出典: game8 力の塔の各ボス記事（https://game8.jp/ff14/698605 ほか）、ぬけまるG（https://nukemarugames.com/）
 
+const icon = (name: string) => ITEM_ICONS[name] !== undefined ? itemIconUrl(ITEM_ICONS[name]) : undefined;
 const pass = `<img src="${itemIconUrl(65121)}" alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />`;
 
 const entry: EntryColumn[][] = [
@@ -45,6 +46,10 @@ const sections: TowerSection[] = [
   {
     id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'デモンズ・タブレット',
     damage: tl2062['デモンズ・タブレット'],
+    rewards: [
+      { item: '探査記録 No.26「デモンズ・タブレット」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070626.png' },
+      { item: 'デモンズ・タブレット・ホルン（マウント）', how: '宝箱からまれに' },
+    ],
     gimmicks: [
       { name: 'デモンズダーラ', text: '開幕の魔法全体攻撃。' },
       { name: '排斥式／圧潰式 ダークレイ', text: '排斥式と圧潰式の2種類があり、どちらかでボスの近くと遠くのどちらが攻撃範囲になるかが変わる。フィールドの半分が範囲。' },
@@ -52,7 +57,7 @@ const sections: TowerSection[] = [
       { name: '排斥式／圧潰式 デモンズグリフ', text: '南北に3つずつ、計6つの塔が出る。塔に入る人数が足りないと爆発し、<span class="warn">デバフが付く</span>。' },
       { name: 'レフト／ライトターン', text: 'ボスが90度ずつ2回向きを変えた後、直線の<span class="warn">即死ビーム</span>を撃つ。' },
       { name: '排斥式／圧潰式 デモンズコメテオ', text: 'メテオマーカーが付いた人を中心に範囲攻撃。' },
-      { name: '召喚', text: 'サモンド・デーモンとアーチ・デーモンが出現する。防御を上げるバフを持っていて、マギ・デスペルで解除できる。' },
+      { name: '召喚', text: 'サモンド・デーモンとアーチ・デーモンが出現する。防御を上げるバフを持っていて、マギ・ディスペルで解除できる。' },
     ],
     timeline: [
       { t: '00:00', text: 'デモンズダーラ（全体）' }, { t: '', text: 'ダークレイ' }, { t: '', text: 'デモンズグリフ（6塔）' },
@@ -72,13 +77,16 @@ const sections: TowerSection[] = [
       ] },
       { label: '敵', items: [
         '<strong>タワー・マンティコア</strong> — 左右のハンマー（180度の扇）を2回。1発目は遅く、2発目は反対側へすばやく来る。',
-        '<strong>タワー・スカラブ</strong> — 回避率を上げるバフ持ち。マギ・デスペルで解除できる。',
+        '<strong>タワー・スカラブ</strong> — 回避率を上げるバフ持ち。マギ・ディスペルで解除できる。',
       ] },
     ],
   },
   {
     id: 'boss2', kind: 'boss', badge: 'Boss 2', title: '星頭の三人組',
     damage: tl2063['星頭の三人組'],
+    rewards: [
+      { item: '探査記録 No.27「星頭の三人組」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070627.png' },
+    ],
     blocks: [{ label: '構成', items: ['フォーボス（緑）・トライトン（赤）・ネレゲイド（青）の3体。', '「決戦」の詠唱中に当てた攻撃の属性デバフが付き、以後はそのボスにしかダメージが入らなくなる。'] }],
     gimmicks: [
       { name: 'サテライトコンビネーション 1', text: 'フォーボスが無敵になり、残り2体がスライムになって床に色を残す。' },
@@ -105,7 +113,7 @@ const sections: TowerSection[] = [
       ] },
       { label: '敵の波', items: [
         '<strong>波1</strong> — タワー・ブートとタワー・ボギー。ブートが「パライズIII」を詠唱する。',
-        '<strong>波2</strong> — エーテリアル・ワードとタワー・アビス。アビスは「デンス・ダークネス」のバフ持ち（マギ・デスペルで解除できる）。',
+        '<strong>波2</strong> — エーテリアル・ワードとタワー・アビス。アビスは「デンス・ダークネス」のバフ持ち（マギ・ディスペルで解除できる）。',
         '<strong>波3</strong> — タワー・アイドル6体が「アンシェント・エアロIII」を同時に詠唱する（あいのうたで時間を止められる）。',
         '<strong>波4</strong> — ボギーとブート。中央に不安定トラップ、ランダムな位置に通常トラップ。',
         '<strong>波5</strong> — タワー・プロジェニター（青）とプロジェニトリクス（橙）。青い線の「クロース・コール」は近づくと、緑の線の「ファー・クライ」は離れると爆発する。「ボムシェル・ドロップ」で足元へ向かってくるラバボムが2体出る。',
@@ -115,6 +123,9 @@ const sections: TowerSection[] = [
   {
     id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'マーブルドラゴン',
     damage: tl2065['マーブルドラゴン'],
+    rewards: [
+      { item: '探査記録 No.28「マーブルドラゴン」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070628.png' },
+    ],
     gimmicks: [
       { name: 'イミテイトレイン（氷柱）', text: '棘付きの水の円4つと通常の水の円4つ。氷の円（イミテイト・アイシクル）と触れると凍って連鎖する。' },
       { name: 'イミテイトレイン（竜巻）', text: '氷の竜巻（フリジッド・ツイスター）2つが時計回りか反時計回りに動き、水たまりと重なって範囲攻撃になる。' },
@@ -140,7 +151,7 @@ const sections: TowerSection[] = [
         '<strong>ガーディアン・レイス</strong> — 予兆なしの広い範囲攻撃「スクリーム」（恐怖・移動不可）。',
         '<strong>ガーディアン・バーサーカー</strong> — 強力な通常攻撃。即死系の技が通る。',
         '<strong>ガーディアン・ゴーレム</strong> — 「トキシック・ミネラルズ」で死の宣告を付ける（ポーションで解除できる）。',
-        '<strong>ガーディアン・ナイト</strong> — 無敵のバフを持ち、マギ・デスペルで解除できる。',
+        '<strong>ガーディアン・ナイト</strong> — 無敵のバフを持ち、マギ・ディスペルで解除できる。',
         '<strong>ガーディアン・バット</strong>（3体）— 回避率が高い。',
         '<strong>ガーディアン・ウェポン</strong> — 攻撃力を上げるバフを持ち、シーフの「ぶきをぬすむ」で解除できる。',
       ] },
@@ -153,6 +164,12 @@ const sections: TowerSection[] = [
   {
     id: 'boss4', kind: 'final', badge: 'Final', title: 'マギタウロス',
     damage: tl2066['マギタウロス'],
+    rewards: [
+      { item: '探査記録 No.29「マギタウロス」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070629.png' },
+      { item: TOMES.latest, how: '×80', icon: icon(TOMES.latest) },
+      { item: TOMES.secondLatest, how: '×40', icon: icon(TOMES.secondLatest) },
+      { item: '十二都市銀貨', how: '×800', icon: itemIconUrl(65119) },
+    ],
     blocks: [
       { label: 'フィールド', items: ['A（北西）・B（北東）・C（南）の3つの島。攻撃が島の辺に当たると、内外に伝わって広がる。'] },
       { label: 'コンデュイット', items: [
@@ -178,7 +195,6 @@ const sections: TowerSection[] = [
   },
 ];
 
-const icon = (name: string) => ITEM_ICONS[name] !== undefined ? itemIconUrl(ITEM_ICONS[name]) : undefined;
 const rewards = [
   { item: TOMES.latest, how: '×80（最終ボス撃破）', icon: icon(TOMES.latest) },
   { item: TOMES.secondLatest, how: '×40（最終ボス撃破）', icon: icon(TOMES.secondLatest) },

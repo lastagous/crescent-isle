@@ -7,15 +7,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "0:07",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
+    "count": 3,
+    "until": "0:07"
    },
    {
     "t": "0:12",
@@ -111,23 +104,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "0:59",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
-   },
-   {
-    "t": "1:06",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
+    "count": 4,
+    "until": "1:06"
    },
    {
     "t": "1:06",
@@ -143,15 +121,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "1:15",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 2
+    "count": 3,
+    "until": "1:18"
    },
    {
     "t": "1:23",
@@ -183,7 +154,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "1:39"
    },
    {
     "t": "1:40",
@@ -199,7 +171,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 4
+    "count": 4,
+    "until": "1:51"
    },
    {
     "t": "2:12",
@@ -255,7 +228,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "2:33"
    },
    {
     "t": "2:40",
@@ -271,7 +245,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "2:48"
    },
    {
     "t": "2:58",
@@ -295,7 +270,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "3:03"
    },
    {
     "t": "3:11",
@@ -319,15 +295,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "3:30",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
+    "count": 2,
+    "until": "3:30"
    },
    {
     "t": "3:36",
@@ -351,7 +320,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "4:01"
    },
    {
     "t": "4:02",
@@ -367,15 +337,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "4:15",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 2
+    "count": 3,
+    "until": "4:18"
    },
    {
     "t": "4:28",
@@ -391,7 +354,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "4:33"
    },
    {
     "t": "4:41",
@@ -415,15 +379,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 3
-   },
-   {
-    "t": "5:07",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
+    "count": 4,
+    "until": "5:07"
    },
    {
     "t": "5:13",
@@ -455,7 +412,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "5:38"
    },
    {
     "t": "5:39",
@@ -471,15 +429,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "5:52",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
+    "count": 2,
+    "until": "5:52"
    },
    {
     "t": "6:05",
@@ -519,15 +470,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 4
-   },
-   {
-    "t": "6:44",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 1
+    "count": 5,
+    "until": "6:44"
    },
    {
     "t": "6:50",
@@ -575,15 +519,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 3
-   },
-   {
-    "t": "7:29",
-    "name": "AA",
-    "kind": "AA",
-    "total": 9500,
-    "split": null,
-    "count": 2
+    "count": 5,
+    "until": "7:32"
    },
    {
     "t": "7:42",
@@ -599,7 +536,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "7:47"
    },
    {
     "t": "8:02",
@@ -615,7 +553,8 @@
     "kind": "AA",
     "total": 9500,
     "split": null,
-    "count": 3
+    "count": 3,
+    "until": "8:12"
    },
    {
     "t": "8:19",

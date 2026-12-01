@@ -23,23 +23,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "0:29",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 1
-   },
-   {
-    "t": "0:42",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 2
+    "count": 5,
+    "until": "0:45"
    },
    {
     "t": "0:54",
@@ -55,7 +40,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "0:59"
    },
    {
     "t": "1:10",
@@ -87,15 +73,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "1:19",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 1
+    "count": 2,
+    "until": "1:19"
    },
    {
     "t": "1:45",
@@ -111,7 +90,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "1:54"
    },
    {
     "t": "2:12",
@@ -127,31 +107,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 3
-   },
-   {
-    "t": "2:55",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 2
-   },
-   {
-    "t": "3:11",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 20
-   },
-   {
-    "t": "4:02",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 1
+    "count": 26,
+    "until": "4:02"
    },
    {
     "t": "4:14",
@@ -191,15 +148,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "5:06",
-    "name": "AA",
-    "kind": "AA",
-    "total": 57000,
-    "split": null,
-    "count": 2
+    "count": 4,
+    "until": "5:09"
    },
    {
     "t": "5:20",
@@ -239,7 +189,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 3
+    "count": 3,
+    "until": "5:40"
    },
    {
     "t": "5:50",
@@ -255,7 +206,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "5:56"
    },
    {
     "t": "6:04",
@@ -271,7 +223,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "6:11"
    },
    {
     "t": "6:16",
@@ -287,7 +240,8 @@
     "kind": "AA",
     "total": 57000,
     "split": null,
-    "count": 4
+    "count": 4,
+    "until": "6:28"
    },
    {
     "t": "6:38",

@@ -39,6 +39,11 @@ const sections: TowerSection[] = [
   {
     id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'ツーヘッド・エイビス',
     damage: tl2075['ツーヘッド・エイビス'],
+    rewards: [
+      { item: '探査記録 No.55「ツーヘッド・エイビス」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070656.png' },
+      { item: '魔の護符', how: '宝箱（個数は記事に記載なし）', icon: itemIconUrl(65141) },
+      { item: 'ラストフィキサチーフ', how: '宝箱からまれに', icon: itemIconUrl(27627) },
+    ],
     gimmicks: [
       { name: '決戦', text: 'ブルーヘッドとグリーンヘッドがそれぞれ詠唱し、プレイヤーとボスが線でつながってデバフが付く。以後、つながった頭にしか攻撃が通らない。' },
       { name: 'ストームブレス／ポイズンブレス', text: 'グリーンヘッドのストームブレスは中央から外へのノックバック、ブルーヘッドのポイズンブレスは中央を中心にした大きな円。' },
@@ -57,7 +62,7 @@ const sections: TowerSection[] = [
       { label: '構成', items: ['途中で道が左右に分かれる。途中にナレッジクリスタルがある。'] },
       { label: '仕掛けと敵', items: [
         '<strong>青い床</strong> — 踏むと<span class="warn">即死</span>。床が前へ動いていく。',
-        '<strong>タワーパルムー</strong> — 魔法攻撃を強化するバフを持つ（マギ・デスペルで解除できる）。倒すと自爆して全体攻撃。',
+        '<strong>タワーパルムー</strong> — 魔法攻撃を強化するバフを持つ（マギ・ディスペルで解除できる）。倒すと自爆して全体攻撃。',
         '<strong>タワーマンティス・ポッド</strong> — ポッドは視線攻撃を使う。マギ・トードが効く。',
         '<strong>罠</strong> — 長方形の床や円形の床に大きな罠がある。アイドルが置かれている所もある。階段は罠探知で開く。',
         '<strong>タワークルセイダー</strong> — 近づくと出現する。通常攻撃が非常に強い。',
@@ -68,6 +73,11 @@ const sections: TowerSection[] = [
   {
     id: 'boss2', kind: 'boss', badge: 'Boss 2', title: 'ソードダンサー',
     damage: tl2076['ソードダンサー'],
+    rewards: [
+      { item: '探査記録 No.56「ソードダンサー」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070657.png' },
+      { item: '魔の護符', how: '宝箱（個数は記事に記載なし）', icon: itemIconUrl(65141) },
+      { item: 'ラストフィキサチーフ', how: '宝箱からまれに', icon: itemIconUrl(27627) },
+    ],
     gimmicks: [
       { name: 'ソードストーム', text: '痛い全体攻撃。何度も来る。' },
       { name: 'スローイングソード', text: '数字マーカーとアルファベットマーカーの上に直線範囲が出て、その先に剣が刺さる。剣は外周が反時計回り、内側が時計回りに90度ずつ動きながら円範囲を出し続ける。数字側の剣は 1-4 と 2-3 のラインを往復する。2回目はボスも大きく動く。' },
@@ -94,6 +104,11 @@ const sections: TowerSection[] = [
   {
     id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'ネクロフォビア',
     damage: tl2077['ネクロフォビア'],
+    rewards: [
+      { item: '探査記録 No.57「ネクロフォビア」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070658.png' },
+      { item: '魔の護符', how: '宝箱（個数は記事に記載なし）', icon: itemIconUrl(65141) },
+      { item: 'ラストフィキサチーフ', how: '宝箱からまれに', icon: itemIconUrl(27627) },
+    ],
     gimmicks: [
       { name: 'フレアレイン', text: '連続の全体攻撃。初撃が大きい。' },
       { name: '魔具連動ファイガ／サンダガ／ブリザガ', text: 'ボスの周りに6つの頭が出て、氷・雷・炎の力が入った後、六角形に並ぶ。ブリザガは十字、サンダガは斜めの扇、ファイガは大きな円で、順番は決まっていない。氷の頭は必ず片方が A か C に置かれ、雷と炎の頭は隣り合わない。' },
@@ -117,6 +132,12 @@ const sections: TowerSection[] = [
   {
     id: 'boss4', kind: 'final', badge: 'Final', title: 'インデックス',
     damage: tl2078['インデックス'],
+    rewards: [
+      { item: '探査記録 No.58「インデックス」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070659.png' },
+      { item: '魔の護符', how: '宝箱（個数は記事に記載なし）', icon: itemIconUrl(65141) },
+      { item: 'ラストフィキサチーフ', how: '宝箱からまれに', icon: itemIconUrl(27627) },
+      { item: '称号「of the two towers」', how: 'クリア' },
+    ],
     gimmicks: [
       { name: 'れんぞくま → フレア×2', text: '2連続の全体攻撃。2回目は詠唱なしで着弾する。' },
       { name: '飛翔命令 → 4連召喚・封印されし武器', text: '飛翔命令はノックバックの予約で、着弾はかなり後。ボスの周りの4つの武器が光った順に攻撃する。弓＝外側の床に円、剣＝ABC の床の区画に扇、ベル＝123 の床の区画に扇、ハープ＝内側に円。' },

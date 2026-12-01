@@ -7,7 +7,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "0:08"
    },
    {
     "t": "0:13",
@@ -23,31 +24,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "0:30",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 2
-   },
-   {
-    "t": "1:02",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 1
-   },
-   {
-    "t": "1:06",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 1
+    "count": 5,
+    "until": "1:06"
    },
    {
     "t": "1:12",
@@ -63,15 +41,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "1:30",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 3
+    "count": 5,
+    "until": "1:36"
    },
    {
     "t": "1:39",
@@ -103,7 +74,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 5
+    "count": 5,
+    "until": "2:07"
    },
    {
     "t": "2:13",
@@ -119,15 +91,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "2:22",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 1
+    "count": 3,
+    "until": "2:22"
    },
    {
     "t": "2:45",
@@ -183,23 +148,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "3:07",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 1
-   },
-   {
-    "t": "3:29",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 2
+    "count": 4,
+    "until": "3:32"
    },
    {
     "t": "3:33",
@@ -287,7 +237,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "4:29"
    },
    {
     "t": "4:32",
@@ -351,7 +302,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "5:01"
    },
    {
     "t": "5:07",
@@ -367,31 +319,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "5:24",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 3
-   },
-   {
-    "t": "5:36",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 1
-   },
-   {
-    "t": "5:40",
-    "name": "AA",
-    "kind": "AA",
-    "total": 71000,
-    "split": null,
-    "count": 1
+    "count": 7,
+    "until": "5:40"
    },
    {
     "t": "5:41",
@@ -431,7 +360,8 @@
     "kind": "AA",
     "total": 71000,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "6:02"
    },
    {
     "t": "6:04",
@@ -480,6 +410,14 @@
     "total": 113000,
     "split": null,
     "count": 6
+   },
+   {
+    "t": "6:38",
+    "name": "ダンスマカブル",
+    "kind": "時間切れ",
+    "total": null,
+    "split": null,
+    "count": 1
    }
   ]
  }

@@ -7,7 +7,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "0:07"
    },
    {
     "t": "0:14",
@@ -23,15 +24,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 3
-   },
-   {
-    "t": "0:28",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 2
+    "count": 5,
+    "until": "0:31"
    },
    {
     "t": "0:32",
@@ -63,15 +57,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 3
-   },
-   {
-    "t": "1:06",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 1
+    "count": 4,
+    "until": "1:06"
    },
    {
     "t": "1:08",
@@ -87,7 +74,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "1:12"
    },
    {
     "t": "1:14",
@@ -103,15 +91,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "1:30",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 4
+    "count": 5,
+    "until": "1:39"
    },
    {
     "t": "1:40",
@@ -127,15 +108,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "1:48",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 1
+    "count": 2,
+    "until": "1:48"
    },
    {
     "t": "1:49",
@@ -151,7 +125,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "1:54"
    },
    {
     "t": "2:06",
@@ -167,7 +142,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 21
+    "count": 21,
+    "until": "2:18"
    },
    {
     "t": "2:18",
@@ -183,7 +159,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 8
+    "count": 8,
+    "until": "2:21"
    },
    {
     "t": "2:22",
@@ -199,7 +176,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 8
+    "count": 8,
+    "until": "2:26"
    },
    {
     "t": "2:26",
@@ -215,7 +193,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 9
+    "count": 9,
+    "until": "2:30"
    },
    {
     "t": "2:31",
@@ -231,7 +210,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 16
+    "count": 16,
+    "until": "2:46"
    },
    {
     "t": "2:47",
@@ -247,7 +227,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 3
+    "count": 3,
+    "until": "2:50"
    },
    {
     "t": "2:51",
@@ -271,15 +252,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "3:48",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 1
+    "count": 3,
+    "until": "3:48"
    },
    {
     "t": "3:50",
@@ -295,15 +269,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "4:09",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 2
+    "count": 3,
+    "until": "4:12"
    },
    {
     "t": "4:12",
@@ -319,15 +286,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "4:23",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 1
+    "count": 3,
+    "until": "4:23"
    },
    {
     "t": "4:30",
@@ -343,7 +303,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 4
+    "count": 4,
+    "until": "4:40"
    },
    {
     "t": "4:42",
@@ -423,7 +384,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "5:10"
    },
    {
     "t": "5:13",
@@ -439,15 +401,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "5:20",
-    "name": "AA",
-    "kind": "AA",
-    "total": 43500,
-    "split": null,
-    "count": 2
+    "count": 3,
+    "until": "5:23"
    },
    {
     "t": "5:25",
@@ -495,7 +450,8 @@
     "kind": "AA",
     "total": 43500,
     "split": null,
-    "count": 3
+    "count": 3,
+    "until": "5:38"
    },
    {
     "t": "5:45",
@@ -516,8 +472,8 @@
    {
     "t": "5:57",
     "name": "ドレッドデリージュ",
-    "kind": "タンク強",
-    "total": 690000,
+    "kind": "時間切れ",
+    "total": null,
     "split": null,
     "count": 1
    }

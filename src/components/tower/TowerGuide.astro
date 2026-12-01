@@ -5,6 +5,7 @@
 import TocObserver from '../ui/TocObserver.svelte';
 
 export type Gimmick = { name: string; text: string };
+export type BossReward = { item: string; how?: string; icon?: string };
 export type Block = { label: string; items: string[] };
 export type TowerSection = {
   id: string;
@@ -14,7 +15,8 @@ export type TowerSection = {
   blocks?: Block[];          // 進行・仕掛け・敵などの説明
   gimmicks?: Gimmick[];      // ギミック名と何が起きるか
   timeline?: { t: string; text: string; warn?: boolean }[];
-  damage?: { rows: { t: string; name: string; kind: string; total: number | null; split?: number | null; count?: number }[]; aa?: number | null };  // FF Logs から作ったタイムラインとダメージ（tools/timeline_to_json.py）
+  damage?: { rows: { t: string; until?: string; name: string; kind: string; total: number | null; split?: number | null; count?: number }[] };  // FF Logs から作ったタイムラインとダメージ（tools/timeline_to_json.py）
+  rewards?: BossReward[];    // このボスの宝箱・撃破で手に入るもの
   refs?: { label: string; href: string }[];
 };
 export type EntryColumn = { label: string; items: string[]; ordered?: boolean };
@@ -33,6 +35,18 @@ const { title, lead, entryTitle, entry, sections, rewards, sources, note } = Ast
 const HEADER = { boss: 'boss-header', trash: 'trash-header', final: 'final-header' } as const;
 const BADGE  = { boss: 'badge-boss',  trash: 'badge-trash',  final: 'badge-final' } as const;
 const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' } as const;
+
+// 説明文にサポートジョブの技が出てきたら、そのジョブのアイコンを横に出す（技名はゲームデータの表記）
+const ACTION_JOB: [string, string, string][] = [
+  ['マギ・ディスペル', 'timemage', '時魔道士'], ['マギ・トード', 'blackmage', '黒魔道士'], ['トラップかんち', 'thief', 'シーフ'],
+  ['かぎあけ', 'thief', 'シーフ'], ['ぶきをぬすむ', 'thief', 'シーフ'], ['マギ・ファルコン', 'ranger', '狩人'],
+  ['ふゆう', 'geomancer', '風水士'], ['あいのうた', 'bard', '吟遊詩人'],
+];
+const jobsIn = (text: string) => {
+  const seen = new Map<string, string>();
+  for (const [act, id, name] of ACTION_JOB) if (text.includes(act) && !seen.has(id)) seen.set(id, name);
+  return [...seen].map(([id, name]) => ({ id, name, src: `/crescent-isle/icons/support-jobs/${id}.png` }));
+};
 ---
 
 <div class="page-hero">
@@ -78,21 +92,37 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
               <h2 class="ts-title">{sec.title}</h2>
             </div>
           </div>
-          <div class="ts-body">
+          <div class={`ts-body ${sec.damage ? 'ts-split' : ''}`}>
+            <div class="ts-info">
             {sec.blocks?.map(b => (
               <>
                 <h4>{b.label}</h4>
-                <ul>{b.items.map(t => <li set:html={t} />)}</ul>
+                <ul>{b.items.map(t => (
+                  <li><span set:html={t} />{jobsIn(t).map(j => <img src={j.src} alt={j.name} title={j.name} class="job-icon" />)}</li>
+                ))}</ul>
               </>
             ))}
             {sec.gimmicks && (
               <>
                 <h4>ギミック</h4>
                 <ul>
-                  {sec.gimmicks.map(g => <li><strong>{g.name}</strong> — <Fragment set:html={g.text} /></li>)}
+                  {sec.gimmicks.map(g => (
+                    <li><strong>{g.name}</strong> — <Fragment set:html={g.text} />{jobsIn(g.text).map(j => <img src={j.src} alt={j.name} title={j.name} class="job-icon" />)}</li>
+                  ))}
                 </ul>
               </>
             )}
+            {sec.rewards && (
+              <>
+                <h4>報酬</h4>
+                <ul class="boss-rewards">
+                  {sec.rewards.map(r => (
+                    <li>{r.icon ? <img src={r.icon} alt="" class="reward-icon" /> : <span class="reward-icon" />}<span class="text-moon-light">{r.item}</span>{r.how && <span class="text-slate"> — <Fragment set:html={r.how} /></span>}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            </div>
             {sec.timeline && !sec.damage && (
               <>
                 <h4>タイムライン</h4>
@@ -102,17 +132,17 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
               </>
             )}
             {sec.damage && sec.damage.rows.length > 0 && (
-              <>
+              <div class="ts-timeline">
                 <h4>タイムラインとダメージ</h4>
                 <div class="overflow-x-auto">
                   <table class="data-table dmg-table">
-                    <thead><tr><th class="w-16">時間</th><th>攻撃名</th><th class="w-24">種類</th><th class="w-28 text-right">ダメージ</th></tr></thead>
+                    <thead><tr><th class="w-24">時間</th><th>攻撃名</th><th class="w-16">種類</th><th class="w-24 text-right">ダメージ</th></tr></thead>
                     <tbody>
                       {sec.damage.rows.map(r => (
                         <tr class={r.kind === '時間切れ' ? 'dmg-enrage' : r.kind === 'AA' ? 'dmg-aa' : ''}>
-                          <td class="font-mono text-xs text-slate">{r.t}</td>
-                          <td class="text-sm text-moon">{r.name}{r.count && r.count > 1 && <span class="text-xs text-slate ml-1">×{r.count}</span>}</td>
-                          <td class="text-xs text-slate">{r.kind || '—'}</td>
+                          <td class="font-mono text-xs text-slate whitespace-nowrap">{r.t}{r.until && r.until !== r.t && <>–{r.until}</>}</td>
+                          <td class="text-sm text-moon">{r.name}{r.count && r.count > 1 && <span class="text-xs text-slate ml-1 whitespace-nowrap">×{r.count}</span>}</td>
+                          <td class="text-xs text-slate whitespace-nowrap">{r.kind || '—'}</td>
                           <td class="font-mono text-sm text-right text-moon">
                             {r.total == null ? '—' : r.total.toLocaleString()}
                             {r.split && r.split > 1 && <span class="text-xs text-slate block">{r.split}人で頭割り</span>}
@@ -123,8 +153,8 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
                     </tbody>
                   </table>
                 </div>
-                <p class="dmg-note">ダメージは FF Logs の上位の撃破記録から、同じ攻撃の中央値を 500 単位に丸めた軽減前の値（ひとり当たり。頭割りは合計）。装備や人数で変わります。撃破記録が終わった後の時刻は、いちばん長く続いた挑戦のものです。AA は通常攻撃で、3秒以内に続いたものは1行にまとめています。種類は攻略記事に書かれているものだけ入れています。</p>
-              </>
+                <p class="dmg-note">ダメージは FF Logs の上位の撃破記録から、同じ攻撃の中央値を 500 単位に丸めた軽減前の値（ひとり当たり。頭割りは合計）。装備や人数で変わります。撃破記録が終わった後の時刻は、いちばん長く続いた挑戦のものです。AA は通常攻撃で、間にほかの攻撃が無いものは1行にまとめています。種類は攻略記事に書かれているものだけ入れています。時間切れは、記事の記載か、同じ時刻で終わる全滅が複数の記録にあることで判断しています。</p>
+              </div>
             )}
             {sec.refs && (
               <div class="ref-links">
@@ -189,19 +219,23 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
     background: theme('colors.night.50 / 70%');
     border: 1px solid theme('colors.white / 7%');
     border-radius: 0.75rem;
-    overflow: hidden;
+    overflow: clip;  /* hidden だと見出しの sticky が効かない */
   }
   .ts-header {
+    position: sticky;
+    top: 4rem;  /* サイトのヘッダー（h-16）の下 */
+    z-index: 10;
     display: flex;
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem 1.25rem;
     border-bottom: 1px solid theme('colors.white / 7%');
   }
-  .boss-header  { background: theme('colors.crimson.DEFAULT / 8%'); border-bottom-color: theme('colors.crimson.DEFAULT / 20%');  }
-  .trash-header { background: theme('colors.amber.500 / 7%'); border-bottom-color: theme('colors.amber.500 / 20%'); }
-  .prep-header  { background: theme('colors.indigo.500 / 7%'); border-bottom-color: theme('colors.indigo.500 / 20%'); }
-  .final-header { background: theme('colors.red.600 / 12%'); border-bottom-color: theme('colors.red.600 / 30%');  }
+  /* 固定したときに下の文字が透けないよう、色の下に不透明な地を敷く */
+  .boss-header  { background: linear-gradient(theme('colors.crimson.DEFAULT / 8%'), theme('colors.crimson.DEFAULT / 8%')), theme('colors.night.50'); border-bottom-color: theme('colors.crimson.DEFAULT / 20%');  }
+  .trash-header { background: linear-gradient(theme('colors.amber.500 / 7%'), theme('colors.amber.500 / 7%')), theme('colors.night.50'); border-bottom-color: theme('colors.amber.500 / 20%'); }
+  .prep-header  { background: linear-gradient(theme('colors.indigo.500 / 7%'), theme('colors.indigo.500 / 7%')), theme('colors.night.50'); border-bottom-color: theme('colors.indigo.500 / 20%'); }
+  .final-header { background: linear-gradient(theme('colors.red.600 / 12%'), theme('colors.red.600 / 12%')), theme('colors.night.50'); border-bottom-color: theme('colors.red.600 / 30%');  }
 
   .ts-title-group {
     display: flex;
@@ -234,6 +268,17 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
   /* .badge-boss / .badge-trash / .badge-prep / .badge-final は global.css に集約 */
 
   .ts-body { padding: 1rem 1.25rem; }
+  /* タイムラインのある節は、左にギミックと報酬、右に表。左はページを送っても見出しの下に残る */
+  .ts-info + .ts-timeline { margin-top: 1rem; }
+  @media (min-width: 1024px) {
+    .ts-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .ts-split .ts-info { position: sticky; top: 8rem; max-height: calc(100vh - 9rem); overflow-y: auto; }
+    .ts-split .ts-info + .ts-timeline { margin-top: 0; }
+    .ts-split .ts-timeline h4 { margin-top: 0; }
+  }
+  .job-icon { display: inline-block; height: 1.5rem; width: auto; margin-left: 0.4rem; vertical-align: middle; image-rendering: pixelated; }
+  .boss-rewards { list-style: none; padding-left: 0 !important; }
+  .reward-icon { display: inline-block; width: 1rem; height: 1rem; border-radius: 0.2rem; margin-right: 0.3rem; vertical-align: middle; }
   .ts-body h4 {
     color: theme('colors.moon.dim');
     font-size: 0.72rem;
@@ -432,7 +477,7 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
     .tower-toc { width: 100%; position: static; max-height: none; }
     .toc-route { flex-direction: row; flex-wrap: wrap; }
   }
-  .dmg-table td { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .dmg-table th, .dmg-table td { padding: 0.4rem 0.5rem; }
   .dmg-enrage td { color: theme('colors.red.400'); }
   .dmg-aa td { color: theme('colors.slate.DEFAULT'); }
   .dmg-note { font-size: 0.7rem; color: theme('colors.slate.DEFAULT'); margin-top: 0.5rem; }

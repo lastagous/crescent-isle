@@ -31,6 +31,10 @@ const sections: TowerSection[] = [
   {
     id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'ツーヘッド・エイビス',
     damage: tl2075['ツーヘッド・エイビス'],
+    rewards: [
+      { item: '探査記録 No.55「ツーヘッド・エイビス」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070656.png' },
+      { item: '魔の護符', how: '×1（宝箱）', icon: itemIconUrl(65141) },
+    ],
     gimmicks: [
       { name: '決戦', text: '開幕に「決戦α」か「決戦β」のデバフが付く。' },
       { name: 'ストームブレス', text: '発動地点からのノックバック。' },
@@ -48,6 +52,10 @@ const sections: TowerSection[] = [
   {
     id: 'boss2', kind: 'boss', badge: 'Boss 2', title: 'ソードダンサー',
     damage: tl2076['ソードダンサー'],
+    rewards: [
+      { item: '探査記録 No.56「ソードダンサー」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070657.png' },
+      { item: '魔の護符', how: '×1（宝箱）', icon: itemIconUrl(65141) },
+    ],
     gimmicks: [
       { name: 'ミスティックソード', text: 'ボスと剣が線でつながり、剣のある側に半面範囲。' },
       { name: 'サイクロソード', text: '剣の向きで範囲の形が変わる（内向きなら円、外向きならドーナツ）。' },
@@ -62,6 +70,10 @@ const sections: TowerSection[] = [
   {
     id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'ネクロフォビア',
     damage: tl2077['ネクロフォビア'],
+    rewards: [
+      { item: '探査記録 No.57「ネクロフォビア」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070658.png' },
+      { item: '魔の護符', how: '×2（宝箱）', icon: itemIconUrl(65141) },
+    ],
     blocks: [{ label: '弱点', items: ['炎・風'] }],
     gimmicks: [
       { name: '魔具連動ファイガ', text: '魔具と本体から円範囲。' },
@@ -77,6 +89,12 @@ const sections: TowerSection[] = [
   {
     id: 'boss4', kind: 'final', badge: 'Final', title: 'インデックス',
     damage: tl2078['インデックス'],
+    rewards: [
+      { item: '探査記録 No.58「インデックス」', how: '撃破後の宝箱', icon: '/crescent-isle/icons/records/070659.png' },
+      { item: '魔の護符', how: '×3（宝箱）', icon: itemIconUrl(65141) },
+      { item: '十二都市白銀貨', how: '×800', icon: itemIconUrl(65142) },
+      { item: 'サポート経験値', how: '2,880（付けているサポートジョブに入る）' },
+    ],
     gimmicks: [
       { name: '封印されし武器：よいちのゆみ', text: '外周に円範囲。弓が光るか、敵に弓のバフマークが付くことで分かる。' },
       { name: '封印されし武器：アポロンのハープ', text: 'ボス中心に円範囲。竪琴が光るか、敵に竪琴のバフマークが付くことで分かる。' },

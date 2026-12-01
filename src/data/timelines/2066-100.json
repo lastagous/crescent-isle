@@ -7,15 +7,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "0:07",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 2
+    "count": 3,
+    "until": "0:10"
    },
    {
     "t": "0:16",
@@ -31,15 +24,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 2
-   },
-   {
-    "t": "0:39",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 3
+    "count": 5,
+    "until": "0:45"
    },
    {
     "t": "0:56",
@@ -79,7 +65,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 3
+    "count": 3,
+    "until": "1:35"
    },
    {
     "t": "1:49",
@@ -103,23 +90,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 4
-   },
-   {
-    "t": "2:17",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 2
-   },
-   {
-    "t": "2:28",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 1
+    "count": 7,
+    "until": "2:28"
    },
    {
     "t": "2:31",
@@ -175,15 +147,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 3
-   },
-   {
-    "t": "3:13",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 3
+    "count": 6,
+    "until": "3:19"
    },
    {
     "t": "3:36",
@@ -271,7 +236,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 4
+    "count": 4,
+    "until": "4:09"
    },
    {
     "t": "4:19",
@@ -311,15 +277,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "4:42",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 2
+    "count": 3,
+    "until": "4:45"
    },
    {
     "t": "4:52",
@@ -375,23 +334,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 1
-   },
-   {
-    "t": "5:19",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 1
-   },
-   {
-    "t": "5:23",
-    "name": "AA",
-    "kind": "AA",
-    "total": 62500,
-    "split": null,
-    "count": 3
+    "count": 5,
+    "until": "5:26"
    },
    {
     "t": "6:11",
@@ -423,7 +367,8 @@
     "kind": "AA",
     "total": 62500,
     "split": null,
-    "count": 2
+    "count": 2,
+    "until": "6:39"
    },
    {
     "t": "6:51",
@@ -436,8 +381,8 @@
    {
     "t": "7:01",
     "name": "ホーリー",
-    "kind": "全体",
-    "total": 229500,
+    "kind": "時間切れ",
+    "total": null,
     "split": null,
     "count": 1
    }
