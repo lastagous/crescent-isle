@@ -1,680 +1,104 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TocObserver from '../components/ui/TocObserver.svelte';
+import TowerGuide from '../components/tower/TowerGuide.astro';
+import type { TowerSection, EntryColumn } from '../components/tower/TowerGuide.astro';
 import { itemIconUrl } from '../data/items';
 
-// ─── データ出典 ────────────────────────────────────────────────────────────────
-// 極の処理（イディル式）: イディルシャイア居住区（kanatan_xh2og）https://kanatan.info/archives/431572.html
-//   各ボス・道中の記事（2026-07-30〜08-05、記事自身が「早期情報・不確定な部分あり」と明記）
-// 入場・ルール・サポートジョブ・報酬: https://game8.jp/ff14/805047（極、2026-09-01更新）・https://game8.jp/ff14/802882（ノーマル）
-// 入場アイテムの有無・詳細地図の価格: ゲームデータ（Item / SpecialShop）。魔の塔には魔紋起動証が無い（力の塔のみ）。
-// 本文は上記をもとに要約したもの。
+// フォークタワー：魔の塔（ノーマル）。ギミックの内容のみを載せ、攻略のやり方は載せない方針。
+// 出典: https://game8.jp/ff14/802882（2026-08-20 更新）。入場アイテムが無いことはゲームデータ（Item / SpecialShop）で確認。
+// ボス名・探査記録はゲームデータ（MKDLore）。
 
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
-const sj = (id: string) => `${BASE}/icons/support-jobs/${id}.png`;
-
-// ─── サポートジョブ一覧（極・イディル式） ───────────────────────────────────
-const supportJobs = [
-  { job: 'シーフ',     icon: 'thief',      req: '×2〜3 必須',        role: '全道中のトラップかんち（左右のルートに1人ずつ）・かぎあけ' },
-  { job: '黒魔道士',   icon: 'blackmage',  req: '左右 各×1 必須',    role: '道中の雑魚をマギ・トードで無力化、2ボス後のラストソングを止める' },
-  { job: '狩人',       icon: 'ranger',     req: '左右 各×1 必須',    role: '罠をマギ・ファルコンで遠くから処理、ねらう・マギ・ユニコーン' },
-  { job: '時魔道士',   icon: 'timemage',   req: '左右 各×1 必須',    role: 'パルムーの強化をマギ・デスペルで解除、スロウガ・クイック' },
-  { job: '吟遊詩人',   icon: 'bard',       req: '各アライアンス×1 必須', role: '2ボス後のファーストソングを「あいのうた」で止める、うたで与ダメ上昇' },
-  { job: 'ナイト',     icon: 'knight',     req: '各アライアンスMT',  role: 'いのり（被ダメ軽減）・ちかい。メインタンクはナイトかすっぴん' },
-  { job: '白魔道士',   icon: 'whitemage',  req: '各PT×1 推奨',       role: 'マギ・レイズ（そせい以外の唯一の蘇生）・マギ・ブリンク' },
-  { job: '薬師',       icon: 'chemist',    req: '推奨',              role: 'そせい（蘇生）・マギ・エリクサー' },
-  { job: '踊り子',     icon: 'dancer',     req: '全体×3 推奨',       role: '4ボスの元素統合に「みりょう」を合わせる、クイックステップ' },
-  { job: '魔法剣士',   icon: 'mystknight', req: '全体×1 推奨',       role: '被ダメージ上昇のデバフで全体の火力を上げる' },
-  { job: '侍',         icon: 'samurai',    req: '推奨',              role: 'ぜになげの高火力' },
-  { job: 'すっぴん',   icon: 'freelancer', req: '任意',              role: 'たんきゅうしん・風の叡智・りんきおうへん。MTも可' },
+const entry: EntryColumn[][] = [
+  [
+    { label: '入場方法', ordered: true, items: [
+      'ナレッジ Lv.40 以上で、クエスト「「魔の塔」へ」まで進める',
+      '天候が「蜃気楼」になると、フィールド南西の「静寂の東屋」（X:15.1 Y:29.9）が光る',
+      '光っている東屋の上で待つと、しばらくして自動で突入する',
+    ] },
+    { label: '入場に必要なアイテム', items: ['なし（力の塔の「魔紋起動証」にあたるものは無い）'] },
+  ],
+  [
+    { label: '人数', items: ['最大48人。突入した人数に合わせて敵の耐久力が変わる'] },
+    { label: '極との違い', items: ['極は事前に3アライアンス12人以上を組み、蜃気楼の町のジェッフロイに申請して入る（<a href="./tower-north-ex">極フォークタワー：魔の塔</a>）'] },
+  ],
 ];
 
-type Gimmick = { name: string; text: string };
-const g = (name: string, text: string): Gimmick => ({ name, text });
+const sections: TowerSection[] = [
+  {
+    id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'ツーヘッド・エイビス',
+    gimmicks: [
+      { name: '決戦', text: '開幕に「決戦α」か「決戦β」のデバフが付く。' },
+      { name: 'ストームブレス', text: '発動地点からのノックバック。' },
+      { name: 'ポイズンブレス', text: '発動地点を中心にした円範囲。' },
+      { name: 'リングブレイズ', text: '発動地点を中心にしたドーナツ範囲。' },
+      { name: 'ツインヘッドテラー', text: 'ボスの顔の位置から直線範囲。' },
+      { name: 'ノックバック＋ストームブレス', text: '自分の左右に緑のエフェクトが出て、カウントが終わるとエフェクトと逆の方向へ押し出される。' },
+      { name: '〇〇クラスター', text: '床に氷・雷の属性のエフェクトが出て、同じ属性の攻撃が当たると円範囲が発生する。' },
+    ],
+  },
+  {
+    id: 'trash1', kind: 'trash', badge: '道中 1', title: '1ボスの後',
+    blocks: [{ label: '仕掛け', items: ['橋を渡った先に円形の場所がいくつかあり、そのどれか1か所に隠し宝箱がある。シーフ Lv.4 の「トラップかんち」で見つかる。'] }],
+  },
+  {
+    id: 'boss2', kind: 'boss', badge: 'Boss 2', title: 'ソードダンサー',
+    gimmicks: [
+      { name: 'ミスティックソード', text: 'ボスと剣が線でつながり、剣のある側に半面範囲。' },
+      { name: 'サイクロソード', text: '剣の向きで範囲の形が変わる（内向きなら円、外向きならドーナツ）。' },
+      { name: '4連直線範囲', text: '中央に出る青いエフェクトの順番に直線範囲。' },
+      { name: '4連ノックバック', text: 'ボスが剣を踏んだ順番にノックバック。' },
+    ],
+  },
+  {
+    id: 'trash2', kind: 'trash', badge: '道中 2', title: '2ボスの後',
+    blocks: [{ label: '仕掛け', items: ['円形の場所のどれか1か所に隠し宝箱がある。「トラップかんち」で見つかる。'] }],
+  },
+  {
+    id: 'boss3', kind: 'boss', badge: 'Boss 3', title: 'ネクロフォビア',
+    blocks: [{ label: '弱点', items: ['炎・風'] }],
+    gimmicks: [
+      { name: '魔具連動ファイガ', text: '魔具と本体から円範囲。' },
+      { name: '魔具連動ブリザガ', text: '魔具と本体から太い十字範囲。' },
+      { name: '魔具連動サンダガ', text: '魔具と本体から X 字の範囲。' },
+      { name: '魔具連動ダークストリーム', text: '魔具から事前に示された形（円・X字・十字）の範囲が出て、本体からは少しずつ広がる直線範囲。' },
+    ],
+  },
+  {
+    id: 'trash3', kind: 'trash', badge: '道中 3', title: '3ボスの後',
+    blocks: [{ label: '仕掛け', items: ['鍵のかかった扉の先に宝箱がある。シーフ Lv.6 の「かぎあけ」で開く。'] }],
+  },
+  {
+    id: 'boss4', kind: 'final', badge: 'Final', title: 'インデックス',
+    gimmicks: [
+      { name: '封印されし武器：よいちのゆみ', text: '外周に円範囲。弓が光るか、敵に弓のバフマークが付くことで分かる。' },
+      { name: '封印されし武器：アポロンのハープ', text: 'ボス中心に円範囲。竪琴が光るか、敵に竪琴のバフマークが付くことで分かる。' },
+      { name: '予言の事象', text: 'ドーナツ範囲のマークが移動する。' },
+      { name: '元素展開', text: '属性付きの輪が広がり、属性の球に触れると、同じ属性の床から攻撃が出る。' },
+      { name: '元素創出', text: '属性の線と同じ属性の球が触れると床から攻撃が出る。各属性が1回ずつ。' },
+    ],
+  },
+];
+
+const rewards = [
+  { item: 'サポート経験値', how: '2,880（4ボス撃破時に付けているサポートジョブに入る）' },
+  { item: '十二都市白銀貨', how: '800', icon: itemIconUrl(65142) },
+  { item: '魔の護符', how: '塔内の宝箱から最大14個（各ボスの宝箱と、道中の宝箱・隠し宝箱・鍵の扉の宝箱）。探査隊の古銭鑑定士で交換', icon: itemIconUrl(65141) },
+  { item: '探査記録 No.55〜58', how: '各ボスの宝箱' },
+  { item: '探査記録 No.60 隠者の収蔵庫', how: '最後の部屋の探査地点' },
+];
 ---
 
 <BaseLayout
-  title="極フォークタワー：魔の塔 攻略（イディル式）| クレセントアイル | FF14"
-  description="FF14 クレセントアイル：北征編の「極フォークタワー：魔の塔」をイディル式で解説。挑戦の準備、入場方法、4ボスと道中のギミック処理、サポートジョブ構成、報酬までまとめています。"
+  title="フォークタワー：魔の塔（ノーマル） | クレセントアイル | FF14"
+  description="FF14 クレセントアイル：北征編の「フォークタワー：魔の塔」（ノーマル）。入場方法、4ボスのギミックの内容、隠し宝箱、報酬をまとめています。"
 >
-  <div class="page-hero">
-    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
-      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">極フォークタワー：魔の塔</h1>
-      <p class="text-xs text-slate mt-2">イディル式（野良標準）準拠。ノーマルの「フォークタワー：魔の塔」とは入場方法と処理が異なります。</p>
-    </div>
-  </div>
-
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
-    <div class="tower-layout">
-      <div class="tower-main">
-
-        <!-- ═══ 入場・概要 ═══ -->
-        <section id="entry" class="section-card mb-8 border-teal">
-          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">入場条件とルール</h2>
-          <div class="grid md:grid-cols-2 gap-4 text-sm">
-            <div>
-              <h3 class="subsection-label">極の入場フロー</h3>
-              <ol class="space-y-1.5 text-xs text-slate leading-relaxed list-decimal list-inside">
-                <li>ナレッジ Lv.40 以上で、クエスト「「魔の塔」へ」まで進める</li>
-                <li>3アライアンス・<strong class="text-moon-light">12名以上</strong>を組む（外部 Discord 等で48名募集が一般的）</li>
-                <li>全員が「蜃気楼の町」にいる状態で、リーダーがジェッフロイに「極フォークタワー：魔の塔」を申請</li>
-                <li>専用インスタンスに突入し、<strong class="text-moon-light">5分後</strong>に天候「蜃気楼」が発生</li>
-                <li>静寂の東屋（X:15.1 Y:29.9）から塔へ</li>
-              </ol>
-              <h3 class="subsection-label mt-4">入場に必要なアイテム</h3>
-              <ul class="space-y-1.5 text-xs text-slate leading-relaxed">
-                <li>なし。力の塔の「魔紋起動証」にあたるアイテムは、魔の塔にはありません。</li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="subsection-label">制限時間</h3>
-              <ul class="space-y-1.5 text-xs text-slate leading-relaxed">
-                <li>最初は <strong class="text-moon-light">15分</strong>。攻略が進むと延長される</li>
-                <li>突入したインスタンスは終了まで占有される</li>
-              </ul>
-              <h3 class="subsection-label mt-4">全滅・蘇生のルール</h3>
-              <ul class="space-y-1.5 text-xs text-slate leading-relaxed">
-                <li>蘇生は <strong class="text-crimson">薬師の「そせい」と白魔道士の「マギ・レイズ」のみ</strong></li>
-                <li>蘇生は1人3回まで。4回目の戦闘不能で蘇生不可</li>
-                <li>ギミックミスの刻印 3つ = 死の宣告で戦闘不能</li>
-                <li>全滅するとやり直せず脱出、ナレッジレベルが下がる（CE 1回程度で回復）</li>
-              </ul>
-              <h3 class="subsection-label mt-4">ノーマルとの違い</h3>
-              <ul class="space-y-1.5 text-xs text-slate leading-relaxed">
-                <li>ノーマルは申請不要。ナレッジ Lv.40・天候「蜃気楼」のときに東屋の上で待つと突入（最大48名、人数で強さが変わる）</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ 挑戦の準備 ═══ -->
-        <section id="prepare" class="tower-section mb-8">
-          <div class="ts-header prep-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-prep">準備</span>
-              <h2 class="ts-title">挑戦の準備</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>そろえておくもの</h4>
-            <ul>
-              <li><strong>ナレッジ Lv.40</strong> — 進め方は <a href="./leveling#sec-north-efficiency">レベリングのすすめ（北征編の効率）</a></li>
-              <li><strong>担当するサポートジョブ</strong> — 下の「サポートジョブ 推奨構成」で必須のものを、募集で求められるレベルまで上げておく。集め方は <a href="./leveling#sec-collect-jobs">サポートジョブの集め方</a></li>
-              <li><strong>装備</strong> — ファントムヴィジョン装備（IL780）で島内のメイン能力値が上がる。<a href="./gear-north">装備一覧（北征編）</a></li>
-              <li><strong>あると便利</strong> — <img src={itemIconUrl(26193)} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" />詳細地図：三日月島北部（十二都市白銀貨 3,000 枚。北部のマウント移動が速くなる）</li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ═══ スタートルーム ═══ -->
-        <section id="start" class="tower-section mb-8">
-          <div class="ts-header prep-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-prep">準備</span>
-              <h2 class="ts-title">スタートルーム — イディル式の割り当て・ジョブ確認</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>入場後の流れ</h4>
-            <ul>
-              <li>スタート地点の白い床を出ると <span class="warn">以降サポートジョブ変更不可</span></li>
-              <li>A〜C と D〜F（1〜3）の6アライアンスで、役割とサポートジョブを確認する</li>
-            </ul>
-            <h4>イディル式 アライアンス割り当て</h4>
-            <div class="marker-table-wrap">
-              <table class="marker-table">
-                <thead><tr><th>場面</th><th>分け方</th></tr></thead>
-                <tbody>
-                  <tr><td>1ボス 決戦</td><td>ブルーヘッド＝ABC、グリーンヘッド＝DEF（123）</td></tr>
-                  <tr><td>道中1（1ボス後）</td><td>左＝ABC、右＝DEF（123）</td></tr>
-                  <tr><td>道中2（2ボス後）</td><td>左＝AD（A と 1）、中＝BE（B と 2）、右＝CF（C と 3）</td></tr>
-                  <tr><td>4ボス</td><td>1〜A の範囲＝AD、2〜B＝BE、3〜C＝CF</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <h4>必須ジョブ数（目安）</h4>
-            <ul>
-              <li><strong>シーフ</strong> ×2〜3 — 左右のルートに1人ずつ。トラップかんち</li>
-              <li><strong>黒魔道士・狩人・時魔道士</strong> 左右 各×1 — トード、罠処理、デスペル</li>
-              <li><strong>吟遊詩人</strong> 各アライアンス ×1 — あいのうた</li>
-              <li><strong>ナイト／すっぴん</strong> 各アライアンスのメインタンク</li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ═══ ボス1 ═══ -->
-        <section id="boss1" class="tower-section mb-8">
-          <div class="ts-header boss-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-boss">Boss 1</span>
-              <h2 class="ts-title">ツーヘッド・エイビス</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>担当（イディル式）</h4>
-            <ul>
-              <li><strong>決戦</strong>で頭とプレイヤーが線でつながり、つながった頭にしか攻撃が通らなくなる。ブルーヘッド＝ABC、グリーンヘッド＝DEF（123）が担当</li>
-              <li>決戦の前は両方の頭に当たるので、巻き込み技は早めに切り上げる</li>
-            </ul>
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>ストーム／ポイズンブレス＋アイシクル／サンダリングフーガ</strong> — グリーンは中央から外へノックバック、ブルーは中央に大きな円。ノックバック＋円なら後ろ側でノックバックを受け、大円＋ドーナツなら前方の左右が安置</li>
-              <li><strong>リング／クロス系</strong> — 円に続けて十字かドーナツが2回ずつ。着弾は「前の頭1回目 → 後ろの頭1回目 → 前の頭2回目 → 後ろの頭2回目」</li>
-              <li><strong>アルケオレイジ</strong> — 左右の頭それぞれの敵視1位へのタンク強攻撃</li>
-              <li><strong>魔法陣展開 → ツインヘッドテラー</strong> — 頭の正面の列と、同じ色の魔法陣から斜めに直線。両方の安置が重なる場所へ。フーガが重なる回は猶予が短いので<span class="tip">スプリント推奨</span></li>
-              <li><strong>召喚 → デュアルブレス</strong> — 外周に氷と雷の玉が8つ。円4回と扇2回が連続。3回目と4回目は最初の回転方向に回れば避けられる</li>
-              <li><strong>共鳴呪詛展開</strong> — 色付きの矢印デバフ。その色の頭の攻撃のときだけ矢印方向へ押し出される（4回中2回）。自分の色と詠唱中の頭の色を見る</li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42154280.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 1ボス</a>
-              <a href="https://game8.jp/ff14/807028" class="ref-link" target="_blank" rel="noopener">game8 1ボス</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ 道中1 ═══ -->
-        <section id="trash1" class="tower-section mb-8">
-          <div class="ts-header trash-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-trash">道中 1</span>
-              <h2 class="ts-title">1ボス後の道中</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>必須サポートジョブ</h4>
-            <div class="job-chips">
-              <span class="job-chip req"><img src={sj('thief')} class="job-chip-icon" alt="" />シーフ 左右 各×1</span>
-              <span class="job-chip req"><img src={sj('blackmage')} class="job-chip-icon" alt="" />黒魔道士（トード）</span>
-              <span class="job-chip req"><img src={sj('timemage')} class="job-chip-icon" alt="" />時魔道士（デスペル）</span>
-              <span class="job-chip rec"><img src={sj('ranger')} class="job-chip-icon" alt="" />狩人（罠・アイドル処理）</span>
-            </div>
-            <h4>ルート（イディル式）</h4>
-            <ul>
-              <li>分かれ道は左＝ABC、右＝DEF（123）。途中のナレッジクリスタルでバフを更新</li>
-            </ul>
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>動く床</strong> — 青い床は<span class="warn">踏むと即死</span>。床が前へ動くので追いかけて抜ける</li>
-              <li><strong>タワーパルムー</strong> — 魔法攻撃強化のバフ持ち。<strong>マギ・デスペルで解除してから</strong>倒す（倒すと自爆の全体攻撃）。3体いる場所は全員解除してから1体ずつ</li>
-              <li><strong>マンティス・ポッド</strong> — マギ・トードで無力化。ポッドの視線攻撃もトードで止める</li>
-              <li><strong>罠</strong> — 長方形の床、円形の床には大きな罠がある。アイドルは狩人で壊し、円形の床は避けて通る。階段は罠探知で開ける</li>
-              <li><strong>タワークルセイダー</strong> — 近づくと出現。通常攻撃でもタンクが大きく削られる</li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42156190.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 1ボス後道中</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ ボス2 ═══ -->
-        <section id="boss2" class="tower-section mb-8">
-          <div class="ts-header boss-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-boss">Boss 2</span>
-              <h2 class="ts-title">ソードダンサー</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>ソードストーム</strong> — 痛い全体攻撃。何度も来るので軽減を回す</li>
-              <li><strong>スローイングソード</strong> — 数字マーカーとアルファベットマーカーの上に直線、先に剣が刺さる。剣は外周が反時計、内側が時計回りに90度ずつ動いて円範囲を出し続ける。数字側の剣は 1-4 と 2-3 のラインを往復</li>
-              <li><strong>ミスティックソード</strong> — 線でつながった剣の側に半面、並んだ剣の刃側に直線。半面の安全側で、<span class="tip">剣の柄側</span>に立つ</li>
-              <li><strong>アンシーズ・サイクロソード</strong> — 刃の向きで円の内か外。直後に向きが逆になり無詠唱で2回目。着弾後すぐ円の内外をまたいで移動。2回目以降は大・中・小の円、3回目は1つずつ着弾</li>
-              <li><strong>ソードダンス</strong> — 4連続の全体攻撃と床の傷。最初の傷の横で、3番目か4番目に爆発する位置に待つ</li>
-              <li><strong>リーピングステップ</strong> — 五角形の円範囲と剣、ボスが剣から剣へ飛んでノックバック。紫の剣2本は円が先に来るので、隣で円を避けてからノックバック。<span class="tip">アームズレングス有効</span></li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42156669.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 2ボス</a>
-              <a href="https://game8.jp/ff14/807037" class="ref-link" target="_blank" rel="noopener">game8 2ボス</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ 道中2 ═══ -->
-        <section id="trash2" class="tower-section mb-8">
-          <div class="ts-header trash-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-trash">道中 2</span>
-              <h2 class="ts-title">2ボス後の道中（サンダーメーカー）</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>必須サポートジョブ</h4>
-            <div class="job-chips">
-              <span class="job-chip req"><img src={sj('bard')} class="job-chip-icon" alt="" />吟遊詩人（あいのうた）</span>
-              <span class="job-chip req"><img src={sj('blackmage')} class="job-chip-icon" alt="" />黒魔道士（トード）</span>
-              <span class="job-chip req"><img src={sj('thief')} class="job-chip-icon" alt="" />シーフ（転送門の発見）</span>
-            </div>
-            <h4>ルート（イディル式）</h4>
-            <ul>
-              <li>左＝AD、中＝BE、右＝CF。<strong>全員の準備ができるまで戦闘を始めない</strong></li>
-            </ul>
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>サンダークラップ</strong> — 1回目は ABC のタンク、2回目は DEF のタンクがインタージェクトで止める。<span class="warn">止まらないと全滅の恐れ</span></li>
-              <li><strong>サイクロプス</strong> — 左右の島に出るが中央の人にしか見えない。中央の人がボイスチャットかシャウトで安置を伝える</li>
-              <li><strong>赤いタワースライム</strong> — 左右の島に4体。サンダーメーカーを持つタンクとは別のタンクが敵視を取る</li>
-              <li><strong>黒いスライム</strong> — 大（ラストソング）は黒魔道士がトード、小（ファーストソング）は吟遊詩人の「あいのうた」で止める</li>
-              <li><strong>同時撃破</strong> — サンダーメーカーは1体でも倒れると残りが時間切れ詠唱に入る。HPを報告し合って同時に倒す</li>
-              <li><strong>隠し要素</strong> — ロックワードの「トラップ再配置」を止めずに完了させると、奥の三叉路のどこかに転送門（トラップかんちでのみ発見）。魔光の座をすべて光らせると、復活回数が1増える支援が出る</li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42158096.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 2ボス後道中</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ ボス3 ═══ -->
-        <section id="boss3" class="tower-section mb-8">
-          <div class="ts-header boss-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-boss">Boss 3</span>
-              <h2 class="ts-title">ネクロフォビア</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>フレアレイン</strong> — 連続の全体攻撃。初撃が大きい</li>
-              <li><strong>魔具連動ファイガ／サンダガ／ブリザガ</strong> — 6つの頭が六角形に並び、ブリザガ＝十字、サンダガ＝斜めの扇、ファイガ＝大円を順不同で撃つ。氷の頭は必ず片方が A か C（A なら他方は 3 か 4、C なら 1 か 2）。雷と炎は隣り合わない。炎と雷が対角かどうかで安置が変わる</li>
-              <li><strong>ダークストリーム → 真空波</strong> — 一列の頭から直線。ボス前後の直線が通った跡へ駆け込み、続く前方半面の真空波を背面で避ける</li>
-              <li><strong>コープスマングラー</strong> — タンク強攻撃</li>
-              <li><strong>魔具連動ダークストリーム</strong> — ボスが120度ずつ3回向きを変え、属性の頭とダークストリーム、最後に真空波。氷の安置は、数字側に置かれた頭の反対の B／D マーカー側</li>
-              <li><strong>ファータイルグラウンド</strong> — 全員に色付きデバフ。頭が順にビームを撃ち、当たると同じ色に上書き。<span class="tip">自分と逆の色のビームに当たり続ける</span>（青→紫→青）</li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42159262.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 3ボス</a>
-              <a href="https://game8.jp/ff14/807038" class="ref-link" target="_blank" rel="noopener">game8 3ボス</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ 道中3 ═══ -->
-        <section id="trash3" class="tower-section mb-8">
-          <div class="ts-header trash-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-trash">道中 3</span>
-              <h2 class="ts-title">時計の部屋</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>必須サポートジョブ</h4>
-            <div class="job-chips">
-              <span class="job-chip req"><img src={sj('thief')} class="job-chip-icon" alt="" />シーフ（罠・かぎあけ）</span>
-              <span class="job-chip rec"><img src={sj('ranger')} class="job-chip-icon" alt="" />狩人</span>
-            </div>
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>開始</strong> — 中央の玉に触れると開始。準備が整うまで触らない。全員中央に集まり、長い直線や大きな円の技は使わない</li>
-              <li><strong>クロック・タワー・ゴースト</strong> — 大きさ4種類。倒すと針が進む：大大＝短針90°、大小＝短針30°、小大＝長針90°、小小＝長針30°</li>
-              <li><strong>役割</strong> — タンク1人が時刻を判断して1体ずつ敵視を取り、中央で戦う。他は倒すだけ。反映には少し遅れがある</li>
-              <li><strong>ロックワード</strong> — 全体攻撃を連打するのでヒーラーは軽減。倒さなくてよく、時刻が合えば消える</li>
-              <li><strong>先へ進む</strong> — 時刻が合うと道ができる。宝箱を開けてからボスへの階段を上がる</li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42169185.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 3ボス後道中</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ ボス4 ═══ -->
-        <section id="boss4" class="tower-section mb-8">
-          <div class="ts-header final-header">
-            <div class="ts-title-group">
-              <span class="ts-badge badge-final">Final</span>
-              <h2 class="ts-title">インデックス</h2>
-            </div>
-          </div>
-          <div class="ts-body">
-            <h4>必須サポートジョブ</h4>
-            <div class="job-chips">
-              <span class="job-chip req"><img src={sj('dancer')} class="job-chip-icon" alt="" />踊り子（みりょう）</span>
-            </div>
-            <h4>マーカー配置（イディル式）</h4>
-            <ul>
-              <li>基本の立ち位置：1〜A の範囲＝AD、2〜B＝BE、3〜C＝CF</li>
-              <li>元素統合では各自の担当区域（A〜1／B〜2／C〜3）で待つ</li>
-            </ul>
-            <h4>ギミック詳細</h4>
-            <ul>
-              <li><strong>れんぞくま → フレア×2</strong> — 2連続の全体攻撃。2回目は無詠唱</li>
-              <li><strong>飛翔命令 → 4連召喚・封印されし武器</strong> — 飛翔命令はノックバックの予約。光った順に、弓＝外側の円（内が安置）、剣＝ABC の区画に扇（123 の区画が安置）、ベル＝123 の区画に扇（ABC が安置）、ハープ＝内側の円（外が安置）。<span class="tip">「楽器は 123、武器はアルファベット」</span>。ノックバックはアームズレングスで消す</li>
-              <li><strong>全知の炎</strong> — 1／2／3 マーカーの床が光り、中の3人に円、1人にタンク強。光った床の中で散開して受ける（<span class="warn">床の外で受けると即死</span>）。対象外は床の外へ</li>
-              <li><strong>元素制御</strong> — 氷・雷・炎の属性シンボルと床。輪がシンボルに触れると同じ属性の床が反応する。2回目は回転する属性の線が加わり、3属性のうち2つが危険（元記事でも検証が少ない）</li>
-              <li><strong>元素統合</strong> — 「元素欠乏」3スタック。詠唱完了までに 0 にしないと即死。円の上で3種の属性を1回ずつ受けて減らす。最後の統合は重いので<span class="tip">強い軽減と踊り子のみりょう</span>を合わせる</li>
-              <li><strong>召喚 → 魔法剣ブレイク</strong> — ABC と 123 に計6体のボム。ABC を先に倒してから 123。鳥はタンクが外へ向けて倒す。ぜんぎりは3つ目の傷の位置で待つ</li>
-            </ul>
-            <div class="ref-links">
-              <a href="https://kanatan.info/archives/42159784.html" class="ref-link" target="_blank" rel="noopener">イディルシャイア居住区 4ボス</a>
-              <a href="https://game8.jp/ff14/807039" class="ref-link" target="_blank" rel="noopener">game8 4ボス</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ═══ サポートジョブ全体表 ═══ -->
-        <section id="support-jobs" class="section-card mb-8">
-          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">サポートジョブ 推奨構成</h2>
-          <ul class="support-job-list">
-            {supportJobs.map(j => (
-              <li class="sj-row">
-                <img src={sj(j.icon)} alt="" class="sj-icon" />
-                <span class="sj-job">{j.job}</span>
-                <span class={`sj-req ${j.req.includes('必須') ? 'req' : 'rec'}`}>{j.req}</span>
-                <span class="sj-role">{j.role}</span>
-              </li>
-            ))}
-          </ul>
-          <p class="text-xs text-slate mt-3">※ 構成はイディル式（野良標準）に基づく目安。募集ごとの指定に従ってください。</p>
-        </section>
-
-        <!-- ═══ 報酬 ═══ -->
-        <section id="rewards" class="section-card mb-8">
-          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">報酬</h2>
-          <div class="overflow-x-auto mb-4">
-            <table class="data-table">
-              <thead><tr><th>報酬</th><th>入手</th></tr></thead>
-              <tbody>
-                <tr><td class="text-moon-light text-sm"><img src={itemIconUrl(65141)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />魔の護符</td><td class="text-sm text-slate">塔内の宝箱（ノーマルで最大14個）。探査隊の古銭鑑定士で交換</td></tr>
-                <tr><td class="text-moon-light text-sm"><img src={itemIconUrl(27627)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />ラストフィキサチーフ</td><td class="text-sm text-slate">極のボス宝箱からまれに</td></tr>
-                <tr><td class="text-moon-light text-sm">探査記録 No.55〜58</td><td class="text-sm text-slate">1〜4ボスの宝箱</td></tr>
-                <tr><td class="text-moon-light text-sm">探査記録 No.60 隠者の収蔵庫</td><td class="text-sm text-slate">最後の部屋の探査地点</td></tr>
-                <tr><td class="text-moon-light text-sm">称号「of the two towers」</td><td class="text-sm text-slate">極のクリア</td></tr>
-                <tr><td class="text-moon-light text-sm">マウント「ダック・ポーター」</td><td class="text-sm text-slate">宝箱から低確率（極の方が出やすい）</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-xs text-slate leading-relaxed">
-            出典：<a href="https://kanatan.info/archives/431572.html" target="_blank" rel="noopener">イディルシャイア居住区「魔の塔」</a>（極の処理。2026年7〜8月の早期情報で、記事内に「不確定な部分あり」と明記）、
-            <a href="https://game8.jp/ff14/805047" target="_blank" rel="noopener">Game8 極魔の塔</a>・<a href="https://game8.jp/ff14/802882" target="_blank" rel="noopener">Game8 魔の塔</a>（入場・ルール・構成・報酬）。
-          </p>
-        </section>
-
-      </div><!-- /.tower-main -->
-
-      <aside class="tower-toc">
-        <div class="toc-inner">
-          <p class="toc-label">目次</p>
-          <nav class="toc-route">
-            <a href="#entry"        class="toc-item toc-info">入場・ルール</a>
-            <a href="#prepare"      class="toc-item toc-prep">挑戦の準備</a>
-            <a href="#start"        class="toc-item toc-prep">スタートルーム</a>
-            <div class="toc-divider"></div>
-            <a href="#boss1"        class="toc-item toc-boss">Boss 1 ツーヘッド・エイビス</a>
-            <a href="#trash1"       class="toc-item toc-trash">道中1</a>
-            <a href="#boss2"        class="toc-item toc-boss">Boss 2 ソードダンサー</a>
-            <a href="#trash2"       class="toc-item toc-trash">道中2 サンダーメーカー</a>
-            <a href="#boss3"        class="toc-item toc-boss">Boss 3 ネクロフォビア</a>
-            <a href="#trash3"       class="toc-item toc-trash">道中3 時計の部屋</a>
-            <a href="#boss4"        class="toc-item toc-final">Final インデックス</a>
-            <div class="toc-divider"></div>
-            <a href="#support-jobs" class="toc-item toc-info">サポートジョブ</a>
-            <a href="#rewards"      class="toc-item toc-info">報酬</a>
-          </nav>
-        </div>
-      </aside>
-
-    </div><!-- /.tower-layout -->
-  </div>
-
-  <TocObserver client:idle />
+  <TowerGuide
+    title="フォークタワー：魔の塔"
+    lead="ノーマル版のギミックの内容です。極は別ページにまとめています。"
+    entryTitle="入場条件"
+    entry={entry}
+    sections={sections}
+    rewards={rewards}
+    sources={[{ label: 'Game8 フォークタワー：魔の塔', href: 'https://game8.jp/ff14/802882' }]}
+  />
 </BaseLayout>
-
-<style>
-  /* ─── 2カラムレイアウト ───────────────────────────────────────────────── */
-  .tower-layout {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
-  }
-  .tower-main { flex: 1; min-width: 0; }
-
-  /* ─── セクション共通 ─────────────────────────────────────────────────── */
-  .tower-section {
-    background: theme('colors.night.50 / 70%');
-    border: 1px solid theme('colors.white / 7%');
-    border-radius: 0.75rem;
-    overflow: hidden;
-  }
-  .ts-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1.25rem;
-    border-bottom: 1px solid theme('colors.white / 7%');
-  }
-  .boss-header  { background: theme('colors.crimson.DEFAULT / 8%'); border-bottom-color: theme('colors.crimson.DEFAULT / 20%');  }
-  .trash-header { background: theme('colors.amber.500 / 7%'); border-bottom-color: theme('colors.amber.500 / 20%'); }
-  .prep-header  { background: theme('colors.indigo.500 / 7%'); border-bottom-color: theme('colors.indigo.500 / 20%'); }
-  .final-header { background: theme('colors.red.600 / 12%'); border-bottom-color: theme('colors.red.600 / 30%');  }
-
-  .ts-title-group {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .ts-title {
-    font-family: var(--font-display, sans-serif);
-    font-size: 1rem;
-    font-weight: 700;
-    color: theme('colors.moon.light');
-    line-height: 1.3;
-  }
-  .ts-sub {
-    font-size: 0.72rem;
-    color: theme('colors.moon.faint');
-    font-weight: 400;
-  }
-  .ts-badge {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
-    border-radius: 0.3rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  /* .badge-boss / .badge-trash / .badge-prep / .badge-final は global.css に集約 */
-
-  .ts-body { padding: 1rem 1.25rem; }
-  .ts-body h4 {
-    color: theme('colors.moon.dim');
-    font-size: 0.72rem;
-    font-weight: 700;
-    margin: 1rem 0 0.3rem;
-    letter-spacing: 0.04em;
-  }
-  .ts-body h4:first-child { margin-top: 0; }
-  .ts-body ul  { padding-left: 1.2rem; margin: 0; }
-  .ts-body li  { color: theme('colors.moon.DEFAULT'); font-size: 0.82rem; line-height: 1.65; }
-  .ts-body li strong { color: theme('colors.moon.light'); }
-  .warn { color: theme('colors.red.400'); font-weight: 700; }
-  .tip  { color: theme('colors.gold.DEFAULT'); font-weight: 700; }
-
-  /* ─── 必須ジョブチップ ───────────────────────────────────────────────── */
-  .job-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
-  .job-chip {
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .job-chip { display: inline-flex; align-items: center; gap: 0.3rem; }
-  .job-chip.req { background: theme('colors.crimson.DEFAULT / 15%'); color: theme('colors.red.300'); border: 1px solid theme('colors.crimson.DEFAULT / 35%'); }
-  .job-chip.rec { background: theme('colors.teal.DEFAULT / 10%'); color: theme('colors.teal.glow'); border: 1px solid theme('colors.teal.DEFAULT / 25%'); }
-  .job-chip-icon { height: 1.1rem; width: auto; flex-shrink: 0; image-rendering: pixelated; }
-
-  /* ─── サポートジョブリスト ──────────────────────────────────────────────── */
-  .support-job-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
-  .sj-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; }
-  .sj-icon { height: 1.6rem; width: auto; image-rendering: pixelated; flex-shrink: 0; }
-  .sj-job { color: theme('colors.slate.200'); font-weight: 600; white-space: nowrap; min-width: 5rem; }
-  .sj-req { font-weight: 600; white-space: nowrap; min-width: 10rem; }
-  .sj-req.req { color: theme('colors.red.300'); }
-  .sj-req.rec { color: theme('colors.teal.glow'); }
-  .sj-role { color: theme('colors.slate.DEFAULT'); }
-
-  /* ─── マーカーテーブル ───────────────────────────────────────────────── */
-  .marker-table-wrap { overflow-x: auto; margin-bottom: 0.5rem; }
-  .marker-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.75rem;
-  }
-  .marker-table th {
-    background: theme('colors.white / 5%');
-    color: theme('colors.moon.faint');
-    font-weight: 600;
-    padding: 0.3rem 0.6rem;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .marker-table td {
-    color: theme('colors.moon.DEFAULT');
-    padding: 0.3rem 0.6rem;
-    border-top: 1px solid theme('colors.white / 5%');
-  }
-  .dot {
-    display: inline-block;
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    margin-right: 4px;
-    vertical-align: middle;
-  }
-  .dot-a     { background: theme('colors.blue.400'); }
-  .dot-b     { background: theme('colors.gold.DEFAULT'); }
-  .dot-c     { background: theme('colors.violet.400'); }
-  .dot-green { background: theme('colors.green.400'); }
-  .dot-red   { background: theme('colors.red.400'); }
-  .dot-blue  { background: theme('colors.blue.400'); }
-
-  /* ─── タイムライン ───────────────────────────────────────────────────── */
-  .timeline {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-left: 2px solid theme('colors.teal.DEFAULT / 20%');
-    padding-left: 0.75rem;
-  }
-  .timeline li {
-    color: theme('colors.moon.DEFAULT');
-    font-size: 0.8rem;
-    line-height: 1.6;
-    padding: 0.15rem 0;
-    position: relative;
-  }
-  .timeline li::before {
-    content: '';
-    position: absolute;
-    left: -0.85rem;
-    top: 0.5rem;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: theme('colors.teal.DEFAULT / 50%');
-  }
-  .tl-t {
-    display: inline-block;
-    min-width: 3rem;
-    color: theme('colors.teal.DEFAULT');
-    font-family: monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  /* ─── 動画カード ─────────────────────────────────────────────────────── */
-  .video-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
-  .video-card {
-    display: flex;
-    flex-direction: column;
-    width: 200px;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    border: 1px solid theme('colors.white / 10%');
-    background: theme('colors.night.50 / 80%');
-    text-decoration: none;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .video-card:hover { border-color: theme('colors.teal.DEFAULT / 40%'); transform: translateY(-2px); }
-  .video-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-  .video-info { padding: 0.4rem 0.5rem; }
-  .video-title { font-size: 0.7rem; color: theme('colors.moon.DEFAULT'); line-height: 1.4; }
-  .video-ch { font-size: 0.65rem; color: theme('colors.moon.faint'); margin-top: 0.2rem; }
-
-  /* ─── 参照リンク（動画IDなし時） ───────────────────────────────────── */
-  .ref-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
-  .ref-link {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border: 1px solid theme('colors.teal.DEFAULT / 30%');
-    border-radius: 0.375rem;
-    font-size: 0.72rem;
-    color: theme('colors.teal.DEFAULT');
-    text-decoration: none;
-    transition: background 0.15s;
-  }
-  .ref-link:hover { background: theme('colors.teal.DEFAULT / 8%'); }
-
-  /* ─── セクション見出し（section-card 内） ────────────────────────── */
-  .section-heading {
-    font-family: var(--font-display, sans-serif);
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
-  .info-heading { color: theme('colors.moon.DEFAULT'); }
-  .subsection-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: theme('colors.moon.faint');
-    margin-bottom: 0.5rem;
-  }
-
-  /* ─── 報酬カード ─────────────────────────────────────────────────────── */
-  .ft-reward-card {
-    background: theme('colors.night.50 / 60%');
-    border: 1px solid theme('colors.teal.DEFAULT / 15%');
-    border-radius: 0.5rem;
-    padding: 0.65rem 0.875rem;
-  }
-
-  /* ─── 右サイドバー TOC ──────────────────────────────────────────────── */
-  .tower-toc {
-    width: 13rem;
-    flex-shrink: 0;
-    position: sticky;
-    top: 5rem;
-    max-height: calc(100vh - 6rem);
-    overflow-y: auto;
-  }
-  .toc-inner { padding: 0.75rem; background: theme('colors.night.50 / 60%'); border: 1px solid theme('colors.white / 7%'); border-radius: 0.75rem; }
-  .toc-label { font-size: 0.65rem; font-weight: 700; color: theme('colors.moon.faint'); margin-bottom: 0.5rem; padding: 0 0.25rem; }
-  .toc-route { display: flex; flex-direction: column; gap: 0.1rem; }
-  .toc-item {
-    display: block;
-    padding: 0.3rem 0.5rem;
-    border-radius: 0.375rem;
-    font-size: 0.72rem;
-    color: theme('colors.moon.faint');
-    text-decoration: none;
-    transition: color 0.15s, background 0.15s;
-    border-left: 2px solid transparent;
-  }
-  .toc-item:hover { color: theme('colors.moon.DEFAULT'); background: theme('colors.white / 4%'); }
-  .toc-item.active { color: theme('colors.moon.light'); background: theme('colors.white / 6%'); }
-  .toc-info.active  { border-left-color: theme('colors.teal.DEFAULT'); }
-  .toc-prep.active  { border-left-color: theme('colors.indigo.400'); }
-  .toc-boss.active  { border-left-color: theme('colors.crimson.DEFAULT'); }
-  .toc-trash.active { border-left-color: theme('colors.amber.500'); }
-  .toc-final.active { border-left-color: theme('colors.red.600'); }
-  .toc-divider { height: 1px; background: theme('colors.white / 7%'); margin: 0.35rem 0.25rem; }
-
-  /* ─── レスポンシブ ───────────────────────────────────────────────────── */
-  @media (max-width: 1023px) {
-    .tower-layout { flex-direction: column; }
-    .tower-toc { width: 100%; position: static; max-height: none; }
-    .toc-route { flex-direction: row; flex-wrap: wrap; }
-  }
-</style>

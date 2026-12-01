@@ -1,0 +1,409 @@
+---
+// フォークタワー（力の塔・魔の塔・極魔の塔）共通のページ部品。
+// 方針: ギミックの「何が起きるか」だけを載せ、攻略のやり方（割り当て・マーカー・安全地帯の取り方・担当ジョブ）は載せない。
+//       攻略法は時期や募集によって変わるため（2026-12-01 本人の指示）。
+import TocObserver from '../ui/TocObserver.svelte';
+
+export type Gimmick = { name: string; text: string };
+export type Block = { label: string; items: string[] };
+export type TowerSection = {
+  id: string;
+  kind: 'boss' | 'trash' | 'final';
+  badge: string;
+  title: string;
+  blocks?: Block[];          // 進行・仕掛け・敵などの説明
+  gimmicks?: Gimmick[];      // ギミック名と何が起きるか
+  timeline?: { t: string; text: string; warn?: boolean }[];
+  refs?: { label: string; href: string }[];
+};
+export type EntryColumn = { label: string; items: string[]; ordered?: boolean };
+
+interface Props {
+  title: string;
+  lead: string;
+  entryTitle: string;
+  entry: EntryColumn[][];    // 2列。列ごとに複数の小見出し
+  sections: TowerSection[];
+  rewards: { item: string; how: string; icon?: string }[];
+  sources: { label: string; href: string }[];
+  note?: string;
+}
+const { title, lead, entryTitle, entry, sections, rewards, sources, note } = Astro.props;
+const HEADER = { boss: 'boss-header', trash: 'trash-header', final: 'final-header' } as const;
+const BADGE  = { boss: 'badge-boss',  trash: 'badge-trash',  final: 'badge-final' } as const;
+const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' } as const;
+---
+
+<div class="page-hero">
+  <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+    <h1 class="text-2xl md:text-3xl font-bold text-moon-light">{title}</h1>
+    <p class="text-xs text-slate mt-2">{lead}</p>
+  </div>
+</div>
+
+<div class="container mx-auto px-4 py-12 max-w-6xl">
+  <div class="tower-layout">
+    <div class="tower-main">
+
+      <section id="entry" class="section-card mb-8">
+        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">{entryTitle}</h2>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          {entry.map(col => (
+            <div>
+              {col.map((blk, i) => (
+                <>
+                  <h3 class={`subsection-label ${i > 0 ? 'mt-4' : ''}`}>{blk.label}</h3>
+                  {blk.ordered ? (
+                    <ol class="space-y-1.5 text-xs text-slate leading-relaxed list-decimal list-inside">
+                      {blk.items.map(t => <li set:html={t} />)}
+                    </ol>
+                  ) : (
+                    <ul class="space-y-1.5 text-xs text-slate leading-relaxed">
+                      {blk.items.map(t => <li set:html={t} />)}
+                    </ul>
+                  )}
+                </>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {sections.map(sec => (
+        <section id={sec.id} class="tower-section mb-8">
+          <div class={`ts-header ${HEADER[sec.kind]}`}>
+            <div class="ts-title-group">
+              <span class={`ts-badge ${BADGE[sec.kind]}`}>{sec.badge}</span>
+              <h2 class="ts-title">{sec.title}</h2>
+            </div>
+          </div>
+          <div class="ts-body">
+            {sec.blocks?.map(b => (
+              <>
+                <h4>{b.label}</h4>
+                <ul>{b.items.map(t => <li set:html={t} />)}</ul>
+              </>
+            ))}
+            {sec.gimmicks && (
+              <>
+                <h4>ギミック</h4>
+                <ul>
+                  {sec.gimmicks.map(g => <li><strong>{g.name}</strong> — <Fragment set:html={g.text} /></li>)}
+                </ul>
+              </>
+            )}
+            {sec.timeline && (
+              <>
+                <h4>タイムライン</h4>
+                <ol class="timeline">
+                  {sec.timeline.map(r => <li><span class="tl-t">{r.t}</span> {r.warn ? <span class="warn">{r.text}</span> : r.text}</li>)}
+                </ol>
+              </>
+            )}
+            {sec.refs && (
+              <div class="ref-links">
+                {sec.refs.map(r => <a href={r.href} class="ref-link" target="_blank" rel="noopener">{r.label}</a>)}
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+
+      <section id="rewards" class="section-card mb-8">
+        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">報酬</h2>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead><tr><th>報酬</th><th>入手</th></tr></thead>
+            <tbody>
+              {rewards.map(r => (
+                <tr>
+                  <td class="text-moon-light text-sm">{r.icon && <img src={r.icon} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />}{r.item}</td>
+                  <td class="text-sm text-slate" set:html={r.how} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {note && <p class="text-xs text-slate mt-4 leading-relaxed">{note}</p>}
+        <p class="text-xs text-slate mt-3 leading-relaxed">
+          出典：{sources.map((s, i) => <>{i > 0 && '、'}<a href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}
+        </p>
+      </section>
+
+    </div>
+
+    <aside class="tower-toc">
+      <div class="toc-inner">
+        <p class="toc-label">目次</p>
+        <nav class="toc-route">
+          <a href="#entry" class="toc-item toc-info">入場・ルール</a>
+          <div class="toc-divider"></div>
+          {sections.map(sec => <a href={`#${sec.id}`} class={`toc-item ${TOC[sec.kind]}`}>{sec.badge} {sec.title}</a>)}
+          <div class="toc-divider"></div>
+          <a href="#rewards" class="toc-item toc-info">報酬</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<TocObserver client:idle />
+
+<style>
+  /* ─── 2カラムレイアウト ───────────────────────────────────────────────── */
+  .tower-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+  .tower-main { flex: 1; min-width: 0; }
+
+  /* ─── セクション共通 ─────────────────────────────────────────────────── */
+  .tower-section {
+    background: theme('colors.night.50 / 70%');
+    border: 1px solid theme('colors.white / 7%');
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .ts-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid theme('colors.white / 7%');
+  }
+  .boss-header  { background: theme('colors.crimson.DEFAULT / 8%'); border-bottom-color: theme('colors.crimson.DEFAULT / 20%');  }
+  .trash-header { background: theme('colors.amber.500 / 7%'); border-bottom-color: theme('colors.amber.500 / 20%'); }
+  .prep-header  { background: theme('colors.indigo.500 / 7%'); border-bottom-color: theme('colors.indigo.500 / 20%'); }
+  .final-header { background: theme('colors.red.600 / 12%'); border-bottom-color: theme('colors.red.600 / 30%');  }
+
+  .ts-title-group {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ts-title {
+    font-family: var(--font-display, sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: theme('colors.moon.light');
+    line-height: 1.3;
+  }
+  .ts-sub {
+    font-size: 0.72rem;
+    color: theme('colors.moon.faint');
+    font-weight: 400;
+  }
+  .ts-badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  /* .badge-boss / .badge-trash / .badge-prep / .badge-final は global.css に集約 */
+
+  .ts-body { padding: 1rem 1.25rem; }
+  .ts-body h4 {
+    color: theme('colors.moon.dim');
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin: 1rem 0 0.3rem;
+    letter-spacing: 0.04em;
+  }
+  .ts-body h4:first-child { margin-top: 0; }
+  .ts-body ul  { padding-left: 1.2rem; margin: 0; }
+  .ts-body li  { color: theme('colors.moon.DEFAULT'); font-size: 0.82rem; line-height: 1.65; }
+  .ts-body li strong { color: theme('colors.moon.light'); }
+  .warn { color: theme('colors.red.400'); font-weight: 700; }
+  .tip  { color: theme('colors.gold.DEFAULT'); font-weight: 700; }
+
+  /* ─── 必須ジョブチップ ───────────────────────────────────────────────── */
+  .job-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+  .job-chip {
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .job-chip { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .job-chip.req { background: theme('colors.crimson.DEFAULT / 15%'); color: theme('colors.red.300'); border: 1px solid theme('colors.crimson.DEFAULT / 35%'); }
+  .job-chip.rec { background: theme('colors.teal.DEFAULT / 10%'); color: theme('colors.teal.glow'); border: 1px solid theme('colors.teal.DEFAULT / 25%'); }
+  .job-chip-icon { height: 1.1rem; width: auto; flex-shrink: 0; image-rendering: pixelated; }
+
+  /* ─── サポートジョブリスト ──────────────────────────────────────────────── */
+  .support-job-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+  .sj-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; }
+  .sj-icon { height: 1.6rem; width: auto; image-rendering: pixelated; flex-shrink: 0; }
+  .sj-job { color: theme('colors.slate.200'); font-weight: 600; white-space: nowrap; min-width: 5rem; }
+  .sj-req { font-weight: 600; white-space: nowrap; min-width: 10rem; }
+  .sj-req.req { color: theme('colors.red.300'); }
+  .sj-req.rec { color: theme('colors.teal.glow'); }
+  .sj-role { color: theme('colors.slate.DEFAULT'); }
+
+  /* ─── マーカーテーブル ───────────────────────────────────────────────── */
+  .marker-table-wrap { overflow-x: auto; margin-bottom: 0.5rem; }
+  .marker-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+  }
+  .marker-table th {
+    background: theme('colors.white / 5%');
+    color: theme('colors.moon.faint');
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .marker-table td {
+    color: theme('colors.moon.DEFAULT');
+    padding: 0.3rem 0.6rem;
+    border-top: 1px solid theme('colors.white / 5%');
+  }
+  .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot-a     { background: theme('colors.blue.400'); }
+  .dot-b     { background: theme('colors.gold.DEFAULT'); }
+  .dot-c     { background: theme('colors.violet.400'); }
+  .dot-green { background: theme('colors.green.400'); }
+  .dot-red   { background: theme('colors.red.400'); }
+  .dot-blue  { background: theme('colors.blue.400'); }
+
+  /* ─── タイムライン ───────────────────────────────────────────────────── */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: 2px solid theme('colors.teal.DEFAULT / 20%');
+    padding-left: 0.75rem;
+  }
+  .timeline li {
+    color: theme('colors.moon.DEFAULT');
+    font-size: 0.8rem;
+    line-height: 1.6;
+    padding: 0.15rem 0;
+    position: relative;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -0.85rem;
+    top: 0.5rem;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: theme('colors.teal.DEFAULT / 50%');
+  }
+  .tl-t {
+    display: inline-block;
+    min-width: 3rem;
+    color: theme('colors.teal.DEFAULT');
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* ─── 動画カード ─────────────────────────────────────────────────────── */
+  .video-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+  .video-card {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid theme('colors.white / 10%');
+    background: theme('colors.night.50 / 80%');
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .video-card:hover { border-color: theme('colors.teal.DEFAULT / 40%'); transform: translateY(-2px); }
+  .video-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .video-info { padding: 0.4rem 0.5rem; }
+  .video-title { font-size: 0.7rem; color: theme('colors.moon.DEFAULT'); line-height: 1.4; }
+  .video-ch { font-size: 0.65rem; color: theme('colors.moon.faint'); margin-top: 0.2rem; }
+
+  /* ─── 参照リンク（動画IDなし時） ───────────────────────────────────── */
+  .ref-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  .ref-link {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid theme('colors.teal.DEFAULT / 30%');
+    border-radius: 0.375rem;
+    font-size: 0.72rem;
+    color: theme('colors.teal.DEFAULT');
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .ref-link:hover { background: theme('colors.teal.DEFAULT / 8%'); }
+
+  /* ─── セクション見出し（section-card 内） ────────────────────────── */
+  .section-heading {
+    font-family: var(--font-display, sans-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .info-heading { color: theme('colors.moon.DEFAULT'); }
+  .subsection-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: theme('colors.moon.faint');
+    margin-bottom: 0.5rem;
+  }
+
+  /* ─── 報酬カード ─────────────────────────────────────────────────────── */
+  .ft-reward-card {
+    background: theme('colors.night.50 / 60%');
+    border: 1px solid theme('colors.teal.DEFAULT / 15%');
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.875rem;
+  }
+
+  /* ─── 右サイドバー TOC ──────────────────────────────────────────────── */
+  .tower-toc {
+    width: 13rem;
+    flex-shrink: 0;
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+  .toc-inner { padding: 0.75rem; background: theme('colors.night.50 / 60%'); border: 1px solid theme('colors.white / 7%'); border-radius: 0.75rem; }
+  .toc-label { font-size: 0.65rem; font-weight: 700; color: theme('colors.moon.faint'); margin-bottom: 0.5rem; padding: 0 0.25rem; }
+  .toc-route { display: flex; flex-direction: column; gap: 0.1rem; }
+  .toc-item {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.72rem;
+    color: theme('colors.moon.faint');
+    text-decoration: none;
+    transition: color 0.15s, background 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .toc-item:hover { color: theme('colors.moon.DEFAULT'); background: theme('colors.white / 4%'); }
+  .toc-item.active { color: theme('colors.moon.light'); background: theme('colors.white / 6%'); }
+  .toc-info.active  { border-left-color: theme('colors.teal.DEFAULT'); }
+  .toc-prep.active  { border-left-color: theme('colors.indigo.400'); }
+  .toc-boss.active  { border-left-color: theme('colors.crimson.DEFAULT'); }
+  .toc-trash.active { border-left-color: theme('colors.amber.500'); }
+  .toc-final.active { border-left-color: theme('colors.red.600'); }
+  .toc-divider { height: 1px; background: theme('colors.white / 7%'); margin: 0.35rem 0.25rem; }
+
+  /* ─── レスポンシブ ───────────────────────────────────────────────────── */
+  @media (max-width: 1023px) {
+    .tower-layout { flex-direction: column; }
+    .tower-toc { width: 100%; position: static; max-height: none; }
+    .toc-route { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
