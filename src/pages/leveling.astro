@@ -4,35 +4,55 @@ import TableOfContents from '../components/ui/TableOfContents.svelte';
 import { itemIconUrl, ITEM_ICONS } from '../data/items';
 
 // ─── データ出典 ────────────────────────────────────────────────────────────────
-// ナレッジレベル必要知見テーブル: https://browsegames.net/ff14/ff14蜃気楼の島クレセントアイル.html
+// ナレッジレベル必要知見テーブル: FF14ゲームデータ MKDGrowData（2026.11.03版。キー=現在のLv、値=次のLvまでに必要な知見）
 // サポートEXP獲得量: https://game8.jp/ff14/696131
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const crestIconUrl = (id: string) => `${BASE}/icons/support-jobs/crests/${id}.png`;
 const QUEST_URL = 'https://jp.finalfantasyxiv.com/lodestone/playguide/db/quest/';
 
-// ナレッジレベル必要知見テーブル（出典: browsegames.net）
+// ナレッジレベル必要知見テーブル（出典: ゲームデータ MKDGrowData）
 type KnowledgeRow = { lv: number; required: number; total: number; unlock?: string };
 const knowledgeTable: KnowledgeRow[] = [
-  { lv:  2, required:     100, total:      100 },
-  { lv:  3, required:     600, total:      700 },
-  { lv:  4, required:   2800,  total:     3500 },
-  { lv:  5, required:   8000,  total:    11500, unlock: 'デスペナルティ発生' },
-  { lv:  6, required:  15500,  total:    27000 },
-  { lv:  7, required:  25000,  total:    52000 },
-  { lv:  8, required:  30800,  total:    82800 },
-  { lv:  9, required:  37000,  total:   119800 },
-  { lv: 10, required:  43740,  total:   163540 },
-  { lv: 11, required:  50940,  total:   214480 },
-  { lv: 12, required:  58640,  total:   273120 },
-  { lv: 13, required:  66750,  total:   339870 },
-  { lv: 14, required:  77500,  total:   417370 },
-  { lv: 15, required:  89000,  total:   506370 },
-  { lv: 16, required: 103160,  total:   609530 },
-  { lv: 17, required: 118200,  total:   727730 },
-  { lv: 18, required: 136200,  total:   863930 },
-  { lv: 19, required: 155400,  total:  1019330 },
-  { lv: 20, required: 177800,  total:  1197130, unlock: 'メインクエスト「断絶した文明」解放' },
+  { lv:  2, required:     200, total:      200 },
+  { lv:  3, required:     600, total:      800 },
+  { lv:  4, required:    2160, total:     2960 },
+  { lv:  5, required:    5000, total:     7960, unlock: 'デスペナルティ発生' },
+  { lv:  6, required:    8160, total:    16120 },
+  { lv:  7, required:   11370, total:    27490 },
+  { lv:  8, required:   12320, total:    39810 },
+  { lv:  9, required:   13220, total:    53030 },
+  { lv: 10, required:   14110, total:    67140 },
+  { lv: 11, required:   14990, total:    82130 },
+  { lv: 12, required:   15850, total:    97980 },
+  { lv: 13, required:   16690, total:   114670 },
+  { lv: 14, required:   17620, total:   132290 },
+  { lv: 15, required:   18550, total:   150840 },
+  { lv: 16, required:   19840, total:   170680 },
+  { lv: 17, required:   21110, total:   191790 },
+  { lv: 18, required:   22700, total:   214490 },
+  { lv: 19, required:   22860, total:   237350 },
+  { lv: 20, required:   23400, total:   260750, unlock: 'クエスト「断絶した文明」の進行に必要' },
+  { lv: 21, required:   30000, total:   290750 },
+  { lv: 22, required:   37540, total:   328290 },
+  { lv: 23, required:   45000, total:   373290 },
+  { lv: 24, required:   52440, total:   425730 },
+  { lv: 25, required:   59850, total:   485580 },
+  { lv: 26, required:   67250, total:   552830 },
+  { lv: 27, required:   74660, total:   627490 },
+  { lv: 28, required:   82070, total:   709560 },
+  { lv: 29, required:   89520, total:   799080 },
+  { lv: 30, required:   96990, total:   896070 },
+  { lv: 31, required:  104530, total:  1000600 },
+  { lv: 32, required:  108550, total:  1109150 },
+  { lv: 33, required:  112480, total:  1221630 },
+  { lv: 34, required:  116360, total:  1337990 },
+  { lv: 35, required:  120180, total:  1458170 },
+  { lv: 36, required:  123980, total:  1582150 },
+  { lv: 37, required:  125550, total:  1707700 },
+  { lv: 38, required:  127210, total:  1834910 },
+  { lv: 39, required:  128970, total:  1963880 },
+  { lv: 40, required:  130210, total:  2094090, unlock: 'クエスト「「魔の塔」へ」の進行・フォークタワー：魔の塔の挑戦に必要' },
 ];
 
 // 知見獲得源（獲得量はコンテンツ・状況により変動するため参考情報のみ）
@@ -48,22 +68,30 @@ const knowledgeSources: KnowledgeSource[] = [
 // サポートジョブ EXP 一覧（マスターまでの総計）
 type SupportJobExp = { id: string; name: string; masterExp: number; acquire: string };
 const supportJobs: SupportJobExp[] = [
-  { id: 'freelancer', name: 'すっぴん',    masterExp: 237200, acquire: '他ジョブのマスター数でLvアップ（EXP不要）' },
-  { id: 'chemist',    name: '薬師',        masterExp: 14000,  acquire: '十二都市銀貨 1,000 枚' },
-  { id: 'bard',       name: '吟遊詩人',    masterExp: 14400,  acquire: 'クエスト進行で自動入手' },
-  { id: 'berserker',  name: 'バーサーカー', masterExp: 14400,  acquire: 'CE「クレセント・バーサーカー」ドロップ' },
-  { id: 'cannoneer',  name: '砲撃士',      masterExp: 14400,  acquire: '十二都市銀貨 1,000 枚' },
-  { id: 'mystknight', name: '魔法剣士',    masterExp: 14400,  acquire: '十二都市銀貨 1,000 枚' },
-  { id: 'dancer',     name: '踊り子',      masterExp: 14400,  acquire: '十二都市銀貨 1,000 枚' },
-  { id: 'geomancer',  name: '風水士',      masterExp: 14400,  acquire: '十二都市金貨 1,600 枚' },
-  { id: 'gladiator',  name: '剣闘士',      masterExp: 14400,  acquire: '十二都市金貨 1,600 枚' },
-  { id: 'knight',     name: 'ナイト',      masterExp: 16800,  acquire: 'クエスト進行で自動入手' },
-  { id: 'monk',       name: 'モンク',      masterExp: 16800,  acquire: 'クエスト進行で自動入手' },
-  { id: 'ranger',     name: '狩人',        masterExp: 16800,  acquire: 'CE「黒の連隊」ドロップ' },
-  { id: 'oracle',     name: '予言士',      masterExp: 16800,  acquire: 'CE「二足の獅子ランパントライオン」ドロップ' },
-  { id: 'timemage',   name: '時魔道士',    masterExp: 16800,  acquire: '十二都市銀貨 1,000 枚' },
-  { id: 'samurai',    name: '侍',          masterExp: 19200,  acquire: '十二都市金貨 1,600 枚' },
-  { id: 'thief',      name: 'シーフ',      masterExp: 19200,  acquire: '十二都市金貨 1,600 枚' },
+  { id: 'freelancer', name: 'すっぴん', masterExp: 449000, acquire: '他ジョブのマスター数でLvアップ（EXP不要）' },
+  { id: 'chemist', name: '薬師', masterExp: 14000, acquire: '十二都市銀貨 1,000 枚' },
+  { id: 'berserker', name: 'バーサーカー', masterExp: 14400, acquire: 'CE「クレセント・バーサーカー」ドロップ' },
+  { id: 'bard', name: '吟遊詩人', masterExp: 14400, acquire: 'クエスト進行で自動入手' },
+  { id: 'geomancer', name: '風水士', masterExp: 14400, acquire: '十二都市金貨 1,600 枚' },
+  { id: 'cannoneer', name: '砲撃士', masterExp: 14400, acquire: '十二都市銀貨 1,000 枚' },
+  { id: 'mystknight', name: '魔法剣士', masterExp: 14400, acquire: '十二都市銀貨 1,000 枚' },
+  { id: 'gladiator', name: '剣闘士', masterExp: 14400, acquire: '十二都市金貨 1,600 枚' },
+  { id: 'dancer', name: '踊り子', masterExp: 14400, acquire: '十二都市銀貨 1,000 枚' },
+  { id: 'knight', name: 'ナイト', masterExp: 16800, acquire: 'クエスト進行で自動入手' },
+  { id: 'monk', name: 'モンク', masterExp: 16800, acquire: 'クエスト進行で自動入手' },
+  { id: 'ranger', name: '狩人', masterExp: 16800, acquire: 'CE「黒の連隊」ドロップ' },
+  { id: 'timemage', name: '時魔道士', masterExp: 16800, acquire: '十二都市銀貨 1,000 枚' },
+  { id: 'oracle', name: '予言士', masterExp: 16800, acquire: 'CE「ランパントライオン」ドロップ' },
+  { id: 'samurai', name: '侍', masterExp: 19200, acquire: '十二都市金貨 1,600 枚' },
+  { id: 'thief', name: 'シーフ', masterExp: 19200, acquire: '十二都市金貨 1,600 枚' },
+  { id: 'dragoon', name: '竜騎士', masterExp: 21600, acquire: '十二都市白金貨 1,600 枚' },
+  { id: 'bluemage', name: '青魔道士', masterExp: 21600, acquire: 'CE「ペイルマギア」ドロップ' },
+  { id: 'whitemage', name: '白魔道士', masterExp: 25200, acquire: '十二都市白銀貨 1,000 枚' },
+  { id: 'blackmage', name: '黒魔道士', masterExp: 25200, acquire: '十二都市白銀貨 1,000 枚' },
+  { id: 'ninja', name: '忍者', masterExp: 28800, acquire: '十二都市白銀貨 1,000 枚' },
+  { id: 'summoner', name: '召喚士', masterExp: 28800, acquire: '十二都市白金貨 1,600 枚' },
+  { id: 'necromancer', name: 'ネクロマンサー', masterExp: 28800, acquire: 'CE「マギ・ネクロマンサー」ドロップ' },
+  { id: 'redmage', name: '赤魔道士', masterExp: 31800, acquire: '十二都市白銀貨 1,000 枚' },
 ];
 
 // サポート EXP 獲得源（出典: https://game8.jp/ff14/696131）
@@ -88,7 +116,7 @@ const tocItems = [
 
 <BaseLayout
   title="レベリングのすすめ | クレセントアイル | FF14"
-  description="FF14 クレセントアイル（パッチ 7.25）のレベリングガイド。ナレッジレベル 20 までの知見稼ぎと、その後のサポートジョブレベリングを解説。"
+  description="FF14 クレセントアイル（パッチ 7.55）のレベリングガイド。ナレッジレベル 40 までの必要知見と、全24種のサポートジョブのレベリングを解説。"
 >
   <!-- Hero -->
   <div class="page-hero">
@@ -111,12 +139,12 @@ const tocItems = [
             <p class="text-slate text-sm leading-relaxed mb-4">
               クレセントアイル専用の成長指標です。
               「<span class="text-teal font-medium"><img src={itemIconUrl(65117)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />知見</span>」という専用経験値を積んでレベルアップします。
-              上限は <span class="text-gold font-semibold">Lv.20</span>（パッチ 7.25 時点）。
+              上限は <span class="text-gold font-semibold">Lv.40</span>（パッチ 7.55 時点）。
             </p>
             <p class="text-slate text-sm leading-relaxed mb-4">
               ナレッジレベルはメインクエストの進行条件にもなっており、
               クエスト「<a href={`${QUEST_URL}ffb2bfa8205/`} class="eorzeadb_link">断絶した文明</a>」の受注には <span class="text-gold font-semibold">Lv.20</span> が必要です。
-              ストーリーを完走するにはナレッジ Lv.20 を目指す必要があります。
+              北征編では、クエスト「「魔の塔」へ」の進行と「フォークタワー：魔の塔」への挑戦に <span class="text-gold font-semibold">Lv.40</span> が必要です。
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
@@ -181,7 +209,7 @@ const tocItems = [
         <!-- ━━━ 必要知見テーブル ━━━ -->
         <section id="sec-knowledge-table" class="mb-12">
           <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-            必要知見テーブル（Lv.1 → 20）
+            必要知見テーブル（Lv.1 → 40）
           </h2>
 
           <div class="section-card">
@@ -225,12 +253,12 @@ const tocItems = [
         <!-- ━━━ サポートジョブのレベリング ━━━ -->
         <section id="sec-support-overview" class="mb-12">
           <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-            サポートジョブのレベリング（ナレッジ Lv.20 以降）
+            サポートジョブのレベリング
           </h2>
 
           <div class="section-card mb-4">
             <p class="text-slate text-sm leading-relaxed mb-4">
-              ナレッジレベルが上限の <span class="text-gold font-semibold">Lv.20</span> に達した後も、
+              ナレッジレベルが上限の <span class="text-gold font-semibold">Lv.40</span> に達した後も、
               <span class="text-teal font-medium"><img src={itemIconUrl(65120)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />サポート経験値</span>
               を稼いでサポートジョブをレベルアップし続けることができます。
             </p>

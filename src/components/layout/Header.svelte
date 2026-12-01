@@ -29,14 +29,29 @@
     },
     {
       label: '宝箱の配置',
-      sub: [{ href: '/crescent-isle/chests/', label: 'クレセントアイル', zone: 'south' }],
+      sub: [
+        { href: '/crescent-isle/chests/',       label: '南征編', zone: 'south' },
+        { href: '/crescent-isle/chests-north/', label: '北征編', zone: 'north' },
+      ],
     },
   ];
 
+  // クリック・タップで開いているドロップダウン（ホバーでも開く）
+  let openLabel = null;
+  const toggle = (label) => { openLabel = openLabel === label ? null : label; };
+
   onMount(() => {
     const onScroll = () => { scrolled = window.scrollY > 20; };
+    const onDocClick = (e) => { if (!e.target.closest('.nav-dropdown')) openLabel = null; };
+    const onKey = (e) => { if (e.key === 'Escape') openLabel = null; };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    document.addEventListener('click', onDocClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
   });
 </script>
 
@@ -77,20 +92,29 @@
 
         {:else}
           <!-- 複数エリア → ドロップダウン -->
-          <div class="relative group">
-            <button class="nav-item cursor-default">
+          <div class="nav-dropdown relative" class:open={openLabel === item.label}>
+            <button
+              type="button"
+              class="nav-item"
+              aria-haspopup="true"
+              aria-expanded={openLabel === item.label}
+              on:click={() => toggle(item.label)}
+            >
               <span>{item.label}</span>
               <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
-            <div class="dropdown-panel hidden group-hover:block">
-              {#each item.sub as s}
-                <a href={s.href} class="dropdown-item zone-{s.zone}">
-                  <span class="zone-dot"></span>
-                  {s.label}
-                </a>
-              {/each}
+            <!-- パネルとボタンの間に隙間を作らない（隙間でホバーが外れて閉じていた） -->
+            <div class="dropdown-wrap">
+              <div class="dropdown-panel">
+                {#each item.sub as s}
+                  <a href={s.href} class="dropdown-item zone-{s.zone}">
+                    <span class="zone-dot"></span>
+                    {s.label}
+                  </a>
+                {/each}
+              </div>
             </div>
           </div>
         {/if}
@@ -202,11 +226,19 @@
   }
 
   /* ─── ドロップダウン ─── */
-  .dropdown-panel {
+  .dropdown-wrap {
+    display: none;
     position: absolute;
-    top: calc(100% + 4px);
+    top: 100%;
     left: 50%;
     transform: translateX(-50%);
+    padding-top: 4px;
+    z-index: 60;
+  }
+  .nav-dropdown:hover .dropdown-wrap,
+  .nav-dropdown:focus-within .dropdown-wrap,
+  .nav-dropdown.open .dropdown-wrap { display: block; }
+  .dropdown-panel {
     min-width: 10rem;
     background: theme('colors.night.DEFAULT / 97%');
     border: 1px solid theme('colors.teal.DEFAULT / 20%');
@@ -214,7 +246,6 @@
     padding: 0.375rem;
     box-shadow: 0 8px 24px theme('colors.black / 50%');
     backdrop-filter: blur(12px);
-    z-index: 60;
   }
   .dropdown-item {
     display: flex;

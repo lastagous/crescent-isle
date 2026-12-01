@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MapViewer from '../components/ui/MapViewer.svelte';
+import { itemIconUrl } from '../data/items';
+
+// ─── データ出典 ────────────────────────────────────────────────────────────────
+// 銀箱・銅箱・ポット宝箱・にんじんの座標: クレセント・コンパス 北征編（https://north-compass.herpa-games.com/）の掲載データ。
+//   同ツールの出典: Game8（https://game8.jp/ff14/694492 ほか）、Icy Veins（Infi 氏作成マップ）、FFXIV Community Wiki、lynn.pet。
+//   座標はおおよその目安（同ツールの注記どおり）。宝箱の出現地点はゲームのクライアントデータに含まれない。
+// 中身: https://game8.jp/ff14/696125 ・ https://game8.jp/ff14/694493 ・ https://game8.jp/ff14/696429（北征編の目玉アイテム）
+// 魔道通路: ゲームデータ（MapMarker 741）
+
+const g2p = (gx: number, gy: number) => ({
+  x: Math.round(((gx - 1) / 41) * 800),
+  y: Math.round(((gy - 1) / 41) * 800),
+});
+const pos = (gx: number, gy: number) => `X:${gx.toFixed(1)} Y:${gy.toFixed(1)}`;
+
+const silverData = [
+  { gx: 29.1, gy: 18.0 },
+  { gx: 21.4, gy: 5.2 },
+  { gx: 21.0, gy: 34.1 },
+  { gx: 8.8, gy: 18.6 },
+  { gx: 34.2, gy: 4.8 },
+  { gx: 8.6, gy: 40.8 },
+  { gx: 5.2, gy: 7.5 },
+  { gx: 25.9, gy: 20.9, under: true },
+];
+const copperData = [
+  { gx: 35.0, gy: 40.6 },
+  { gx: 37.7, gy: 34.9 },
+  { gx: 35.0, gy: 36.1 },
+  { gx: 36.6, gy: 31.6 },
+  { gx: 26.4, gy: 35.0 },
+  { gx: 35.9, gy: 26.9 },
+  { gx: 30.5, gy: 23.6 },
+  { gx: 34.5, gy: 18.3 },
+  { gx: 31.1, gy: 17.4 },
+  { gx: 26.6, gy: 9.4 },
+  { gx: 21.0, gy: 12.7 },
+  { gx: 16.2, gy: 12.7 },
+  { gx: 16.8, gy: 7.1 },
+  { gx: 24.4, gy: 4.1 },
+  { gx: 34.7, gy: 14.2 },
+  { gx: 40.5, gy: 14.3 },
+  { gx: 34.6, gy: 10.4 },
+  { gx: 29.3, gy: 6.8 },
+  { gx: 23.0, gy: 32.2 },
+  { gx: 21.2, gy: 37.0 },
+  { gx: 15.9, gy: 32.8 },
+  { gx: 12.8, gy: 24.8 },
+  { gx: 16.3, gy: 37.7 },
+  { gx: 11.4, gy: 36.6 },
+  { gx: 9.2, gy: 33.0 },
+  { gx: 6.0, gy: 29.0 },
+  { gx: 8.8, gy: 26.3 },
+  { gx: 3.0, gy: 25.4 },
+  { gx: 9.7, gy: 21.3 },
+  { gx: 3.9, gy: 15.2 },
+  { gx: 9.8, gy: 16.3 },
+  { gx: 16.4, gy: 16.1 },
+  { gx: 7.3, gy: 13.5 },
+  { gx: 7.5, gy: 10.2 },
+  { gx: 12.7, gy: 10.3 },
+  { gx: 11.0, gy: 5.8 },
+  { gx: 23.2, gy: 15.9 },
+  { gx: 22.4, gy: 19.3 },
+  { gx: 18.1, gy: 18.4 },
+  { gx: 18.2, gy: 23.4 },
+  { gx: 34.1, gy: 3.3 },
+  { gx: 34.3, gy: 7.5 },
+  { gx: 37.8, gy: 8.3 },
+  { gx: 38.8, gy: 4.0 },
+  { gx: 9.6, gy: 36.8 },
+  { gx: 7.5, gy: 40.0 },
+  { gx: 4.3, gy: 37.0 },
+  { gx: 5.5, gy: 34.1 },
+  { gx: 4.3, gy: 9.3 },
+  { gx: 2.9, gy: 6.6 },
+  { gx: 6.8, gy: 3.9 },
+  { gx: 13.1, gy: 2.6 },
+  { gx: 18.6, gy: 27.6, under: true },
+  { gx: 22.3, gy: 24.9, under: true },
+  { gx: 24.7, gy: 21.8, under: true },
+  { gx: 27.8, gy: 25.0, under: true },
+  { gx: 30.4, gy: 30.8 },
+  { gx: 27.1, gy: 14.4 },
+  { gx: 15.7, gy: 24.0, under: true },
+  { gx: 25.9, gy: 39.8 },
+];
+const potData = [
+  { gx: 30.4, gy: 3.0 },
+  { gx: 28.0, gy: 3.7 },
+  { gx: 16.5, gy: 4.2 },
+  { gx: 21.6, gy: 4.0 },
+  { gx: 24.6, gy: 4.6 },
+  { gx: 22.2, gy: 5.9 },
+  { gx: 17.7, gy: 6.2 },
+  { gx: 19.8, gy: 6.8 },
+  { gx: 40.6, gy: 10.1 },
+  { gx: 39.9, gy: 12.3 },
+  { gx: 12.4, gy: 14.2 },
+  { gx: 17.1, gy: 14.5 },
+  { gx: 40.2, gy: 14.9 },
+  { gx: 30.6, gy: 15.3 },
+  { gx: 9.5, gy: 15.8 },
+  { gx: 37.9, gy: 15.9 },
+  { gx: 40.4, gy: 16.0 },
+  { gx: 29.3, gy: 18.0 },
+  { gx: 40.2, gy: 18.4 },
+  { gx: 38.2, gy: 18.6 },
+  { gx: 10.9, gy: 20.4 },
+  { gx: 37.3, gy: 20.4 },
+  { gx: 40.2, gy: 21.5 },
+  { gx: 33.4, gy: 22.2 },
+  { gx: 11.5, gy: 24.1 },
+  { gx: 10.8, gy: 24.6 },
+  { gx: 32.5, gy: 24.4 },
+  { gx: 39.4, gy: 24.7 },
+  { gx: 35.9, gy: 26.8 },
+];
+const carrotData = [
+  { gx: 40.7, gy: 3.9 },
+  { gx: 5.2, gy: 4.0 },
+  { gx: 11.4, gy: 4.2 },
+  { gx: 20.8, gy: 4.4 },
+  { gx: 34.0, gy: 4.6 },
+  { gx: 16.4, gy: 6.8 },
+  { gx: 5.1, gy: 10.3 },
+  { gx: 23.6, gy: 10.4 },
+  { gx: 10.2, gy: 12.6 },
+  { gx: 27.2, gy: 14.2 },
+  { gx: 38.5, gy: 14.7 },
+  { gx: 39.9, gy: 16.0 },
+  { gx: 18.8, gy: 18.2 },
+  { gx: 36.6, gy: 20.0 },
+  { gx: 21.6, gy: 20.8 },
+  { gx: 16.3, gy: 22.6 },
+  { gx: 39.1, gy: 23.9 },
+  { gx: 4.4, gy: 25.5 },
+  { gx: 9.3, gy: 29.0 },
+  { gx: 4.3, gy: 29.2 },
+  { gx: 2.3, gy: 36.0 },
+  { gx: 19.0, gy: 37.1 },
+  { gx: 9.8, gy: 37.4 },
+  { gx: 26.0, gy: 39.6 },
+  { gx: 9.4, gy: 40.4 },
+];
+
+
+const aetherytes = [
+  { gx: 39.1, gy: 39.1, label: '探査隊の北部ベースキャンプ' },
+  { gx: 28.6, gy: 10.4, label: '沈んだ聖堂前' },
+  { gx: 10.5, gy: 33.3, label: '浮遊遺跡' },
+  { gx: 13.7, gy: 12.6, label: '腐敗した市街地前' },
+  { gx: 21.2, gy: 20.6, label: '妖火の漁村' },
+  { gx: 30.5, gy: 32.0, label: 'カルナック城塞' },
+];
+
+type P = { gx: number; gy: number; under?: boolean };
+const mk = (list: P[], type: string, name: string, prefix: string) =>
+  list.map((p, i) => ({ id: `${prefix}${i + 1}`, type, label: `${name}${p.under ? '（地下）' : ''}`, desc: pos(p.gx, p.gy), ...g2p(p.gx, p.gy) }));
+
+const allMarkers = [
+  ...mk(silverData, 'chest', '銀箱', 's'),
+  ...mk(copperData, 'copper', '銅箱', 'c'),
+  ...mk(potData, 'pot', 'マジックポット', 'p'),
+  ...mk(carrotData, 'carrot', 'にんじん', 'r'),
+  ...aetherytes.map((a, i) => ({ id: `a${i + 1}`, type: 'aetheryte', label: a.label, desc: pos(a.gx, a.gy), ...g2p(a.gx, a.gy) })),
+];
+const silverIcon = itemIconUrl(65142);
+---
+
+<BaseLayout
+  title="宝箱の配置（北征編） | クレセントアイル | FF14"
+  description="FF14 クレセントアイル：北征編（パッチ 7.55）の銀箱8か所・銅箱60か所・マジックポット宝箱・にんじんの位置をマップで確認できます。地下の宝箱も表示します。"
+>
+  <div class="page-hero">
+    <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
+      <h1 class="font-display text-4xl md:text-5xl text-moon-light">宝箱の配置（北征編）</h1>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-12 max-w-6xl">
+
+    <section id="sec-map" class="mb-12">
+      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+        クレセントアイル：北征編
+      </h2>
+      <MapViewer
+        client:visible
+        markers={allMarkers}
+        mapWidth={800}
+        mapHeight={800}
+        mapAlt="クレセントアイル北部 宝箱・にんじん・魔道通路 マップ"
+        mapSrc="/crescent-isle/maps/o6b2_01.png"
+        mapMaxHeight="640px"
+      />
+      <p class="text-xs text-slate mt-3 leading-relaxed">
+        座標はおおよその目安です。「（地下）」の宝箱は、中央の島の南西にある小屋から入る地下空洞にあります（地下も地上と同じ座標で表示しています）。
+        <a href="./chests" class="text-teal/80 hover:text-teal">南征編の宝箱はこちら →</a>
+      </p>
+    </section>
+
+    <section id="sec-chests" class="mb-12">
+      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
+        宝箱の種類
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="section-card">
+          <h3 class="text-moon-light font-semibold mb-1">銀箱・銅箱</h3>
+          <p class="text-xs text-slate mb-3">銀箱 8 か所・銅箱 60 か所。CE や FATE のクリア、島内のモンスター討伐で、島内のどこかに出現します。銀箱の方がレアアイテムの出る確率が高めです。</p>
+          <ul class="text-xs text-slate space-y-1">
+            <li>・ラストフィキサチーフ（ファントムヴィジョン装備の強化素材）</li>
+            <li>・クレセントマギ アクセサリー（首・耳・腕）</li>
+            <li>・フォーチュンカロット</li>
+            <li>・クワイエットコリブリ、ブレイドバン、ピクニックバード</li>
+          </ul>
+        </div>
+        <div class="section-card">
+          <h3 class="text-moon-light font-semibold mb-1">マジックポット</h3>
+          <p class="text-xs text-slate mb-3">ポット FATE（「隠されのマジックポット」「飛ばされのマジックポット」）で手に入るマジカルエリクサーを使うと、宝箱のある方向へ誘導されます。</p>
+          <ul class="text-xs text-slate space-y-1">
+            <li>・クワイエットコリブリ、ピューニィメイジ など</li>
+            <li>・はずれはマテリア、マジックプリズム</li>
+          </ul>
+        </div>
+        <div class="section-card md:col-span-2">
+          <h3 class="text-moon-light font-semibold mb-1">にんじん（しあわせうさぎ）</h3>
+          <p class="text-xs text-slate mb-3">かじられたにんじんの近くでフォーチュンカロットを使うと、しあわせうさぎが宝箱へ案内します。フォーチュンカロットは銅箱から出るほか、マーケットボードでも買えます。</p>
+          <ul class="text-xs text-slate space-y-1">
+            <li>・クワイエットコリブリ、アンティークランタン、ピューニィメイジ</li>
+            <li>・クレセントマギ アクセサリー（指）、エモート「後ろを振り返る」</li>
+            <li>・ラストフィキサチーフ、フォーチュンカロット</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-slate/60 mt-3">※ 北征編の宝箱の通貨（<img src={silverIcon} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> 十二都市白銀貨など）の枚数は確認できていません。</p>
+
+      <div class="mt-4 flex flex-wrap gap-4">
+        <a href="./fate-north" class="text-xs text-teal/80 hover:text-teal transition-colors">FATE・CE 一覧（北征編）を見る →</a>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
