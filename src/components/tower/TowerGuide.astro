@@ -14,6 +14,7 @@ export type TowerSection = {
   blocks?: Block[];          // 進行・仕掛け・敵などの説明
   gimmicks?: Gimmick[];      // ギミック名と何が起きるか
   timeline?: { t: string; text: string; warn?: boolean }[];
+  damage?: { rows: { t: string; name: string; kind: string; total: number | null; split?: number | null; count?: number }[]; aa?: number | null };  // FF Logs から作ったタイムラインとダメージ（tools/timeline_to_json.py）
   refs?: { label: string; href: string }[];
 };
 export type EntryColumn = { label: string; items: string[]; ordered?: boolean };
@@ -92,12 +93,36 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
                 </ul>
               </>
             )}
-            {sec.timeline && (
+            {sec.timeline && !sec.damage && (
               <>
                 <h4>タイムライン</h4>
                 <ol class="timeline">
                   {sec.timeline.map(r => <li><span class="tl-t">{r.t}</span> {r.warn ? <span class="warn">{r.text}</span> : r.text}</li>)}
                 </ol>
+              </>
+            )}
+            {sec.damage && sec.damage.rows.length > 0 && (
+              <>
+                <h4>タイムラインとダメージ</h4>
+                <div class="overflow-x-auto">
+                  <table class="data-table dmg-table">
+                    <thead><tr><th class="w-16">時間</th><th>攻撃名</th><th class="w-24">種類</th><th class="w-28 text-right">ダメージ</th></tr></thead>
+                    <tbody>
+                      {sec.damage.rows.map(r => (
+                        <tr class={r.kind === '時間切れ' ? 'dmg-enrage' : ''}>
+                          <td class="font-mono text-xs text-slate">{r.t}</td>
+                          <td class="text-sm text-moon">{r.name}{r.count && r.count > 1 && <span class="text-xs text-slate ml-1">×{r.count}</span>}</td>
+                          <td class="text-xs text-slate">{r.kind || '—'}</td>
+                          <td class="font-mono text-sm text-right text-moon">
+                            {r.total == null ? '—' : r.total.toLocaleString()}
+                            {r.split && r.split > 1 && <span class="text-xs text-slate block">{r.split}人で頭割り</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p class="dmg-note">ダメージは FF Logs の上位の撃破記録から、同じ攻撃の中央値を 500 単位に丸めた軽減前の値（ひとり当たり。頭割りは合計）。装備や人数で変わります。後半の時刻は、時間切れまで続いた記録のものです。{sec.damage.aa && `通常攻撃（AA）は表に載せていません（約 ${sec.damage.aa.toLocaleString()}）。`}</p>
               </>
             )}
             {sec.refs && (
@@ -406,4 +431,7 @@ const TOC    = { boss: 'toc-boss',    trash: 'toc-trash',    final: 'toc-final' 
     .tower-toc { width: 100%; position: static; max-height: none; }
     .toc-route { flex-direction: row; flex-wrap: wrap; }
   }
+  .dmg-table td { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .dmg-enrage td { color: theme('colors.red.400'); }
+  .dmg-note { font-size: 0.7rem; color: theme('colors.slate.DEFAULT'); margin-top: 0.5rem; }
 </style>

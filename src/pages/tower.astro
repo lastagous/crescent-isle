@@ -4,6 +4,7 @@ import TowerGuide from '../components/tower/TowerGuide.astro';
 import type { TowerSection, EntryColumn } from '../components/tower/TowerGuide.astro';
 import { TOMES } from '../data/tomes';
 import { itemIconUrl, ITEM_ICONS } from '../data/items';
+import tl2062 from '../data/timelines/2062-100.json';
 
 // ギミックの内容のみを載せ、攻略のやり方（割り当て・マーカー・担当ジョブ）は載せない方針。
 // 出典: game8 力の塔の各ボス記事（https://game8.jp/ff14/698605 ほか）、ぬけまるG（https://nukemarugames.com/）
@@ -39,7 +40,8 @@ const entry: EntryColumn[][] = [
 
 const sections: TowerSection[] = [
   {
-    id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'デモンズタブレット',
+    id: 'boss1', kind: 'boss', badge: 'Boss 1', title: 'デモンズ・タブレット',
+    damage: tl2062['デモンズ・タブレット'],
     gimmicks: [
       { name: 'デモンズダーラ', text: '開幕の魔法全体攻撃。' },
       { name: '排斥式／圧潰式 ダークレイ', text: '排斥式と圧潰式の2種類があり、どちらかでボスの近くと遠くのどちらが攻撃範囲になるかが変わる。フィールドの半分が範囲。' },

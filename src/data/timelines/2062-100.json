@@ -1,0 +1,135 @@
+{
+ "デモンズ・タブレット": {
+  "rows": [
+   {
+    "t": "0:11",
+    "name": "デモンズダーラ",
+    "kind": "全体",
+    "total": 187000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "0:54",
+    "name": "グリフマギア",
+    "kind": "タンク強",
+    "total": 734500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:10",
+    "name": "落着",
+    "kind": "頭割り",
+    "total": 391500,
+    "split": 4,
+    "count": 1
+   },
+   {
+    "t": "1:15",
+    "name": "爆発",
+    "kind": "",
+    "total": 23500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "1:44",
+    "name": "グリフストリーム",
+    "kind": "",
+    "total": 87500,
+    "split": null,
+    "count": 6
+   },
+   {
+    "t": "2:12",
+    "name": "デモンズコメット",
+    "kind": "",
+    "total": 78500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:14",
+    "name": "落着",
+    "kind": "頭割り",
+    "total": 391500,
+    "split": 4,
+    "count": 1
+   },
+   {
+    "t": "4:23",
+    "name": "爆発",
+    "kind": "",
+    "total": 23500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "4:29",
+    "name": "落着",
+    "kind": "頭割り",
+    "total": 391500,
+    "split": 4,
+    "count": 1
+   },
+   {
+    "t": "5:20",
+    "name": "落着",
+    "kind": "頭割り",
+    "total": 391500,
+    "split": 4,
+    "count": 1
+   },
+   {
+    "t": "5:27",
+    "name": "デモンズコメット",
+    "kind": "",
+    "total": 78500,
+    "split": null,
+    "count": 2
+   },
+   {
+    "t": "5:34",
+    "name": "デモンズコメテオ",
+    "kind": "頭割り",
+    "total": 357500,
+    "split": 4,
+    "count": 1
+   },
+   {
+    "t": "5:50",
+    "name": "ダークレイ",
+    "kind": "全体",
+    "total": 91000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:04",
+    "name": "グリフマギア",
+    "kind": "タンク強",
+    "total": 734500,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:16",
+    "name": "デモンズダーラ",
+    "kind": "全体",
+    "total": 187000,
+    "split": null,
+    "count": 1
+   },
+   {
+    "t": "6:38",
+    "name": "マギ・アポカリプス",
+    "kind": "時間切れ",
+    "total": null,
+    "split": null,
+    "count": 1
+   }
+  ],
+  "aa": 57000
+ }
+}
