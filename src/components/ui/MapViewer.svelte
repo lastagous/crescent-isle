@@ -211,7 +211,7 @@
           </pattern>
           <!-- アイコンの形に沿った縁取り。明るい地図の上でも埋もれないようにする -->
           <filter id="outline-idle" x="-30%" y="-30%" width="160%" height="160%">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="thick"/>
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="thick"/>
             <feFlood flood-color={palette.night.DEFAULT} flood-opacity="0.95"/>
             <feComposite in2="thick" operator="in" result="edge"/>
             <feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -219,10 +219,10 @@
           {#each Object.entries(ICONS) as [type, info]}
             <!-- ホバー中・強調表示: その種類の色で太めに縁取る -->
             <filter id="outline-{type}" x="-30%" y="-30%" width="160%" height="160%">
-              <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="thick"/>
+              <feMorphology in="SourceAlpha" operator="dilate" radius="1.8" result="thick"/>
               <feFlood flood-color="{info.color}" flood-opacity="1"/>
               <feComposite in2="thick" operator="in" result="edge"/>
-              <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="inner"/>
+              <feMorphology in="SourceAlpha" operator="dilate" radius="0.8" result="inner"/>
               <feFlood flood-color={palette.night.DEFAULT} flood-opacity="0.95"/>
               <feComposite in2="inner" operator="in" result="innerEdge"/>
               <feMerge><feMergeNode in="edge"/><feMergeNode in="innerEdge"/><feMergeNode in="SourceGraphic"/></feMerge>
