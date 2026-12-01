@@ -110,6 +110,9 @@ const tocItems = [
   { id: 'sec-support-overview',   label: 'サポートジョブのレベリング' },
   { id: 'sec-support-sources',    label: 'サポートEXP獲得方法' },
   { id: 'sec-support-table',      label: 'マスター必要EXP一覧' },
+  { id: 'sec-north-efficiency',   label: '北征編のレベル上げ' },
+  { id: 'sec-collect-jobs',       label: 'サポートジョブの集め方' },
+  { id: 'sec-items',              label: '北征編のアイテム集め' },
   { id: 'sec-tips',               label: '効率UPのコツ' },
 ];
 ---
@@ -361,6 +364,86 @@ const tocItems = [
               </tbody>
             </table>
           </div>
+        </section>
+
+        <!-- ━━━ 北征編：レベル上げの効率 ━━━ -->
+        <section id="sec-north-efficiency" class="mb-12">
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
+            北征編のレベル上げ
+          </h2>
+          <div class="section-card mb-4">
+            <p class="text-slate text-sm mb-4">
+              北征編の CE・FATE は南征編よりサポート経験値が多いので、北部が解放されたら北部で上げるのが基本です。
+              北部の CE と FATE を行き来し、空いた時間にモンスターをチェーンで狩ります。
+            </p>
+            <table class="data-table">
+              <thead><tr><th>獲得元</th><th class="text-right">南征編</th><th class="text-right">北征編</th></tr></thead>
+              <tbody>
+                <tr><td class="text-moon">CE（1回）</td><td class="font-mono text-right text-slate">480</td><td class="font-mono text-right text-teal">720</td></tr>
+                <tr><td class="text-moon">FATE（金評価）</td><td class="font-mono text-right text-slate">80</td><td class="font-mono text-right text-teal">270</td></tr>
+                <tr><td class="text-moon">フォークタワー：魔の塔（ノーマル、4ボス撃破）</td><td class="font-mono text-right text-slate">—</td><td class="font-mono text-right text-teal">2,880</td></tr>
+              </tbody>
+            </table>
+            <p class="text-xs text-slate/70 mt-2">サポート経験値。魔の塔の分は、4ボス撃破時に付けているサポートジョブに入ります。</p>
+          </div>
+          <div class="section-card">
+            <h3 class="text-moon-light mb-2">モンスターのチェーン</h3>
+            <ul class="text-sm text-slate space-y-1.5 mb-3">
+              <li>同じ種類を続けて倒すとチェーンが伸び、30チェーンまで獲得量が増えます（31以降は同じ）。</li>
+              <li>チェーンの対象になるのは、自分たちより少しレベルの高いモンスターです（下の表）。</li>
+              <li>ナレッジレベルの近い仲間と組むと「適正パーティ」が付き、討伐時のサポート経験値が増えます。</li>
+              <li>サポート吟遊詩人 Lv.2 以上で、ナレッジクリスタルの近くで「たんきゅうしん」（すっぴん）や「あいのうた」を使うと、討伐時のサポート経験値 +10%（30分）。</li>
+            </ul>
+            <table class="data-table">
+              <thead><tr><th>パーティ人数</th><th>チェーン対象のレベル差</th></tr></thead>
+              <tbody>
+                <tr><td class="text-moon">ソロ</td><td class="font-mono text-slate">+2</td></tr>
+                <tr><td class="text-moon">2人</td><td class="font-mono text-slate">+3</td></tr>
+                <tr><td class="text-moon">3〜4人</td><td class="font-mono text-slate">+4〜5</td></tr>
+                <tr><td class="text-moon">5〜6人</td><td class="font-mono text-slate">+6〜7</td></tr>
+                <tr><td class="text-moon">7〜8人</td><td class="font-mono text-slate">+7〜8</td></tr>
+              </tbody>
+            </table>
+            <p class="text-xs text-slate/70 mt-2">出典：<a href="https://game8.jp/ff14/696131" target="_blank" rel="noopener">Game8 サポート経験値</a>・<a href="https://game8.jp/ff14/668346" target="_blank" rel="noopener">Game8 クレセントアイル</a></p>
+          </div>
+        </section>
+
+        <!-- ━━━ サポートジョブの集め方 ━━━ -->
+        <section id="sec-collect-jobs" class="mb-12">
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
+            サポートジョブの集め方
+          </h2>
+          <div class="section-card">
+            <ul class="text-sm text-slate space-y-2">
+              <li><strong class="text-moon">通貨で買うジョブを先に</strong> — 南征編は十二都市銀貨 1,000／金貨 1,600、北征編は十二都市白銀貨 1,000／白金貨 1,600。確実に手に入るので、通貨がたまり次第そろえます。</li>
+              <li><strong class="text-moon">CE ドロップのジョブは周回のついでに</strong> — バーサーカー・狩人・予言士・青魔道士・ネクロマンサーは、対応する CE のソウルシャード（低確率）。CE を回るうちに出るのを待ちます。</li>
+              <li><strong class="text-moon">マスターは必要 EXP の少ない順に</strong> — マスター1つごとに与ダメージ・回復量が +2%（全24種で +48%）。必要 EXP の少ないジョブから順にマスターすると、早く強くなります。</li>
+              <li><strong class="text-moon">魔の塔で使うジョブは早めに</strong> — 極の募集では、シーフ・黒魔道士・狩人・時魔道士・吟遊詩人・踊り子などの担当が求められます。<a href="./tower-north#support-jobs">極魔の塔の推奨構成</a></li>
+            </ul>
+            <p class="text-xs text-slate/70 mt-3">入手方法と必要 EXP の一覧は <a href="./support-jobs">サポートジョブ一覧</a>。</p>
+          </div>
+        </section>
+
+        <!-- ━━━ アイテム集め ━━━ -->
+        <section id="sec-items" class="mb-12">
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
+            北征編のアイテム集め
+          </h2>
+          <div class="section-card p-0 overflow-x-auto">
+            <table class="data-table">
+              <thead><tr><th class="w-48">アイテム</th><th>おもな集め方</th></tr></thead>
+              <tbody>
+                <tr><td class="text-moon"><img src={itemIconUrl(65142)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />十二都市白銀貨</td><td class="text-sm text-slate">北部の CE で 200 枚ずつ。ノーマルの魔の塔を最後まで進めると 800 枚。</td></tr>
+                <tr><td class="text-moon"><img src={itemIconUrl(65141)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />魔の護符</td><td class="text-sm text-slate">魔の塔の宝箱（ノーマルで最大14個）。探査隊の古銭鑑定士で交換。</td></tr>
+                <tr><td class="text-moon"><img src={itemIconUrl(27627)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />ラストフィキサチーフ</td><td class="text-sm text-slate">交換は 1 個 = 白銀貨 1,200／白金貨 1,920／魔の護符 30。ほかに銀箱・銅箱、極魔の塔のボス宝箱からまれに出ます。</td></tr>
+                <tr><td class="text-moon"><img src={itemIconUrl(26229)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />ファントムディスペラー</td><td class="text-sm text-slate">北部の CE で 10 個、FATE で 3 個。種類（α／β／γ）は CE ごとに決まっています（<a href="./fate-north">FATE・CE 一覧（北征編）</a>）。</td></tr>
+                <tr><td class="text-moon">銀箱・銅箱</td><td class="text-sm text-slate">CE・FATE のクリアやモンスター討伐で島内のどこかに出ます。パーティでまとめ狩りをするのが効率的で、銀箱は1時間半〜2時間ほどで湧き直したという報告があります（<a href="./chests-north">宝箱の配置（北征編）</a>）。</td></tr>
+                <tr><td class="text-moon">フォーチュンカロット</td><td class="text-sm text-slate">銅箱から出るほか、マーケットボードでも買えます。かじられたにんじんの近くで使うと、しあわせうさぎの宝箱へ案内されます。</td></tr>
+                <tr><td class="text-moon">マジックポットの宝箱</td><td class="text-sm text-slate">ポット FATE をクリアするとマジックポットが付いてくることがあり、マジカルエリクサーで宝箱の方向がわかります。北西・南西は敵が強いので、タンクで取りに行くと安全です。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate/70 mt-2">交換レートはゲームデータ（SpecialShop）。集め方は <a href="https://game8.jp/ff14/694492" target="_blank" rel="noopener">Game8 宝箱</a>・<a href="https://game8.jp/ff14/694493" target="_blank" rel="noopener">マジックポット</a>・<a href="https://game8.jp/ff14/694494" target="_blank" rel="noopener">にんじん</a>・<a href="https://game8.jp/ff14/805047" target="_blank" rel="noopener">極魔の塔</a> より。</p>
         </section>
 
         <!-- ━━━ 効率UPのコツ ━━━ -->

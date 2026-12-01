@@ -34,7 +34,7 @@
       label: 'フォークタワー',
       sub: [
         { href: '/crescent-isle/tower/',       label: '力の塔', zone: 'south' },
-        { href: '/crescent-isle/tower-north/', label: '魔の塔', zone: 'north' },
+        { href: '/crescent-isle/tower-north/', label: '極 魔の塔', zone: 'north' },
       ],
     },
     {
@@ -307,7 +307,7 @@
     gap: 0.5rem;
     padding: 0.4rem 0.75rem 0.2rem;
     font-size: 0.7rem;
-    color: theme('colors.moon.faint');
+    color: theme('colors.moon.faint');
     font-weight: 600;
   }
   .zone-dot-sm {
