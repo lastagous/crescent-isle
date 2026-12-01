@@ -16,14 +16,19 @@
 ```
 /crescent-isle/
 ├── index          → support-jobs へリダイレクト
-├── leveling       → レベリングのすすめ
-├── story          → ストーリー一覧
-├── support-jobs   → サポートジョブ一覧
-├── gear           → 装備一覧（ジョブ・部位フィルター付き）
-├── records        → 探査記録一覧
-├── fate           → FATE・CE 一覧（マップ・FATEタイマー付き）
-├── chests         → 宝箱の配置（宝箱・にんじん・エーテライトのマップ）
-├── tower          → フォークタワー：力の塔 攻略ガイド（イディル式）
+├── leveling       → レベリングのすすめ（ナレッジ Lv.40 まで）
+├── story          → ストーリー一覧（南征編）
+├── story-north    → ストーリー一覧（北征編）
+├── support-jobs   → サポートジョブ一覧（全24種）
+├── gear           → 装備一覧（南征編、ジョブ・部位フィルター付き）
+├── gear-north     → 装備一覧（北征編：ファントムヴィジョン）
+├── records        → 探査記録一覧（南北60件）
+├── fate           → FATE・CE 一覧（南征編、マップ・FATEタイマー付き）
+├── fate-north     → FATE・CE 一覧（北征編）
+├── chests         → 宝箱の配置（南征編）
+├── chests-north   → 宝箱の配置（北征編）
+├── tower          → フォークタワー：力の塔（イディル式）
+├── tower-north    → フォークタワー：魔の塔（イディル式／1A連合）
 └── 404            → ページが見つからないとき
 ```
 
@@ -66,6 +71,14 @@ npm run preview
 - `astro.config.mjs` の設定は `site: 'https://lastagous.com'`、`base: '/crescent-isle'`
 - ページ内のリンクや画像のパスは `/crescent-isle/...` から始める（`import.meta.env.BASE_URL` を使うと base の変更に追従できる）
 - SNS 共有時の画像は `public/og-default.png`（1200×630）。ページごとに変える場合は `BaseLayout` の `ogImage` に base 付きのパスを渡す
+
+## ゲームデータからの生成
+
+`tools/` のスクリプトは、手元の FF14 クライアントのデータを直接読んで（`F:\SaintCoinach.Cmd` の `dump_exd.py` / `tex_extract.py` / `lgb_find.py` を使用）、ページのデータやアイコンを作ります。
+
+- `gen_support_jobs.py` … サポートジョブ全24種（support-jobs.astro に直接書き込む）
+- `gen_records.py` … 探査記録60件（標準出力）
+- `gen_gear_north.py` … ファントムヴィジョン装備（標準出力）
 
 ## カスタマイズ
 

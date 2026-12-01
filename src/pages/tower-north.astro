@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/ui/TableOfContents.svelte';
+
+// ─── データ出典 ────────────────────────────────────────────────────────────────
+// 極の処理（イディル式／1A連合）: イディルシャイア居住区（kanatan_xh2og）https://kanatan.info/archives/431572.html
+//   各ボス・道中の記事（2026-07-30〜08-05、記事自身が「早期情報・不確定な部分あり」と明記）
+// 入場・ルール・報酬・ノーマルの概要: https://game8.jp/ff14/802882（ノーマル）・https://game8.jp/ff14/805047（極）
+// 本文は上記をもとに要約したもの。ボス名・探査記録はゲームデータ（MKDLore）で確認。
+
+type Gimmick = { name: string; text: string };
+type Boss = { id: string; no: number; name: string; record: string; gimmicks: Gimmick[]; note?: string };
+
+const bosses: Boss[] = [
+  {
+    id: 'boss1', no: 1, name: 'ツーヘッド・エイビス', record: 'No.55 ツーヘッド・エイビス',
+    gimmicks: [
+      { name: '決戦', text: '2つの頭がそれぞれプレイヤーと線でつながり、つながった頭にしか攻撃が通らなくなる。1A連合では、ブルーヘッドを ABC、グリーンヘッドを DEF（123）のアライアンスが担当する。詠唱前は両方に当たるので、巻き込み技は早めに切り上げる。' },
+      { name: 'ストーム／ポイズンブレス＋アイシクル／サンダリングフーガ', text: 'グリーンは中央から外へのノックバック、ブルーは中央を中心にした大きな円。もう一方の頭が円かドーナツを重ねてくる。ノックバック＋円なら後ろ側でノックバックを受け、大きな円＋ドーナツならフィールド前方の左右が安全。' },
+      { name: 'リング／クロス系の連続攻撃', text: '左右の頭が円範囲に続けて十字かドーナツを2回ずつ撃つ。着弾は「前の頭1回目 → 後ろの頭1回目 → 前の頭2回目 → 後ろの頭2回目」の順。' },
+      { name: 'アルケオレイジ', text: '左右の頭それぞれの敵視1位への強攻撃。タンクが受ける。' },
+      { name: '魔法陣展開 → ツインヘッドテラー', text: '緑と青の魔法陣が置かれ、頭の正面の列と、同じ色の魔法陣から斜めに直線が走る。両方の安全地帯が重なる場所に入る。フーガが重なる回は移動の猶予が短いのでスプリント推奨。' },
+      { name: '召喚 → デュアルブレス', text: '外周に氷と雷の玉が8つ出て、円4回と扇2回が続けて来る。3回目と4回目は、最初に回った方向へそのまま回れば避けられる。' },
+      { name: '共鳴呪詛展開', text: '各自に色付きの矢印が付き、その色の頭の攻撃のときだけ矢印の方向へ押し出される。4回のうち2回がノックバックになるので、自分の矢印の色と詠唱中の頭の色を見て立ち位置を決める。' },
+    ],
+  },
+  {
+    id: 'boss2', no: 2, name: 'ソードダンサー', record: 'No.56 ソードダンサー',
+    gimmicks: [
+      { name: 'ソードストーム', text: '痛い全体攻撃。何度も来るので軽減を回す。' },
+      { name: 'スローイングソード', text: '数字マーカーとアルファベットマーカーの上に直線が走り、先に剣が刺さる。剣は決まった動きで円形の範囲を出し続ける（外周は反時計回り、内側は時計回りに90度ずつ。数字側の剣は 1-4 と 2-3 のラインを往復）。2回目はボスが大きく動くので、回る剣と往復する剣に当たりやすい。' },
+      { name: 'ミスティックソード', text: '線でつながった剣の側に半面範囲、並んだ剣の刃側に直線。半面の安全側で、剣の柄側に立つ。2回目以降はボスの前後の剣とつながり、前方か背面に範囲が出る。' },
+      { name: 'アンシーズ・サイクロソード', text: 'オレンジの円が出て、剣の刃の向きで円の内か外に範囲。直後に剣の向きが逆になり、詠唱なしで2回目が来る。1回目の着弾後すぐに円の内外をまたいで移動し、同時に来る剣の列の直線も避ける。2回目以降は大・中・小の円が出て、3回目は1つずつ順番に着弾する。' },
+      { name: 'ソードダンス', text: '4連続の全体攻撃。1発ごとに床に傷が残り、順番に太い直線で爆発する。最初の傷の横で、3番目か4番目に爆発する位置に待つ。' },
+      { name: 'リーピングステップ', text: '五角形に円範囲が出て剣が刺さり、ボスが剣から剣へ飛んでノックバックを出す。紫の剣2本は円範囲が先に来るので、その隣で円を避けてからノックバックを受ける。アームズレングスが有効。' },
+    ],
+    note: 'ノーマルでは、サポート侍の「しらはどり」で多くのギミックを無効化できる。',
+  },
+  {
+    id: 'boss3', no: 3, name: 'ネクロフォビア', record: 'No.57 ネクロフォビア',
+    gimmicks: [
+      { name: 'フレアレイン', text: '連続の全体攻撃。初撃が特に大きい。' },
+      { name: '魔具連動ファイガ／サンダガ／ブリザガ', text: 'ボスの周りに6つの頭が出て、氷・雷・炎の力が入った後、六角形に並ぶ。ブリザガは十字、サンダガは斜めの扇、ファイガは大きな円で、順番は決まっていない。氷の頭は必ず片方が A か C に置かれ、A なら他方は 3 か 4、C なら 1 か 2。雷と炎の頭は隣り合わない。炎と雷が対角かどうかで安全地帯が変わる。' },
+      { name: 'ダークストリーム → 真空波', text: '頭が一列に並んで直線を撃つ。ボスの前後の直線（ダークストリーム）が通った跡に駆け込み、続く真空波（ボス前方の半面）を背面側で避ける。' },
+      { name: 'コープスマングラー', text: 'タンクへの強攻撃。かなり痛い。' },
+      { name: '魔具連動ダークストリーム', text: 'ボスが120度ずつ3回向きを変え、そのたびに属性の頭とダークストリームが来て、最後に真空波。氷の安全地帯は、数字側に置かれた頭の反対の B／D マーカー側。' },
+      { name: 'ファータイルグラウンド', text: '全員に色付きのデバフが付く。頭がマーカー上に時計回りか反時計回りに並び、順にビームを撃つ。ビームに当たると同じ色に上書きされるので、自分と逆の色のビームに当たり続ける（青→紫→青のように交互）。途中でファイガなども避ける。' },
+    ],
+  },
+  {
+    id: 'boss4', no: 4, name: 'インデックス', record: 'No.58 インデックス',
+    gimmicks: [
+      { name: 'れんぞくま → フレア×2', text: '2連続の全体攻撃。2回目は詠唱なしで来る。' },
+      { name: '飛翔命令 → 4連召喚・封印されし武器', text: '飛翔命令はノックバックの予約で、着弾はかなり後。ボスの周りの武器が光った順に攻撃する。弓は外側の円（内側が安全）、剣は ABC の区画に扇（123 の区画が安全）、ベルは 123 の区画に扇（ABC の区画が安全）、ハープは内側に円（外が安全）。「楽器は 123、武器はアルファベット」と覚える。ノックバックはアームズレングスで消す。' },
+      { name: '全知の炎', text: '1／2／3 マーカーの床が光り、その中の3人に円範囲、1人にタンク強攻撃が付く。光った床の中で散開して受ける（床の外で受けると即死）。対象でない人は床の外へ。タンク強は前、他は後ろ。' },
+      { name: '元素制御', text: '外側の床と、氷・雷・炎の属性シンボルが出る。ボスの「元素展開」の輪がシンボルに触れると同じ属性の床が反応し、乗っているとダメージ。同時に「よげん」で玉とドーナツも来る。2回目は外周に回転する属性の線が加わり、3属性のうち2つが危険になる（元記事でも検証が少ないとしている）。' },
+      { name: '元素統合', text: '全員に「元素欠乏」3スタック。統合の詠唱が終わるまでに 0 にしないと即死。中心へ送られる属性シンボルを、円の上で3種1回ずつ受けてスタックを減らす。各自の担当区域（A〜1／B〜2／C〜3）で待つ。最後の統合は重いので、強い軽減とサポート踊り子の「みりょう」を合わせる。' },
+      { name: '召喚 → 魔法剣ブレイク', text: 'ABC と 123 に計6体のボムが出てボスへ向かう。ABC を先に倒してから 123 へ。鳥はタンクが外へ向けて倒す。ぜんぎり（3つの傷が順に爆発）は3つ目の位置で待つ。' },
+    ],
+    note: '基本の立ち位置は、1〜A の範囲が AD（1）、2〜B が BE（2）、3〜C が CF（3）。',
+  },
+];
+
+type Road = { id: string; title: string; items: string[] };
+const roads: Road[] = [
+  {
+    id: 'road1', title: '1ボスの後',
+    items: [
+      '分かれ道は、左を ABC、右を DEF（123）が進む。途中のナレッジクリスタルでバフを更新しておく。',
+      '青い床は踏むと即死。床が前へ動くので、それを追って抜ける。タワーパルムーは魔法攻撃が強化されているのでディスペルしてから倒す（倒すと自爆の全体攻撃）。マンティスはトードで無力化。',
+      '敵が3体いる長方形の床には大きな罠がある。アイドルは狩人で壊す。円形の床まで引いて戦う。タワークルセイダーは近づくと出現し、通常攻撃でもタンクが大きく削られる。',
+      '階段は罠探知で開ける。ポッドの視線攻撃はトードで防ぐ。円形の床には必ず大きな罠があるので避けて通る。パルムー3体は全員ディスペルしてから1体ずつ。',
+    ],
+  },
+  {
+    id: 'road2', title: '2ボスの後',
+    items: [
+      '3ルートに分かれる：左は AD（A と 1）、中は BE（B と 2）、右は CF（C と 3）。全員の準備ができるまで戦闘を始めない。',
+      'サンダーメーカーの「サンダークラップ」は、1回目を ABC のタンク、2回目を DEF のタンクがインタージェクトで止める。止まらないと全滅することがある。',
+      '左右の島のサイクロプスは中央の人にしか見えないので、中央の人がボイスチャットかシャウトで安全な場所を伝える。',
+      '中央の島の黒いスライムは、大きい方（ラストソング）を黒魔道士のトード、小さい方（ファーストソング）を吟遊詩人の「あいのうた」で止める。',
+      'サンダーメーカーは1体でも倒れると残りが時間切れの詠唱に入るので、HPを報告し合って同時に倒す。',
+      '隠し要素：ロックワードの「トラップ再配置」を止めずに完了させると、奥の三叉路のどこかに転送門が出る（トラップかんちでのみ見つかる）。',
+    ],
+  },
+  {
+    id: 'road3', title: '3ボスの後（時計の部屋）',
+    items: [
+      '中央の玉に触れると開始する。準備が整うまで触らない。全員中央に集まり、長い直線や大きな円の技は使わない。',
+      '外周に出るクロック・タワー・ゴースト（大きさ4種類）を倒すと時計の針が進む：大大＝短針90°、大小＝短針30°、小大＝長針90°、小小＝長針30°。',
+      'タンクの1人が時刻を判断し、1体ずつ敵視を取って中央で戦う。他の人は倒すことに集中する。ロックワードは倒さなくてよく、時刻が合えば消える。倒した数の反映には少し遅れがある。',
+      '時刻が合うと道ができ、宝箱を開けてからボスへの階段を上がる。',
+    ],
+  },
+];
+
+const tocItems = [
+  { id: 'sec-entry', label: '入場とルール' },
+  { id: 'sec-assign', label: '1A連合の割り当て' },
+  ...bosses.flatMap((b, i) => [
+    { id: b.id, label: `${b.no}ボス ${b.name}` },
+    ...(roads[i] ? [{ id: roads[i].id, label: `道中：${roads[i].title}` }] : []),
+  ]),
+  { id: 'sec-reward', label: '報酬' },
+];
+---
+
+<BaseLayout
+  title="フォークタワー：魔の塔 攻略（イディル式／1A連合） | クレセントアイル | FF14"
+  description="FF14 クレセントアイル：北征編の「フォークタワー：魔の塔」「極フォークタワー：魔の塔」攻略。日本の野良で主流のイディル式（1A連合）の割り当てと、4ボス・道中のギミック処理、報酬をまとめています。"
+>
+  <div class="page-hero">
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">フォークタワー：魔の塔</h1>
+      <p class="text-sm text-slate mt-2">イディル式（1A連合）に沿った処理です。元記事が早期情報のため、細部は変わっている可能性があります。</p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-12 max-w-6xl">
+    <div class="flex gap-8 items-stretch">
+    <div class="flex-1 min-w-0">
+
+      <section id="sec-entry" class="mb-12">
+        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">入場とルール</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="section-card">
+            <h3 class="text-moon-light mb-2">ノーマル</h3>
+            <ul class="text-sm text-slate space-y-1.5">
+              <li>入口はフィールド南西の「静寂の東屋」（X:15.1 Y:29.9）。</li>
+              <li>ナレッジ Lv.40 以上、天候が「蜃気楼」のときに東屋が光り、上で待つと突入する。</li>
+              <li>最大48人。人数に応じて敵の強さが変わる。</li>
+            </ul>
+          </div>
+          <div class="section-card">
+            <h3 class="text-moon-light mb-2">極</h3>
+            <ul class="text-sm text-slate space-y-1.5">
+              <li>3アライアンス・12人以上を組み、リーダーが蜃気楼の町のジェッフロイに申請する（全員が蜃気楼の町にいること）。</li>
+              <li>専用のインスタンスになり、突入の5分後に「蜃気楼」が発生する。</li>
+              <li>制限時間は最初15分で、進むと延長される。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="section-card mt-4">
+          <h3 class="text-moon-light mb-2">塔内のルール</h3>
+          <ul class="text-sm text-slate space-y-1.5">
+            <li>蘇生できるのは薬師の「そせい」と白魔道士の「マギ・レイズ」だけ。蘇生は1人3回まで。</li>
+            <li>ギミックに当たると刻印が付き、3つたまると死の宣告で戦闘不能になる。</li>
+            <li>全滅するとやり直せず、塔から出てナレッジレベルが下がる（CE 1回程度で戻る量）。</li>
+            <li>スタート地点の白い床を出るとサポートジョブを変えられなくなるので、先に役割とジョブを決める。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-assign" class="mb-12">
+        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">1A連合の割り当て</h2>
+        <div class="section-card">
+          <p class="text-sm text-slate mb-4">アライアンスは A〜C と D〜F（1〜3）の6つ。場面によって「ABC と DEF」「AD・BE・CF の組」の2通りで分かれる。</p>
+          <table class="data-table">
+            <thead><tr><th>場面</th><th>分け方</th></tr></thead>
+            <tbody>
+              <tr><td class="text-moon">1ボス 決戦</td><td class="text-sm text-slate">ブルーヘッド＝ABC、グリーンヘッド＝DEF（123）</td></tr>
+              <tr><td class="text-moon">1ボスの後</td><td class="text-sm text-slate">左＝ABC、右＝DEF（123）</td></tr>
+              <tr><td class="text-moon">2ボスの後</td><td class="text-sm text-slate">左＝AD、中＝BE、右＝CF</td></tr>
+              <tr><td class="text-moon">4ボス</td><td class="text-sm text-slate">1〜A＝AD、2〜B＝BE、3〜C＝CF</td></tr>
+            </tbody>
+          </table>
+          <h3 class="text-moon-light mt-6 mb-2">ロールごとのサポートジョブ</h3>
+          <table class="data-table">
+            <tbody>
+              <tr><td class="text-moon w-28">タンク</td><td class="text-sm text-slate">ナイト・白魔道士・すっぴん（各アライアンスのメインタンクはナイトかすっぴん）</td></tr>
+              <tr><td class="text-moon">ヒーラー</td><td class="text-sm text-slate">踊り子・吟遊詩人・魔法剣士・白魔道士・シーフ</td></tr>
+              <tr><td class="text-moon">近接</td><td class="text-sm text-slate">侍・狩人</td></tr>
+              <tr><td class="text-moon">遠隔物理</td><td class="text-sm text-slate">シーフ・踊り子・狩人・魔法剣士</td></tr>
+              <tr><td class="text-moon">キャスター</td><td class="text-sm text-slate">時魔道士・黒魔道士・狩人・侍</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {bosses.map((b, i) => (
+        <>
+          <section id={b.id} class="mb-12">
+            <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">{b.no}ボス　{b.name}</h2>
+            <div class="section-card">
+              <dl class="space-y-4">
+                {b.gimmicks.map(g => (
+                  <div>
+                    <dt class="text-moon-light font-semibold text-sm">{g.name}</dt>
+                    <dd class="text-sm text-slate mt-1">{g.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              {b.note && <p class="text-sm text-moon mt-4 pt-4 border-t border-night-300/60">{b.note}</p>}
+              <p class="text-xs text-slate/70 mt-4">撃破後の宝箱：探査記録 {b.record}</p>
+            </div>
+          </section>
+          {roads[i] && (
+            <section id={roads[i].id} class="mb-12">
+              <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">道中：{roads[i].title}</h2>
+              <div class="section-card">
+                <ul class="text-sm text-slate space-y-2">
+                  {roads[i].items.map(t => <li>{t}</li>)}
+                </ul>
+              </div>
+            </section>
+          )}
+        </>
+      ))}
+
+      <section id="sec-reward" class="mb-12">
+        <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">報酬</h2>
+        <div class="section-card">
+          <ul class="text-sm text-slate space-y-1.5">
+            <li>ノーマルの4ボス撃破で、サポート経験値 2,880（その時に付けているサポートジョブに入る）、十二都市白銀貨 800。</li>
+            <li>塔内の宝箱から「魔の護符」が最大14個。探査隊の古銭鑑定士で装備などと交換できる。</li>
+            <li>各ボスの宝箱から探査記録 No.55〜58、最後の部屋の探査地点で No.60「隠者の収蔵庫」。</li>
+            <li>極では、ボスの宝箱からラストフィキサチーフがまれに出る。称号「of the two towers」、マウント「ダック・ポーター」（低確率）。</li>
+          </ul>
+        </div>
+        <p class="text-xs text-slate mt-4 leading-relaxed">
+          出典：<a href="https://kanatan.info/archives/431572.html" target="_blank" rel="noopener">イディルシャイア居住区「魔の塔」</a>（極の処理、1A連合）、
+          <a href="https://game8.jp/ff14/802882" target="_blank" rel="noopener">Game8 魔の塔</a>・<a href="https://game8.jp/ff14/805047" target="_blank" rel="noopener">Game8 極魔の塔</a>（入場・ルール・報酬）。
+          <a href="./tower" class="ml-2">フォークタワー：力の塔はこちら →</a>
+        </p>
+      </section>
+
+    </div>
+    <aside class="hidden xl:block w-52 flex-shrink-0">
+      <TableOfContents client:visible items={tocItems} />
+    </aside>
+    </div>
+  </div>
+</BaseLayout>

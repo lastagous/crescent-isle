@@ -31,6 +31,13 @@
       ],
     },
     {
+      label: 'フォークタワー',
+      sub: [
+        { href: '/crescent-isle/tower/',       label: '力の塔', zone: 'south' },
+        { href: '/crescent-isle/tower-north/', label: '魔の塔', zone: 'north' },
+      ],
+    },
+    {
       label: '宝箱の配置',
       sub: [
         { href: '/crescent-isle/chests/',       label: '南征編', zone: 'south' },
