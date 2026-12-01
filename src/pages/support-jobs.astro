@@ -4,32 +4,20 @@ import { palette, tw } from '../styles/palette.mjs';
 import TableOfContents from '../components/ui/TableOfContents.svelte';
 
 // ─── データ出典 ────────────────────────────────────────────────────────────────
-// EXP・アクション効果: https://game8.jp/ff14/692136 および各ジョブ個別ページ
-//   すっぴん  https://game8.jp/ff14/694050
-//   ナイト    https://game8.jp/ff14/694049
-//   モンク    https://game8.jp/ff14/694048
-//   吟遊詩人  https://game8.jp/ff14/694046
-//   バーサーカー https://game8.jp/ff14/694043
-//   狩人     https://game8.jp/ff14/694044
-//   予言士   https://game8.jp/ff14/694038
-//   時魔道士  https://game8.jp/ff14/694047
-//   薬師     https://game8.jp/ff14/694042
-//   砲撃士   https://game8.jp/ff14/694041
-//   風水士   https://game8.jp/ff14/694045
-//   侍       https://game8.jp/ff14/694037
-//   シーフ   https://game8.jp/ff14/694039
-//   魔法剣士  https://game8.jp/ff14/750158
-//   踊り子   https://game8.jp/ff14/750157
-//   剣闘士   https://game8.jp/ff14/750156
-//   全アクション一覧 https://game8.jp/ff14/692184
-// アイコン出典: FF14ゲームデータ (SaintCoinach + MKDSupportJob)
+// 全24ジョブのアクション・特性・必要EXP・アイコン・説明文: FF14ゲームデータ
+//   （MKDSupportJob / MKDTrait / MKDGrowDataSJob / Action / ActionTransient、2026.11.03版）から生成。
+//   生成スクリプト: F:\SaintCoinach.Cmd の dump_exd.py / tex_extract.py で取り出したデータを使用。
+// 入手方法（通貨と枚数）: https://game8.jp/ff14/692136 。CE名はゲームデータ（DynamicEvent）で確認。
+// マスターボーナス上限: ステータス「サポートジョブマスター」の最大スタック数（ゲームデータ）
 
 import { itemIconUrl } from '../data/items';
 
 const _img = (id: number) => `<img src="${itemIconUrl(id)}" alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated">`;
 const withIcons = (text: string) => text
   .replace(/十二都市銀貨/g, `${_img(65119)}十二都市銀貨`)
-  .replace(/十二都市金貨/g, `${_img(65118)}十二都市金貨`);
+  .replace(/十二都市金貨/g, `${_img(65118)}十二都市金貨`)
+  .replace(/十二都市白銀貨/g, `${_img(65142)}十二都市白銀貨`)
+  .replace(/十二都市白金貨/g, `${_img(65143)}十二都市白金貨`);
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const jobIconUrl   = (id: string) => `${BASE}/icons/support-jobs/${id}.png`;
@@ -65,7 +53,7 @@ type Job = {
 type Group = { id: string; label: string; jobs: Job[] };
 
 const groups: Group[] = [
-  // ───────── すっぴん ─────────
+  // ───────── デフォルト ─────────
   {
     id: 'group-default',
     label: 'デフォルト',
@@ -74,244 +62,389 @@ const groups: Group[] = [
         id: 'freelancer', name: 'すっぴん', color: palette.slate.DEFAULT,
         acquire: '最初から選択可能',
         specialExp: '他のサポートジョブをマスターするごとにLvが1上がる特殊仕様。すっぴん自体のEXP稼ぎは不要。',
-        exps: [], masterExp: 237200,
+        exps: [], masterExp: 449000,
         actions: [
-          { lv: 5,  name: 'マギ・ファーストエイド',  cast: 'instant', recast: '2.5秒',  duration: '-',   type: 'ウェポンスキル', icon: 64572, effect: '自身のHPを最大値の30%回復する。' },
-          { lv: 10, name: 'マギ・トレジャーサーチ',  cast: 'instant', recast: '10.0秒', duration: '-',   type: 'アビリティ',    icon: 64573, effect: '現在の三日月島エリアにある宝箱の数を調べる。' },
-          { lv: 15, name: 'たんきゅうしん',          cast: 'instant', recast: '5秒',    duration: '30分', type: 'アビリティ',    icon: 64591, effect: 'ナレッジクリスタルの周囲で実行すると、自身とパーティメンバーに対して自身のサポートジョブのレベルに応じた効果を発動する。', extra: 'サポートナイトLv2以上で「いのり[守]」、サポートモンクLv3以上で「かまえる[走]」、サポート吟遊詩人Lv2以上で「あいのうた」、サポート踊り子Lv2以上で「クイックステップ[攻]」を付与する。' },
+          { lv:5, name:'マギ・ファーストエイド', cast:'instant', recast:'2.5秒', duration:'-', type:'ウェポンスキル', icon:64572, effect:'自身のHPを最大値の30%回復する。' },
+          { lv:10, name:'マギ・トレジャーサーチ', cast:'instant', recast:'10秒', duration:'-', type:'アビリティ', icon:64573, effect:'現在の三日月島エリアにある宝箱の数を調べる。' },
+          { lv:15, name:'たんきゅうしん', cast:'instant', recast:'5秒', duration:'-', type:'アビリティ', icon:64591, effect:'ナレッジクリスタルの周囲で実行すると、自身とパーティメンバーに対して自身のサポートジョブのレベルに応じた効果を発動する。 サポートナイトのサポートジョブレベルが2以上のとき： 対象に「いのり［守］」を付与する。 効果時間：30分 いのり［守］効果：対象の被ダメージを10%軽減させる。 サポートモンクのサポートジョブレベルが3以上のとき： 対象に「かまえる［走］」を付与する。 効果時間：30分 かまえる［走］効果：移動速度を上昇させる。 サポート吟遊詩人のサポートジョブレベルが2以上のとき： 対象に「あいのうた」を付与する。 効果時間：30分 あいのうた効果：モンスター討伐時の獲得サポート経験値が10%上昇する。 サポート踊り子のサポートジョブレベルが2以上のとき： 対象に「クイックステップ［攻］」を付与する。 効果時間：30分 クイックステップ［攻］効果：与えるダメージを2%上昇させる。' },
+          { lv:20, name:'風の叡智', cast:'instant', recast:'360秒', duration:'-', type:'アビリティ', icon:64600, effect:'一部を除くすべてのクラス・ジョブアビリティのリキャストタイムをリセットする。' },
+          { lv:24, name:'りんきおうへん', cast:'-', recast:'-', duration:'-', type:'特性', icon:82219, effect:'ジョブチェンジ不可状態や戦闘中の状態でも、サポートジョブをチェンジできるようになる。' },
         ],
       },
     ],
   },
 
-  // ───────── クエスト ─────────
+  // ───────── 【南征編】クエスト進行で自動入手 ─────────
   {
     id: 'group-quest',
-    label: 'クエスト進行で自動入手',
+    label: '【南征編】クエスト進行で自動入手',
     jobs: [
       {
         id: 'knight', name: 'ナイト', color: palette.gold.DEFAULT,
         acquire: 'クレセントアイルのクエスト進行で自動入手',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:2400},{ lv:4,exp:3200},{ lv:5,exp:4800},{ lv:6,exp:6000}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:2400 }, { lv:4, exp:3200 }, { lv:5, exp:4800 }, { lv:6, exp:6000 }],
         masterExp: 16800,
         actions: [
-          { lv:1, name:'まもり',        cast:'instant', recast:'120秒',   duration:'10秒',  type:'アビリティ',    icon:64762, effect:'一定時間、自身の被ダメージを60%軽減させる。' },
-          { lv:2, name:'いのり',        cast:'instant', recast:'2.5秒',   duration:'30秒',  type:'ウェポンスキル', icon:64763, effect:'自身のHPを継続回復する。', extra:'ナレッジクリスタルの周囲で実行すると「いのり[守]」を付与。効果：対象の被ダメージを10%軽減（30分）。' },
-          { lv:3, name:'マギ・ヒール',  cast:'instant', recast:'5秒',     duration:'-',     type:'アビリティ',    icon:64764, effect:'対象のHPを回復する。回復力：30000' },
-          { lv:4, name:'まもり効果アップ', cast:'-',   recast:'-',        duration:'-',     type:'特性', icon:82201, effect:'「まもり」の効果量を90%に上昇させる。' },
-          { lv:5, name:'いのり効果アップ', cast:'-',   recast:'-',        duration:'-',     type:'特性', icon:82202, effect:'「いのり」の回復力を5000に上昇させる。' },
-          { lv:6, name:'ちかい',        cast:'instant', recast:'120秒',   duration:'10秒',  type:'アビリティ',    icon:64765, effect:'自身かパーティメンバーひとりを対象に2スタックの「ちかい」を付与する。ちかい効果：一部をのぞくすべてのダメージを無効化する。' },
+          { lv:1, name:'まもり', cast:'instant', recast:'120秒', duration:'10秒', type:'アビリティ', icon:64762, effect:'一定時間、自身の被ダメージを軽減させる。' },
+          { lv:2, name:'いのり', cast:'instant', recast:'2.5秒', duration:'-', type:'ウェポンスキル', icon:64763, effect:'自身のHPを継続回復する。 回復力： 効果時間：30秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「いのり［守］」を付与する。 効果時間：30分 いのり［守］効果：対象の被ダメージを10%軽減させる。' },
+          { lv:3, name:'マギ・ヒール', cast:'instant', recast:'5秒', duration:'-', type:'アビリティ', icon:64764, effect:'対象のHPを回復する。 回復力：30000' },
+          { lv:4, name:'まもり効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82201, effect:'「まもり」の効果量を90%に上昇させる。' },
+          { lv:5, name:'いのり効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82202, effect:'「いのり」の回復力を5000に上昇させる。' },
+          { lv:6, name:'ちかい', cast:'instant', recast:'120秒', duration:'10秒', type:'アビリティ', icon:64765, effect:'自身かパーティメンバーひとりを対象に2スタックの「ちかい」を付与する。 ちかい効果：一部を除くすべてのダメージを無効化する。' },
         ],
       },
       {
         id: 'monk', name: 'モンク', color: tw.red[400],
         acquire: 'クレセントアイルのクエスト進行で自動入手',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:2000},{ lv:4,exp:4000},{ lv:5,exp:4800},{ lv:6,exp:5600}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:2000 }, { lv:4, exp:4000 }, { lv:5, exp:4800 }, { lv:6, exp:5600 }],
         masterExp: 16800,
         actions: [
-          { lv:1, name:'けり',            cast:'instant', recast:'30秒',  duration:'40秒', type:'アビリティ',    icon:64768, effect:'対象の方へ向かって飛びかかりつつ、対象とその経路上にいる敵に前方直線範囲物理攻撃。威力：100（IL依存）', extra:'けりを実行する度に与ダメージを5%上昇。最大3スタック。' },
-          { lv:2, name:'マギ・カウンター', cast:'instant', recast:'30秒',  duration:'-',    type:'アビリティ',    icon:64769, effect:'対象に向かって前方扇範囲物理攻撃。威力：150（IL依存）。発動条件：受け流し発動直後。' },
-          { lv:3, name:'かまえる',         cast:'instant', recast:'2.5秒', duration:'60秒', type:'ウェポンスキル', icon:64770, effect:'一定時間、自身の受け流し発動率を100%上昇させる。', extra:'ナレッジクリスタルの周囲で実行すると「かまえる[走]」（移動速度上昇、30分）を付与。' },
-          { lv:4, name:'けり効果アップ',   cast:'-',        recast:'-',     duration:'-',    type:'特性', icon:82204, effect:'「けり」の効果量を7%に上昇させる。' },
-          { lv:5, name:'マギ・チャクラ',   cast:'instant', recast:'90秒',  duration:'-',    type:'アビリティ',    icon:64771, effect:'自身のHPとMPを最大値の30%回復する。', extra:'HPが30%以下の場合は回復量が70%に増加。MPも同様。' },
-          { lv:6, name:'けり効果アップⅡ', cast:'-',        recast:'-',     duration:'-',    type:'特性', icon:82205, effect:'「けり」の効果量を9%に上昇させる。' },
+          { lv:1, name:'けり', cast:'instant', recast:'30秒', duration:'40秒', type:'アビリティ', icon:64768, effect:'対象の方へ向かって飛び掛かりつつ、対象とその経路上にいる敵に前方直線範囲物理攻撃。 威力：100（IL依存） 追加効果：けりを実行する度に、自身の与ダメージを上昇させる。 最大スタック数：3' },
+          { lv:2, name:'マギ・カウンター', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64769, effect:'対象に向かって前方扇範囲物理攻撃。 威力：150（IL依存） 発動条件：受け流し発動直後' },
+          { lv:3, name:'かまえる', cast:'instant', recast:'2.5秒', duration:'-', type:'ウェポンスキル', icon:64770, effect:'一定時間、自身の受け流し発動率を100%上昇させる。 効果時間：60秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「かまえる［走］」を付与する。 効果時間：30分 かまえる［走］効果：移動速度を上昇させる。' },
+          { lv:4, name:'けり効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82204, effect:'「けり」の効果量を7%に上昇させる。' },
+          { lv:5, name:'マギ・チャクラ', cast:'instant', recast:'90秒', duration:'-', type:'アビリティ', icon:64771, effect:'自身のHPとMPを最大値の30%回復する。 追加効果：自身のHPが最大HPの30%以下だった場合、HPの回復量が70%に増加する。 追加効果：自身のMPが最大MPの30%以下だった場合、MPの回復量が70%に増加する。' },
+          { lv:6, name:'けり効果アップII', cast:'-', recast:'-', duration:'-', type:'特性', icon:82205, effect:'「けり」の効果量を9%に上昇させる。' },
         ],
       },
       {
         id: 'bard', name: '吟遊詩人', color: tw.fuchsia[300],
         acquire: 'クレセントアイルのクエスト進行で自動入手',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:4400},{ lv:4,exp:9600},{ lv:5,exp:null},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:4400 }, { lv:4, exp:9600 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'こうげきのうた',  cast:'instant', recast:'5秒',   duration:'70秒', type:'アビリティ', icon:64781, effect:'自身と周囲のパーティメンバーの与ダメージを1%上昇させる。' },
-          { lv:2, name:'あいのうた',      cast:'instant', recast:'15秒',  duration:'3秒',  type:'アビリティ', icon:64782, effect:'自身の周囲の敵の時間を停止させる。', extra:'ナレッジクリスタルの周囲で実行すると「あいのうた」（モンスター討伐時の獲得サポートEXP+10%、30分）を付与。CEやFATEでは効果なし。' },
-          { lv:2, name:'うた効果アップ',  cast:'-',        recast:'-',     duration:'-',    type:'特性', icon:82209, effect:'うたの効果量をサポート吟遊詩人のジョブレベルに応じて上昇させる。' },
-          { lv:3, name:'たいりょくのうた', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64780, effect:'自身と周囲のパーティメンバーのHPを継続回復する。最大HPを20%上昇させ、その20%分のHPを即時回復する。回復力：3000' },
-          { lv:4, name:'えいゆうのうた',  cast:'instant', recast:'120秒', duration:'20秒', type:'アビリティ', icon:64783, effect:'一定時間、自身と周囲のパーティメンバーの与ダメージと回復量を10%上昇させ、さらに被ダメージを10%軽減させる。こうげきのうたとは同時付与不可。' },
+          { lv:1, name:'こうげきのうた', cast:'instant', recast:'5秒', duration:'70秒', type:'アビリティ', icon:64781, effect:'自身と周囲のパーティメンバーの与ダメージを上昇させる。' },
+          { lv:2, name:'あいのうた', cast:'instant', recast:'15秒', duration:'-', type:'アビリティ', icon:64782, effect:'自身の周囲の敵の時間を停止させる。 効果時間：3秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「あいのうた」を付与する。 効果時間：30分 あいのうた効果：モンスター討伐時の獲得サポート経験値が10%上昇する。' },
+          { lv:2, name:'うた効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82209, effect:'うたの効果量をサポート吟遊詩人のサポートジョブレベルに応じて上昇させる。' },
+          { lv:3, name:'たいりょくのうた', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64780, effect:'一定時間、自身と周囲のパーティメンバーのHPを継続回復する。 回復力： さらに、対象の最大HPを20%上昇させ、実行した時点での最大HPの20%分のHPを回復する。' },
+          { lv:4, name:'えいゆうのうた', cast:'instant', recast:'120秒', duration:'20秒', type:'アビリティ', icon:64783, effect:'一定時間、自身と周囲のパーティメンバーの与ダメージと回復量を10%上昇させ、さらに被ダメージを10%軽減させる。 こうげきのうたとは同時に付与されない。' },
         ],
       },
     ],
   },
 
-  // ───────── CE ─────────
+  // ───────── 【南征編】クリティカルエンカウント（CE）ドロップ ─────────
   {
     id: 'group-ce',
-    label: 'クリティカルエンカウント（CE）ドロップ',
+    label: '【南征編】クリティカルエンカウント（CE）ドロップ',
     jobs: [
       {
         id: 'berserker', name: 'バーサーカー', color: tw.rose[300],
-        acquire: 'CE「クレセント・バーサーカー」ドロップ',
-        exps: [{ lv:2,exp:2400},{ lv:3,exp:12000},{ lv:4,exp:null},{ lv:5,exp:null},{ lv:6,exp:null}],
+        acquire: 'CE「怒れる人造人間「クレセント・バーサーカー」」ドロップ',
+        exps: [{ lv:2, exp:2400 }, { lv:3, exp:12000 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'あばれる',          cast:'instant', recast:'60秒',           duration:'10秒', type:'アビリティ', icon:64766, effect:'一定時間、制御不能となり付近の敵に前方扇範囲物理攻撃を行う。状態異常の一部を無効化し、ノックバック・引き寄せを無効化する。威力：150（IL依存）' },
-          { lv:2, name:'いちげき',          cast:'instant', recast:'30秒（非固有）',  duration:'-',    type:'アビリティ', icon:64767, effect:'対象に物理攻撃。威力：200（IL依存）', extra:'自身に「肉斬骨断」が付与されているとき、威力が大幅に上昇する。' },
-          { lv:3, name:'あばれる効果アップ', cast:'-',        recast:'-',              duration:'-',    type:'特性', icon:82203, effect:'「あばれる」の威力を200に上昇させ、さらに「肉斬骨断」を付与する。肉斬骨断効果：「あばれる」実行中に受けたダメージの一定量が「いちげき」の威力に加算される。' },
+          { lv:1, name:'あばれる', cast:'instant', recast:'60秒', duration:'10秒', type:'アビリティ', icon:64766, effect:'一定時間、制御不能となり付近の敵に前方扇範囲物理攻撃を行う。 威力：150（IL依存） また、一部の状態異常を無効化し、さらに一部を除くすべてのノックバックと引きよせを無効化する。' },
+          { lv:2, name:'いちげき', cast:'instant', recast:'30秒', duration:'-', type:'ウェポンスキル', icon:64767, effect:'対象に物理攻撃。 威力：200（IL依存） 追加効果：自身のHPが低いほど威力が増加する 増加威力：1～250' },
+          { lv:3, name:'あばれる効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82203, effect:'自身に「肉斬骨断」が付与される。 「肉斬骨断」効果中に受けたダメージ量によって、いちげきの威力が増加する。 効果時間：15秒' },
         ],
       },
       {
         id: 'ranger', name: '狩人', color: tw.emerald[300],
         acquire: 'CE「黒の連隊」ドロップ',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:2000},{ lv:4,exp:3200},{ lv:5,exp:4800},{ lv:6,exp:6400}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:2000 }, { lv:4, exp:3200 }, { lv:5, exp:4800 }, { lv:6, exp:6400 }],
         masterExp: 16800,
         actions: [
-          { lv:1, name:'ねらう',           cast:'instant', recast:'120秒',          duration:'30秒', type:'アビリティ', icon:64772, effect:'一定時間、自身のクリティカル発動率とダイレクトヒット発動率を15%上昇させる。' },
-          { lv:2, name:'マギ・ステップ',   cast:'instant', recast:'10秒',           duration:'-',    type:'アビリティ', icon:64773, effect:'自身の15m前方に向かって素早く移動する。' },
-          { lv:3, name:'ねらう効果アップ', cast:'-',        recast:'-',              duration:'-',    type:'特性', icon:82206, effect:'「ねらう」の効果量が30%に上昇し、さらに「ねらう」実行後に「ねらい撃ち」状態になる。ねらい撃ち効果：次に行う通常攻撃のダメージが上昇する。' },
-          { lv:4, name:'マギ・ファルコン', cast:'instant', recast:'60秒（非固有）',  duration:'-',    type:'アビリティ', icon:64774, effect:'対象に向かって物理攻撃を行い、ターゲットを引き寄せる。威力：100（IL依存）' },
-          { lv:5, name:'ねらう効果アップⅡ', cast:'-',      recast:'-',              duration:'-',    type:'特性', icon:82207, effect:'「ねらう」の効果量が50%に上昇する。' },
-          { lv:6, name:'マギ・ユニコーン', cast:'instant', recast:'180秒（非固有）', duration:'-',    type:'アビリティ', icon:64775, effect:'対象とその周囲の味方を回復し、さらに状態異常を解除する。回復力：10000' },
+          { lv:1, name:'ねらう', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64772, effect:'一定時間、自身のクリティカル発動率とダイレクトヒット発動率を上昇させる。 ただし、HP回復アクションには適用されない。' },
+          { lv:2, name:'マギ・ステップ', cast:'instant', recast:'10秒', duration:'-', type:'アビリティ', icon:64773, effect:'自身の15m前方に向かって素早く移動する。' },
+          { lv:3, name:'ねらう効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82206, effect:'「ねらう」の効果量が30%に上昇し、さらに攻撃が必中になる。' },
+          { lv:4, name:'マギ・ファルコン', cast:'instant', recast:'2.5秒', duration:'4秒', type:'ウェポンスキル', icon:64774, effect:'指定した地面の周囲に範囲物理攻撃。 威力：10（IL依存） 追加効果：対象をスタンさせる。 追加効果：攻撃範囲のトラップを破壊する。' },
+          { lv:5, name:'ねらう効果アップII', cast:'-', recast:'-', duration:'-', type:'特性', icon:82207, effect:'「ねらう」の効果量が50%に上昇し、さらに攻撃が必中になる。' },
+          { lv:6, name:'マギ・ユニコーン', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64775, effect:'自身と周囲のパーティメンバーに、一定量のダメージを防ぐバリアを張る。 効果量：40000' },
         ],
       },
       {
         id: 'oracle', name: '予言士', color: tw.violet[300],
-        acquire: 'CE「二足の獅子ランパントライオン」ドロップ',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:3600},{ lv:4,exp:5600},{ lv:5,exp:7200},{ lv:6,exp:null}],
+        acquire: 'CE「二足の獅子「ランパントライオン」」ドロップ',
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:3600 }, { lv:4, exp:5600 }, { lv:5, exp:7200 }],
         masterExp: 16800,
         actions: [
-          { lv:1, name:'よげん',          cast:'instant', recast:'60秒（非固有）',  duration:'-',    type:'アビリティ', icon:64558, effect:'自身にランダムで「よげん：せいなるしんぱん」「よげん：てんちほうかい」「よげん：てんのめぐみ」「よげん：いんせき」のいずれかの予言ステータスを付与する。予言ステータスの効果中は対応するアクションが実行可能となる。', extra:'せいなるしんぱん：周囲の敵に範囲魔法攻撃＋自身と周囲の味方を回復。てんちほうかい：周囲の敵に範囲魔法攻撃＋時間停止。てんのめぐみ：自身と周囲の味方を回復。いんせき：対象に高威力魔法攻撃。', subActions: [{ name:'せいなるしんぱん', icon:64559 }, { name:'てんちほうかい', icon:64560 }, { name:'てんのめぐみ', icon:64561 }, { name:'いんせき', icon:64562 }] },
-          { lv:2, name:'ちゆのせんこく',  cast:'instant', recast:'30秒（非固有）',  duration:'30秒', type:'アビリティ', icon:64563, effect:'対象に「ちゆのせんこく」を付与する。一定時間後にHPを回復する。回復力：20000' },
-          { lv:3, name:'しのせんこく',    cast:'instant', recast:'60秒（非固有）',  duration:'15秒', type:'アビリティ', icon:64564, effect:'対象に「しのせんこく」を付与する。一定時間後に対象に大ダメージを与える。威力：1000（IL依存）' },
-          { lv:4, name:'いやしのせんこく', cast:'instant', recast:'60秒（非固有）', duration:'30秒', type:'アビリティ', icon:64565, effect:'対象に「いやしのせんこく」を付与する。対象のHPが30%以下になったとき自動的にHPを回復する。回復力：30000' },
-          { lv:5, name:'ふしのせんこく',  cast:'instant', recast:'180秒（非固有）', duration:'600秒',type:'アビリティ', icon:64566, effect:'対象に「ふしのせんこく」を付与する。HPが0になるような攻撃を受けたとき、HP1で生き残る。効果は1回のみ。' },
+          { lv:1, name:'よげん', cast:'instant', recast:'60秒', duration:'30秒', type:'魔法', icon:64558, effect:'自身に 「よげん：せいなるしんぱん」 「よげん：てんちほうかい」 「よげん：てんのめぐみ」 「よげん：いんせき」 のうち、いずれかの予言ステータスを付与する。 予言ステータスの効果中は、対応する予言アクションが実行可能となる。 せいなるしんぱん効果：周囲の敵に範囲魔法攻撃を行うと同時に、自身と周囲のパーティメンバーを回復する。 てんちほうかい効果：周囲の敵に範囲魔法攻撃を行い、さらに時間を停止させる。 てんのめぐみ効果：自身と周囲のパーティメンバーを回復し、さらにHPを継続回復する。 いんせき効果：自身と周囲の敵に範囲魔法攻撃。 予言ステータスの効果時間が終了すると、他の予言ステータスに変化し、いずれの予言も成就しないまま一定時間が経過すると、「にせよげん」へと変化する。 「にせよげん」効果中は、自身に継続ダメージの効果。 効果量：50000', subActions: [{ name:'せいなるしんぱん', icon:64559 }, { name:'てんちほうかい', icon:64560 }, { name:'てんのめぐみ', icon:64561 }, { name:'いんせき', icon:64562 }] },
+          { lv:2, name:'ちゆのせんこく', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64563, effect:'自身かパーティメンバーひとりを対象に、「ちゆのせんこく」を付与する。 効果時間：20秒 効果時間が経過すると、対象とその周囲15m以内にいるパーティメンバーにかかった一部の弱体効果を1つ解除する。 この効果が発動しなかった場合、「ちゆのせんこく［強］」に変化する。 効果時間：3秒 「ちゆのせんこく［強］」の効果時間中に弱体効果を受けると、対象と周囲のパーティメンバーにかかった一部の弱体効果を1つ解除する。' },
+          { lv:3, name:'しのせんこく', cast:'instant', recast:'30秒', duration:'8秒～60秒', type:'アビリティ', icon:64564, effect:'対象に確率で「しのせんこく」を付与する。 効果時間が経過すると、対象は戦闘不能になる。 対象が非戦闘状態の場合は効果無し。 また、対象の戦闘状態が解除されると付与されている「しのせんこく」は解除される。', extra:'リキャストタイマーを「ちゆのせんこく」と共有する。' },
+          { lv:4, name:'いやしのせんこく', cast:'instant', recast:'60秒', duration:'20秒', type:'アビリティ', icon:64565, effect:'自身かパーティメンバーひとりを対象に、「いやしのせんこく」を付与する。 効果時間が経過すると、対象とその周囲30m以内にいるパーティメンバーのHPを回復する。 回復力：90000' },
+          { lv:5, name:'ふしのせんこく', cast:'instant', recast:'180秒', duration:'8秒', type:'アビリティ', icon:64566, effect:'効果時間中、対象のパーティメンバーひとりは一部を除くすべての攻撃に対してHPが1より減ることがなくなる。' },
         ],
       },
     ],
   },
 
-  // ───────── 銀貨 ─────────
+  // ───────── 【南征編】十二都市銀貨 1,000 枚で購入 ─────────
   {
     id: 'group-silver',
-    label: '十二都市銀貨 1,000 枚で購入',
+    label: '【南征編】十二都市銀貨 1,000 枚で購入',
     jobs: [
       {
         id: 'timemage', name: '時魔道士', color: tw.indigo[400],
         acquire: '十二都市銀貨 1,000 枚',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:3600},{ lv:4,exp:5600},{ lv:5,exp:7200},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:3600 }, { lv:4, exp:5600 }, { lv:5, exp:7200 }],
         masterExp: 16800,
         actions: [
-          { lv:1, name:'マギ・スロウガ',      cast:'1.5秒',        recast:'2.5秒',         duration:'30秒', type:'魔法',       icon:64793, effect:'対象とその周囲に80%スロウを付与する。' },
-          { lv:2, name:'マギ・コメット',      cast:'8秒（非固有）', recast:'60秒（非固有）', duration:'-',    type:'魔法',       icon:64795, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。威力：500（IL依存）' },
-          { lv:3, name:'マギ・メイジマッシャー', cast:'-',           recast:'-',              duration:'60秒', type:'アビリティ', icon:64796, effect:'対象の魔法攻撃力を10%減少させる。' },
-          { lv:4, name:'マギ・デスペル',      cast:'instant',      recast:'2.5秒',          duration:'-',    type:'魔法',       icon:64794, effect:'対象にかかっている一部を除く強化系ステータスを1つ消す。' },
-          { lv:5, name:'マギ・クイック',      cast:'1.5秒（非固有）', recast:'120秒（非固有）', duration:'20秒', type:'魔法',    icon:64797, effect:'一定時間、対象のオートアタックの攻撃間隔とウェポンスキル・魔法のキャスト/リキャストを10%短縮させ、魔法の詠唱時間を10秒短縮する。', extra:'移動速度を大幅に上昇させる（効果時間：10秒）。' },
+          { lv:1, name:'マギ・スロウガ', cast:'1.5秒', recast:'2.5秒', duration:'30秒', type:'魔法', icon:64793, effect:'対象とその周囲に80%スロウを付与する。' },
+          { lv:2, name:'マギ・コメット', cast:'8秒', recast:'60秒', duration:'-', type:'魔法', icon:64795, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：500（IL依存）' },
+          { lv:3, name:'マギ・メイジマッシャー', cast:'instant', recast:'30秒', duration:'60秒', type:'アビリティ', icon:64796, effect:'対象の魔法攻撃力を10%減少させる。' },
+          { lv:4, name:'マギ・ディスペル', cast:'instant', recast:'2.5秒', duration:'-', type:'魔法', icon:64794, effect:'対象にかかっている一部を除く強化系ステータスを1つ消す。' },
+          { lv:5, name:'マギ・クイック', cast:'1.5秒', recast:'120秒', duration:'-', type:'魔法', icon:64797, effect:'一定時間、対象のオートアタックの攻撃間隔と、ウェポンスキルおよび魔法のキャストタイムとリキャストタイムを10%短縮させ、魔法の詠唱時間を10秒短縮する。 効果時間：20秒 追加効果：移動速度を大幅に上昇させる。 効果時間：10秒' },
         ],
       },
       {
         id: 'chemist', name: '薬師', color: tw.emerald[400],
         acquire: '十二都市銀貨 1,000 枚',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:5200},{ lv:4,exp:8400},{ lv:5,exp:null},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:5200 }, { lv:4, exp:8400 }],
         masterExp: 14000,
         actions: [
-          { lv:1, name:'マギ・ポーション', cast:'instant', recast:'5秒（被固有）', duration:'-', type:'ウェポンスキル', icon:64553, effect:'マギ・ポーションを消費し、対象のHPを全快する。発動条件：マギ・ポーションの所持。' },
-          { lv:2, name:'マギ・エーテル',   cast:'instant', recast:'5秒（被固有）', duration:'-', type:'ウェポンスキル', icon:64555, effect:'マギ・ポーションを消費し、対象のMPを全快する。発動条件：マギ・ポーションの所持。' },
-          { lv:3, name:'そせい',           cast:'instant', recast:'5秒（被固有）', duration:'-', type:'ウェポンスキル', icon:64556, effect:'対象を衰弱状態で蘇生する。蘇生制限中の対象にも実行可能。' },
-          { lv:4, name:'マギ・エリクサー', cast:'instant', recast:'5秒（被固有）', duration:'-', type:'ウェポンスキル', icon:64557, effect:'マギ・ポーションを消費し、対象のHPとMPを全快する。発動条件：マギ・ポーションの所持。' },
+          { lv:1, name:'マギ・ポーション', cast:'instant', recast:'5秒', duration:'-', type:'ウェポンスキル', icon:64553, effect:'「マギ・ポーション」を消費し、対象のHPを全回復する。 発動条件：「マギ・ポーション」の所持' },
+          { lv:2, name:'マギ・エーテル', cast:'instant', recast:'5秒', duration:'-', type:'ウェポンスキル', icon:64555, effect:'「マギ・ポーション」を消費し、対象のMPを全回復する。 発動条件：「マギ・ポーション」の所持' },
+          { lv:3, name:'そせい', cast:'instant', recast:'5秒', duration:'-', type:'ウェポンスキル', icon:64556, effect:'対象を衰弱状態で蘇生する。 蘇生制限中の対象にも実行可能。' },
+          { lv:4, name:'マギ・エリクサー', cast:'instant', recast:'30秒', duration:'-', type:'ウェポンスキル', icon:64557, effect:'「マギ・エリクサー」を消費し、自身と周囲のパーティメンバーのHPとMPを全回復する。 発動条件：「マギ・エリクサー」の所持' },
         ],
       },
       {
         id: 'cannoneer', name: '砲撃士', color: tw.orange[300],
         acquire: '十二都市銀貨 1,000 枚',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:2000},{ lv:4,exp:2800},{ lv:5,exp:4000},{ lv:6,exp:5200}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:2000 }, { lv:4, exp:2800 }, { lv:5, exp:4000 }, { lv:6, exp:5200 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'ほうげき',         cast:'instant', recast:'30秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64798, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。威力：210（IL依存）' },
-          { lv:2, name:'ホーリーキャノン', cast:'instant', recast:'30秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64799, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。アンデッド系への威力：500（IL依存）。威力：210（IL依存）' },
-          { lv:3, name:'ダークキャノン',   cast:'instant', recast:'30秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64550, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。デモン系への威力：500（IL依存）。威力：210（IL依存）' },
-          { lv:4, name:'ショックキャノン', cast:'instant', recast:'30秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64551, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。マシーナ系への威力：500（IL依存）。威力：210（IL依存）' },
-          { lv:5, name:'ほうげき効果アップ', cast:'-',      recast:'-',              duration:'-',   type:'特性', icon:82211, effect:'「ほうげき」「ホーリーキャノン」「ダークキャノン」「ショックキャノン」の威力を250に上昇させる。' },
-          { lv:6, name:'オールドキャノン', cast:'instant', recast:'30秒（非固有）', duration:'10秒', type:'ウェポンスキル', icon:64552, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。さらに対象のレベルを1下げる。レベルダウン効果：与ダメージが一定量下がる。威力：210（IL依存）' },
+          { lv:1, name:'ほうげき', cast:'instant', recast:'30秒', duration:'-', type:'ウェポンスキル', icon:64798, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：210（IL依存）' },
+          { lv:2, name:'ホーリーキャノン', cast:'instant', recast:'30秒', duration:'-', type:'ウェポンスキル', icon:64799, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：210（IL依存） アンデッド系モンスターに対しては威力が上昇する。 アンデッド系モンスターへの威力：500（IL依存）' },
+          { lv:3, name:'ダークキャノン', cast:'instant', recast:'30秒', duration:'30秒', type:'ウェポンスキル', icon:64550, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：210（IL依存） 追加効果：対象に暗闇を付与する。' },
+          { lv:4, name:'ショックキャノン', cast:'instant', recast:'30秒', duration:'18秒', type:'ウェポンスキル', icon:64551, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：210（IL依存） 追加効果：対象に麻痺を付与する。', extra:'リキャストタイマーを「ダークキャノン」と共有する。' },
+          { lv:5, name:'ほうげき効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82211, effect:'ほうげきの実行時、5%の確率で一部の対象を即死させる。' },
+          { lv:6, name:'オールドキャノン', cast:'instant', recast:'30秒', duration:'70秒', type:'ウェポンスキル', icon:64552, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：210（IL依存） 追加効果：対象に「オールド」を付与し、与ダメージを10%減少させ、被ダメージを5%上昇させる。 サポート踊り子の「みりょう」とは同時に付与されない。', extra:'リキャストタイマーを「ホーリーキャノン」と共有する。' },
         ],
       },
       {
         id: 'mystknight', name: '魔法剣士', color: tw.cyan[300],
         acquire: '十二都市銀貨 1,000 枚',
         patch: '7.4',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:4400},{ lv:4,exp:9600},{ lv:5,exp:null},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:4400 }, { lv:4, exp:9600 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'まほうけんブレイク', cast:'instant', recast:'30秒（非固有）', duration:'10秒', type:'ウェポンスキル', icon:64576, effect:'対象に物理攻撃。威力：200。', extra:'20%の確率で石化させる。石化効果：攻撃を受けると戦闘不能になる。' },
-          { lv:2, name:'まほうバリア',       cast:'instant', recast:'60秒',           duration:'60秒', type:'アビリティ',    icon:64575, effect:'自身かパーティメンバーひとりに、実行者の最大HPの20%分のダメージを防ぐバリアを張る。', extra:'バリアが消滅すると実行者に「まほうけん強化」を付与する。' },
-          { lv:3, name:'まほうけんホーリー', cast:'instant', recast:'30秒（非固有）', duration:'-',    type:'ウェポンスキル', icon:64577, effect:'対象に物理攻撃。威力：300（IL依存）アンデッド系への威力：500（IL依存）。まほうけん強化中は性能が強化される。' },
-          { lv:4, name:'まほうけんフレア',   cast:'instant', recast:'30秒（非固有）', duration:'-',    type:'ウェポンスキル', icon:64578, effect:'対象に物理攻撃。威力：300（IL依存）デモン系への威力：500（IL依存）。まほうけん強化中は性能が強化される。' },
+          { lv:1, name:'まほうけんブレイク', cast:'instant', recast:'30秒', duration:'10秒', type:'ウェポンスキル', icon:64576, effect:'対象に物理攻撃。 威力：200（IL依存） 追加効果：20%の確率で一部の対象を石化させる。 石化効果：攻撃を受けると戦闘不能になる。' },
+          { lv:2, name:'まほうバリア', cast:'instant', recast:'60秒', duration:'60秒', type:'アビリティ', icon:64575, effect:'自身かパーティメンバーひとりを対象に、一定量のダメージを防ぐバリアを張る。 このバリアは実行者の最大HPの20%分のダメージを軽減する。 バリアが消滅すると、実行者に「まほうけん強化」を付与する。' },
+          { lv:3, name:'まほうけんホーリー', cast:'instant', recast:'30秒', duration:'-', type:'ウェポンスキル', icon:64577, effect:'対象に物理攻撃。 威力：300（IL依存） アンデッド系モンスターに対しては威力が上昇する。 アンデッド系モンスターへの威力：500（IL依存） まほうけん強化中は性能が強化される。 まほうけん強化時威力：400（IL依存） まほうけん強化時のアンデッド系モンスターへの威力：600（IL依存）', extra:'リキャストタイマーを「まほうけんブレイク」と共有する。' },
+          { lv:4, name:'まほうけんフレア', cast:'instant', recast:'30秒', duration:'-', type:'ウェポンスキル', icon:64578, effect:'対象に物理攻撃。 威力：200（IL依存） 追加効果：対象が受けるダメージを5%上昇させる。 効果時間：70秒 追加効果：自身の与ダメージを5%上昇させる。 効果時間：70秒 まほうけん強化中は性能が強化される。 まほうけん強化時威力：300（IL依存）', extra:'リキャストタイマーを「まほうけんブレイク」「まほうけんホーリー」と共有する。' },
         ],
       },
       {
         id: 'dancer', name: '踊り子', color: tw.pink[300],
         acquire: '十二都市銀貨 1,000 枚',
         patch: '7.4',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:6000},{ lv:4,exp:8000},{ lv:5,exp:null},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:6000 }, { lv:4, exp:8000 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'おどる',           cast:'instant', recast:'30秒',           duration:'30秒', type:'アビリティ', icon:64583, effect:'ランダムで「つるぎのまい」「みわくのタンゴ」「ふたりのジルバ」「ミステリーワルツ」のいずれかを付与する。効果中は対応するアクションが実行可能となる。', extra:'つるぎのまい：高威力物理攻撃。みわくのタンゴ：無属性魔法攻撃＋時間停止。ふたりのジルバ：無属性魔法攻撃＋麻痺＋HP吸収。ミステリーワルツ：無属性魔法攻撃＋暗闇＋MP回復。' },
-          { lv:2, name:'クイックステップ', cast:'instant', recast:'5秒',            duration:'90秒', type:'アビリティ', icon:64588, effect:'一定時間、自身の回避率を20%上昇させる。', extra:'ナレッジクリスタルの周囲で実行すると「クイックステップ[攻]」（与ダメージ+2%、30分）を付与。' },
-          { lv:3, name:'ホールドポジション', cast:'instant', recast:'60秒',         duration:'10秒', type:'アビリティ', icon:64589, effect:'自身の周囲の敵の移動を封じる。' },
-          { lv:4, name:'みりょう',         cast:'2秒',      recast:'60秒（非固有）', duration:'30秒', type:'魔法',       icon:64590, effect:'対象を魅了状態にする。魅了状態の敵は一定時間、行動不能になる。' },
+          { lv:1, name:'おどる', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64583, effect:'自身に 「おどる：つるぎのまい」 「おどる：みわくのタンゴ」 「おどる：ふたりのジルバ」 「おどる：ミステリーワルツ」 のうち、いずれかの「おどる」ステータスを付与する。 おどるステータスの効果中は、対応するアクションが実行可能となる。 つるぎのまい効果：対象に高威力の物理攻撃。 みわくのタンゴ効果：対象に無属性魔法攻撃を行い、さらに時間を停止させる。 ふたりのジルバ効果：対象に無属性魔法攻撃を行い、麻痺を付与する。さらに与えたダメージの一部をHPとして吸収する。 ミステリーワルツ効果：対象に無属性魔法攻撃を行い、暗闇を付与する。さらに自身のMPを回復する。' },
+          { lv:2, name:'クイックステップ', cast:'instant', recast:'5秒', duration:'-', type:'アビリティ', icon:64588, effect:'一定時間、自身の回避率を20%上昇させる。 効果時間：90秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「クイックステップ［攻］」を付与する。 効果時間：30分 クイックステップ［攻］効果：与えるダメージを2%上昇させる。' },
+          { lv:3, name:'ホールドポジション', cast:'instant', recast:'60秒', duration:'30秒', type:'アビリティ', icon:64589, effect:'自身かパーティメンバーひとりを対象とする。 対象の目前まで素早く移動し、自身に「ホールドポジション」を付与する。 パーティメンバーひとりを対象として実行した場合は、対象にも「ホールドポジション」を付与する。 ホールドポジション効果：使用者の最大HPの10%分のダメージを軽減する。' },
+          { lv:4, name:'みりょう', cast:'instant', recast:'90秒', duration:'-', type:'アビリティ', icon:64590, effect:'対象に「みりょう［強］」を付与し、与ダメージを40%減少させる。 効果時間：4秒 追加効果：対象に「みりょう」を付与する。 みりょう効果：与ダメージを10%減少させ、被ダメージを5%上昇させる。 効果時間：100秒 サポート砲術士の「オールド」とは同時に付与されない。' },
         ],
       },
     ],
   },
 
-  // ───────── 金貨 ─────────
+  // ───────── 【南征編】十二都市金貨 1,600 枚で購入 ─────────
   {
     id: 'group-gold',
-    label: '十二都市金貨 1,600 枚で購入',
+    label: '【南征編】十二都市金貨 1,600 枚で購入',
     jobs: [
       {
         id: 'geomancer', name: '風水士', color: tw.green[300],
         acquire: '十二都市金貨 1,600 枚',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:2400},{ lv:4,exp:4800},{ lv:5,exp:6800},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:2400 }, { lv:4, exp:4800 }, { lv:5, exp:6800 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'たたかいのベル', cast:'instant', recast:'30秒',           duration:'60秒 / [被]30秒', type:'アビリティ', icon:64784, effect:'対象に「たたかいのベル」を付与する。効果時間中にダメージを受けると「たたかいのベル[被]」が付与される。[被]効果：与ダメージが1スタックにつき3%上昇（最大8スタック）。' },
-          { lv:2, name:'てんき',         cast:'instant', recast:'40秒（非固有）', duration:'-',              type:'魔法',       icon:64574, effect:'自身と周囲のパーティメンバーに、現在の天候により異なる支援効果を発動する。', extra:'にっこうよく：HP回復。ゆうすずみ：HP回復効果+30%。めぐみのあめ：バリア付与。しんきろう：回避率+40%。にげみず：移動速度+20%。エーテルよく：与ダメージ+10%。' },
-          { lv:3, name:'いこいのベル',   cast:'instant', recast:'30秒',           duration:'60秒',            type:'アビリティ', icon:64791, effect:'対象に「いこいのベル」を付与する。効果時間中にダメージを受けると付与対象を回復する。回復力：2000' },
-          { lv:4, name:'ふゆう',         cast:'instant', recast:'2.5秒',          duration:'60秒',            type:'アビリティ', icon:64792, effect:'自身か対象メンバー1人を浮遊状態にする。浮遊状態では一部のギミックを無効化できる。' },
-          { lv:5, name:'ベル効果アップ', cast:'-',        recast:'-',              duration:'-',              type:'特性', icon:82210, effect:'「たたかいのベル」の効果量を5%に上昇させる。「いこいのベル」の回復力を3000に上昇させる。' },
+          { lv:1, name:'たたかいのベル', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64784, effect:'対象に「たたかいのベル」を付与する。 効果時間：60秒 「たたかいのベル」の効果時間中に対象がダメージを受けると、対象に「たたかいのベル［被］」を付与する。 たたかいのベル［被］効果：与ダメージが1スタックにつき上昇する。 最大スタック数：8 効果時間：30秒' },
+          { lv:2, name:'てんき', cast:'instant', recast:'40秒', duration:'-', type:'魔法', icon:64574, effect:'自身と周囲のパーティメンバーに支援効果を発動する。 効果は現在の天候により異なる。 にっこうよく効果：自身と周囲のパーティメンバーのHPを回復する。 ゆうすずみ効果：一定時間、自身と周囲のパーティメンバーが受けるHP回復効果を30%上昇させる。 めぐみのあめ効果：自身と周囲のパーティメンバーに、一定量のダメージを防ぐバリアを張る。 しんきろう効果：一定時間、自身と周囲のパーティメンバーの回避率を40%上昇させる。 にげみず効果：一定時間、自身と周囲のパーティメンバーの移動速度を20%上昇させる。 エーテルよく効果：一定時間、自身と周囲のパーティメンバーの与ダメージを10%上昇させる。' },
+          { lv:3, name:'いこいのベル', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64791, effect:'対象に「いこいのベル」を付与する。 「いこいのベル」の効果時間中に付与対象がダメージを受けると、付与対象を回復する。 効果時間：60秒 回復力：' },
+          { lv:4, name:'ふゆう', cast:'instant', recast:'2.5秒', duration:'60秒', type:'アビリティ', icon:64792, effect:'自身か対象のパーティメンバーひとりを浮遊状態にする。 浮遊状態では、一部のギミックを無効化することが出来る。', extra:'リキャストタイマーをウェポンスキルおよび魔法と共有する。' },
+          { lv:5, name:'ベル効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82210, effect:'「たたかいのベル」の効果量を5%に上昇させる。 さらに「いこいのベル」の回復力を3000に上昇させる。' },
         ],
       },
       {
         id: 'samurai', name: '侍', color: tw.red[300],
         acquire: '十二都市金貨 1,600 枚',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:3600},{ lv:4,exp:6800},{ lv:5,exp:8400},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:3600 }, { lv:4, exp:6800 }, { lv:5, exp:8400 }],
         masterExp: 19200,
         actions: [
-          { lv:1, name:'みねうち',           cast:'instant',        recast:'10秒（非固有）', duration:'6秒', type:'ウェポンスキル', icon:64776, effect:'対象をスタンさせる。' },
-          { lv:2, name:'しらはどり',         cast:'instant',        recast:'30秒',           duration:'4秒', type:'アビリティ',    icon:64777, effect:'自身が受ける物理攻撃を1度だけ無効化する。' },
-          { lv:3, name:'いあいぬき',         cast:'1.5秒（非固有）', recast:'40秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64778, effect:'対象に向かって前方扇範囲物理攻撃。威力：300（IL依存）10%の確率で即死効果が発動する。' },
-          { lv:4, name:'ぜになげ',           cast:'instant',        recast:'60秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64779, effect:'対象に物理攻撃。威力：1500（IL依存）発動条件：古びた銭箱の所持。' },
-          { lv:5, name:'いあいぬき効果アップ', cast:'-',             recast:'-',              duration:'-',   type:'特性', icon:82208, effect:'「いあいぬき」の威力を400に上昇させる。' },
+          { lv:1, name:'みねうち', cast:'instant', recast:'10秒', duration:'6秒', type:'ウェポンスキル', icon:64776, effect:'対象をスタンさせる。' },
+          { lv:2, name:'しらはどり', cast:'instant', recast:'30秒', duration:'4秒', type:'アビリティ', icon:64777, effect:'自身が受ける一部の物理攻撃を一度だけ無効化する。' },
+          { lv:3, name:'いあいぬき', cast:'1.3秒', recast:'40秒', duration:'-', type:'ウェポンスキル', icon:64778, effect:'対象に向かって前方扇範囲物理攻撃。 威力：（IL依存） 追加効果：の確率で一部の対象を即死させる。' },
+          { lv:4, name:'ぜになげ', cast:'instant', recast:'120秒', duration:'-', type:'ウェポンスキル', icon:64779, effect:'「サポートアイテム:古びた銭箱」を1つ消費し、対象に物理攻撃。この攻撃は必ず命中する。 威力：1500（IL依存） 発動条件：「サポートアイテム:古びた銭箱」の所持' },
+          { lv:5, name:'いあいぬき効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82208, effect:'いあいぬきの威力を500に上昇させる。さらに即死の確率を10%に上昇させる。' },
         ],
       },
       {
         id: 'thief', name: 'シーフ', color: palette.slate.DEFAULT,
         acquire: '十二都市金貨 1,600 枚',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:2400},{ lv:4,exp:3200},{ lv:5,exp:4800},{ lv:6,exp:8400}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:2400 }, { lv:4, exp:3200 }, { lv:5, exp:4800 }, { lv:6, exp:8400 }],
         masterExp: 19200,
         actions: [
-          { lv:1, name:'マギ・ダッシュ',    cast:'instant', recast:'30秒',           duration:'10秒', type:'アビリティ', icon:64568, effect:'自身の移動速度を大幅に上昇させる。' },
-          { lv:2, name:'ぬすむ',            cast:'instant', recast:'30秒',           duration:'-',    type:'アビリティ', icon:64567, effect:'このアクションを命中させてから敵を倒すと、より多くのアイテムを獲得できることがある。' },
-          { lv:3, name:'けいかい',          cast:'instant', recast:'10秒',           duration:'20秒', type:'アビリティ', icon:64569, effect:'自身に「けいかい」を付与する。非戦闘中にクリティカル発動率を60%上昇させる。戦闘開始後20秒間効果が持続するが、CEや一部コンテンツでは効果が解除される。' },
-          { lv:4, name:'トラップかんち',   cast:'instant', recast:'5秒',            duration:'20秒', type:'アビリティ', icon:64570, effect:'一定時間、周囲15m以内にあるフォークタワー専用の隠し通路や罠を感知できるようになる。' },
-          { lv:5, name:'ぶきをぬすむ',     cast:'instant', recast:'60秒（非固有）', duration:'60秒', type:'アビリティ', icon:64571, effect:'対象の物理攻撃力を10%減少させる。' },
-          { lv:6, name:'かぎあけ',         cast:'instant', recast:'5秒',            duration:'-',    type:'アビリティ',           effect:'フォークタワー内の鍵のかかった扉を開ける。' },
+          { lv:1, name:'マギ・ダッシュ', cast:'instant', recast:'30秒', duration:'10秒', type:'アビリティ', icon:64568, effect:'自身の移動速度を大幅に上昇させる。' },
+          { lv:2, name:'ぬすむ', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64567, effect:'このアクションを命中させてから敵を倒すと、より多くのアイテムを獲得できることがある。' },
+          { lv:3, name:'けいかい', cast:'instant', recast:'10秒', duration:'-', type:'アビリティ', icon:64569, effect:'自身に「けいかい」を付与する。 効果時間：20秒 発動条件：自身が非戦闘状態 「けいかい」の効果時間中に戦闘状態になると、「先手必勝」に変化する。 「先手必勝」の効果時間中は、クリティカル発動率を60%上昇させる。 効果時間：20秒' },
+          { lv:4, name:'トラップかんち', cast:'instant', recast:'2秒', duration:'-', type:'アビリティ', icon:64570, effect:'自身の周囲15mに隠された罠、および隠し通路を発見する。 このサポートアクションはダンジョン内のみで効果を発揮する。' },
+          { lv:5, name:'ぶきをぬすむ', cast:'instant', recast:'30秒', duration:'60秒', type:'アビリティ', icon:64571, effect:'対象の物理攻撃力を10%減少させる。' },
+          { lv:6, name:'かぎあけ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82212, effect:'ダンジョン内にある鍵のかかった扉を開けることができるようになる。' },
         ],
       },
       {
         id: 'gladiator', name: '剣闘士', color: tw.orange[400],
         acquire: '十二都市金貨 1,600 枚',
         patch: '7.4',
-        exps: [{ lv:2,exp:400},{ lv:3,exp:null},{ lv:4,exp:null},{ lv:5,exp:null},{ lv:6,exp:null}],
+        exps: [{ lv:2, exp:400 }, { lv:3, exp:5200 }, { lv:4, exp:8800 }],
         masterExp: 14400,
         actions: [
-          { lv:1, name:'ひっさつ',      cast:'instant', recast:'60秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64579, effect:'対象に物理攻撃。大成功（20%）：威力1000。成功（60%）：威力600。失敗（20%）：命中しない。（IL依存）' },
-          { lv:2, name:'ぼうぎょ',      cast:'instant', recast:'30秒',           duration:'5秒', type:'アビリティ',    icon:64580, effect:'自身の被ダメージを50%軽減する。', extra:'軽減成功時に「ひっさつ強化」を付与（最大4スタック、120秒）。リキャスト中でない時に攻撃を受けると1スタック減少する。' },
-          { lv:3, name:'こうれつぎり', cast:'instant', recast:'120秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64581, effect:'対象に物理攻撃。威力：400（IL依存）' },
-          { lv:4, name:'ぜんぎり',      cast:'instant', recast:'30秒（非固有）', duration:'-',   type:'ウェポンスキル', icon:64582, effect:'自身の周囲の敵に範囲物理攻撃。威力：200（IL依存）ひっさつ強化中は威力が上昇する。' },
+          { lv:1, name:'ひっさつ', cast:'instant', recast:'60秒', duration:'-', type:'ウェポンスキル', icon:64579, effect:'対象に物理攻撃。アクションの性能が確率によって変化する。 大成功の発動確率：20% 威力：1000（IL依存） 追加効果：25%の確率で一部の対象を即死させる。 成功の発動確率：60% 威力：600（IL依存） 失敗の発動確率：20% 攻撃が命中しない。' },
+          { lv:2, name:'ぼうぎょ', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64580, effect:'自身の被ダメージを50%軽減する。 効果時間：5秒 軽減成功時追加効果：自身に「ひっさつ強化」を付与する。 最大スタック数：4 効果時間：120秒 このアクションがリキャスト状態ではない時に攻撃を受けると、「ひっさつ強化」が1スタック減少する。' },
+          { lv:3, name:'こうれつぎり', cast:'instant', recast:'120秒', duration:'-', type:'ウェポンスキル', icon:64581, effect:'対象に物理攻撃。 威力：400（IL依存）' },
+          { lv:4, name:'ぜんぎり', cast:'instant', recast:'120秒', duration:'-', type:'ウェポンスキル', icon:64582, effect:'自身の周囲の敵に範囲物理攻撃。 威力：600（IL依存）' },
         ],
       },
     ],
   },
+
+  // ───────── 【北征編】クリティカルエンカウント（CE）ドロップ ─────────
+  {
+    id: 'group-north-ce',
+    label: '【北征編】クリティカルエンカウント（CE）ドロップ',
+    jobs: [
+      {
+        id: 'bluemage', name: '青魔道士', color: tw.sky[400],
+        acquire: 'CE「呪いを継ぐ者「ペイルマギア」」ドロップ',
+        patch: '7.55',
+        exps: [{ lv:2, exp:9900 }, { lv:3, exp:11700 }],
+        masterExp: 21600,
+        actions: [
+          { lv:1, name:'マギ・エアロ', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64593, effect:'対象に風属性魔法攻撃。 威力：150（IL依存） 追加効果：対象の弱点属性が風属性だった場合、威力が上昇する。 弱点属性時威力：195（IL依存）' },
+          { lv:1, name:'マギ・ミサイル', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64594, effect:'一部の対象に35%の確率で現在HPの75%分のダメージを与える。' },
+          { lv:1, name:'マギ・アクアブレス', cast:'1.5秒', recast:'60秒', duration:'-', type:'魔法', icon:64595, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：300（IL依存）' },
+          { lv:1, name:'マギ・ラーニングI', cast:'-', recast:'-', duration:'-', type:'特性', icon:82215, effect:'マギ・ミサイル、マギ・アクアブレスがラーニング可能となる。 マギ・ミサイル効果：一部の対象に35%の確率で現在HPの75%分のダメージ。 マギ・アクアブレス効果：対象とその周囲の敵に無属性範囲魔法攻撃。' },
+          { lv:2, name:'マギ・マイティガード', cast:'instant', recast:'120秒', duration:'15秒', type:'魔法', icon:64596, effect:'一定時間、自身と周囲のパーティメンバーの被ダメージを20%軽減させる。' },
+          { lv:2, name:'マギ・エアロラ', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64597, effect:'対象に風属性魔法攻撃。 威力：200（IL依存） 追加効果：対象の弱点属性が風属性だった場合、威力が上昇する。 弱点属性時威力：260（IL依存）', extra:'マギ・ラーニングIIでラーニング可能になる。' },
+          { lv:2, name:'マギ・ラーニングII', cast:'-', recast:'-', duration:'-', type:'特性', icon:82216, effect:'マギ・エアロラ、マギ・マイティガードがラーニング可能となる。 マギ・エアロラ効果：対象に風属性魔法攻撃。 マギ・マイティガード効果：一定時間、自身と周囲のパーティメンバーの被ダメージを20%軽減させる。' },
+          { lv:3, name:'マギ・ホワイトウィンド', cast:'1.5秒', recast:'150秒', duration:'-', type:'魔法', icon:64598, effect:'自身と周囲のパーティメンバーのHPを、自身の現在HP分だけ回復する。' },
+          { lv:3, name:'マギ・エアロガ', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64599, effect:'対象とその周囲の敵に風属性範囲魔法攻撃。 威力：250（IL依存） 追加効果：対象の弱点属性が風属性だった場合、威力が上昇する。 弱点属性時威力：325（IL依存）', extra:'マギ・ラーニングIIIでラーニング可能になる。' },
+          { lv:3, name:'マギ・ラーニングIII', cast:'-', recast:'-', duration:'-', type:'特性', icon:82217, effect:'マギ・ホワイトウィンドがラーニング可能となる。 マギ・ホワイトウィンド効果：自身と周囲のパーティメンバーのHPを、自身の現在HP分だけ回復する。 また、マギ・エアロラを修得している場合、マギ・エアロガがラーニング可能になる。 マギ・エアロガ効果：対象とその周囲の敵に風属性範囲魔法攻撃。' },
+        ],
+      },
+      {
+        id: 'necromancer', name: 'ネクロマンサー', color: tw.purple[400],
+        acquire: 'CE「死霊使いの亡霊「マギ・ネクロマンサー」」ドロップ',
+        patch: '7.55',
+        exps: [{ lv:2, exp:600 }, { lv:3, exp:7200 }, { lv:4, exp:9600 }, { lv:5, exp:11400 }],
+        masterExp: 28800,
+        actions: [
+          { lv:1, name:'ドレインタッチ', cast:'instant', recast:'40秒', duration:'6秒', type:'アビリティ', icon:64529, effect:'対象に無属性魔法攻撃。 威力：150（IL依存） 追加効果：与えたダメージの一部をHPとして吸収する。 追加効果：自身に「ドレインタッチ」を付与する。 ドレインタッチ効果：一部を除くすべての攻撃に対してHPが1より減ることがなくなる。' },
+          { lv:2, name:'ディープフリーズ', cast:'1.5秒', recast:'40秒', duration:'-', type:'魔法', icon:64530, effect:'対象に向かって前方直線氷属性範囲魔法攻撃。 威力：300（IL依存） 追加効果：対象の弱点属性が氷属性だった場合、威力が上昇する。 弱点属性時威力：390（IL依存） 実行時に最大HPの10%分を消費する。 ドレインタッチ時威力：400（IL依存） 弱点属性かつドレインタッチ時威力：520（IL依存） ドレインタッチ時追加効果：対象の時間を停止する。 効果時間：4秒 ドレインタッチ時追加効果：自身に「死の宣告」を付与する。 効果時間：10秒 この死の宣告はHPが全回復すると解除される。' },
+          { lv:3, name:'ヘルウィンド', cast:'1.5秒', recast:'40秒', duration:'-', type:'魔法', icon:64531, effect:'対象に向かって前方直線風属性範囲魔法攻撃。 威力：300（IL依存） 追加効果：対象の弱点属性が風属性だった場合、威力が上昇する。 弱点属性時威力：390（IL依存） 実行時に最大HPの10%分を消費する。 ドレインタッチ時威力：400（IL依存） 弱点属性かつドレインタッチ時威力：520（IL依存） ドレインタッチ時追加効果：10%の確率で一部の対象を石化させる。 石化効果：攻撃を受けると戦闘不能になる。 効果時間：10秒 ドレインタッチ時追加効果：自身に「死の宣告」を付与する。 効果時間：10秒 この死の宣告はHPが全回復すると解除される。', extra:'リキャストタイマーを「ディープフリーズ」と共有する。' },
+          { lv:4, name:'カオスドライブ', cast:'1.5秒', recast:'40秒', duration:'-', type:'魔法', icon:64532, effect:'対象に向かって前方直線雷属性範囲魔法攻撃。 威力：300（IL依存） 追加効果：対象の弱点属性が雷属性だった場合、威力が上昇する。 弱点属性時威力：390（IL依存） 実行時に最大HPの10%分を消費する。 ドレインタッチ時威力：400（IL依存） 弱点属性かつドレインタッチ時威力：520（IL依存） ドレインタッチ時追加効果：対象に麻痺を付与する。 効果時間：18秒 ドレインタッチ時追加効果：自身に「死の宣告」を付与する。 効果時間：10秒 この死の宣告はHPが全回復すると解除される。', extra:'リキャストタイマーを「ディープフリーズ」「ヘルウィンド」と共有する。' },
+          { lv:5, name:'パニッシュレイ', cast:'1.5秒', recast:'120秒', duration:'10秒', type:'魔法', icon:64533, effect:'対象に向かって前方直線無属性範囲魔法攻撃。 威力：350（IL依存） 実行時に最大HPの10%分を消費する。 ドレインタッチ時威力：500（IL依存） ドレインタッチ時追加効果：対象にかかっている一部を除く強化系ステータスを1つ消す。 ドレインタッチ時追加効果：自身に「死の宣告」を付与する。 この死の宣告はHPが全回復すると解除される。' },
+        ],
+      },
+    ],
+  },
+
+  // ───────── 【北征編】十二都市白銀貨 1,000 枚で購入 ─────────
+  {
+    id: 'group-north-silver',
+    label: '【北征編】十二都市白銀貨 1,000 枚で購入',
+    jobs: [
+      {
+        id: 'ninja', name: '忍者', color: tw.slate[300],
+        acquire: '十二都市白銀貨 1,000 枚',
+        patch: '7.55',
+        exps: [{ lv:2, exp:600 }, { lv:3, exp:3600 }, { lv:4, exp:6000 }, { lv:5, exp:7800 }, { lv:6, exp:10800 }],
+        masterExp: 28800,
+        actions: [
+          { lv:1, name:'ふうましゅりけん', cast:'instant', recast:'60秒', duration:'-', type:'アビリティ', icon:64501, effect:'対象に物理攻撃。 威力：230（IL依存）' },
+          { lv:2, name:'けむりだま', cast:'instant', recast:'5秒', duration:'90秒', type:'アビリティ', icon:64502, effect:'一定時間、自身の回避率を20%上昇させる。' },
+          { lv:3, name:'らいじんのじゅつ', cast:'instant', recast:'60秒', duration:'-', type:'アビリティ', icon:64503, effect:'対象とその周囲の敵に雷属性範囲魔法攻撃。 威力：150（IL依存） 追加効果：対象の弱点属性が雷属性だった場合、威力が上昇する。 弱点属性時威力：195（IL依存）' },
+          { lv:4, name:'かとんのじゅつ', cast:'instant', recast:'60秒', duration:'-', type:'アビリティ', icon:64504, effect:'対象とその周囲の敵に火属性範囲魔法攻撃。 威力：150（IL依存） 追加効果：対象の弱点属性が火属性だった場合、威力が上昇する。 弱点属性時威力：195（IL依存）' },
+          { lv:5, name:'せんせいこうげき', cast:'-', recast:'-', duration:'-', type:'特性', icon:82213, effect:'戦闘状態になると、自身に「せんせいこうげき」が付与される。 せんせいこうげき効果：オートアタックの攻撃間隔と、ウェポンスキルおよび魔法のキャストタイムとリキャストタイムが短縮される。 効果時間：25秒' },
+          { lv:6, name:'ぶんしん', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64505, effect:'自身に3スタックの「ぶんしん」を付与する。 ぶんしん効果：一部を除く物理攻撃を無効化する。' },
+        ],
+      },
+      {
+        id: 'whitemage', name: '白魔道士', color: tw.stone[100],
+        acquire: '十二都市白銀貨 1,000 枚',
+        patch: '7.55',
+        exps: [{ lv:2, exp:600 }, { lv:3, exp:5400 }, { lv:4, exp:8400 }, { lv:5, exp:10800 }],
+        masterExp: 25200,
+        actions: [
+          { lv:1, name:'マギ・ケアルラ', cast:'1.5秒', recast:'2.5秒', duration:'-', type:'魔法', icon:64506, effect:'対象のHPを回復する。 回復力：40000' },
+          { lv:2, name:'マギ・ケアルガ', cast:'2.3秒', recast:'2.5秒', duration:'-', type:'魔法', icon:64507, effect:'自身またはパーティメンバーひとりを対象とする。 対象とその周囲のパーティメンバーのHPを回復する。 回復力：30000' },
+          { lv:3, name:'マギ・ブリンク', cast:'instant', recast:'90秒', duration:'30秒', type:'アビリティ', icon:64508, effect:'対象が受ける一部の魔法攻撃を一度だけ無効化する。' },
+          { lv:4, name:'マギ・レイズ', cast:'instant', recast:'5秒', duration:'-', type:'魔法', icon:64509, effect:'対象を衰弱状態で蘇生する。 蘇生制限中の対象にも実行可能。' },
+          { lv:5, name:'マギ・ホーリー', cast:'2.3秒', recast:'60秒', duration:'-', type:'魔法', icon:64510, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：500（IL依存） アンデッド系モンスターに対しては威力が上昇する。 アンデッド系モンスターへの威力：750（IL依存）' },
+        ],
+      },
+      {
+        id: 'blackmage', name: '黒魔道士', color: tw.indigo[300],
+        acquire: '十二都市白銀貨 1,000 枚',
+        patch: '7.55',
+        exps: [{ lv:2, exp:600 }, { lv:3, exp:5400 }, { lv:4, exp:8400 }, { lv:5, exp:10800 }],
+        masterExp: 25200,
+        actions: [
+          { lv:1, name:'マギ・ファイガ', cast:'1.5秒', recast:'40秒', duration:'-', type:'魔法', icon:64511, effect:'対象とその周囲の敵に火属性範囲魔法攻撃。 威力：400（IL依存） 追加効果：対象の弱点属性が火属性だった場合、威力が上昇する。 弱点属性時威力：520（IL依存）' },
+          { lv:2, name:'マギ・ブリザガ', cast:'1.5秒', recast:'40秒', duration:'-', type:'魔法', icon:64512, effect:'対象とその周囲の敵に氷属性範囲魔法攻撃。 威力：400（IL依存） 追加効果：対象の弱点属性が氷属性だった場合、威力が上昇する。 弱点属性時威力：520（IL依存）', extra:'リキャストタイマーを「マギ・ファイガ」と共有する。' },
+          { lv:3, name:'マギ・サンダガ', cast:'1.5秒', recast:'40秒', duration:'-', type:'魔法', icon:64513, effect:'対象とその周囲の敵に雷属性範囲魔法攻撃。 威力：400（IL依存） 追加効果：対象の弱点属性が雷属性だった場合、威力が上昇する。 弱点属性時威力：520（IL依存）', extra:'リキャストタイマーを「マギ・ファイガ」「マギ・ブリザガ」と共有する。' },
+          { lv:4, name:'マギ・トード', cast:'1.5秒', recast:'2.5秒', duration:'20秒', type:'魔法', icon:64514, effect:'対象に「マギ・トード」を付与する。 マギ・トード効果：与ダメージが99%減少し、オートアタック以外の行動が制限される。' },
+          { lv:5, name:'マギ・フレア', cast:'2.3秒', recast:'60秒', duration:'-', type:'魔法', icon:64515, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：500（IL依存）' },
+        ],
+      },
+      {
+        id: 'redmage', name: '赤魔道士', color: tw.red[400],
+        acquire: '十二都市白銀貨 1,000 枚',
+        patch: '7.55',
+        exps: [{ lv:2, exp:600 }, { lv:3, exp:3600 }, { lv:4, exp:7200 }, { lv:5, exp:10200 }, { lv:6, exp:10200 }],
+        masterExp: 31800,
+        actions: [
+          { lv:1, name:'マギ・ファイラ', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64524, effect:'対象とその周囲の敵に火属性範囲魔法攻撃。 威力：300（IL依存） 追加効果：対象の弱点属性が火属性だった場合、威力が上昇する。 弱点属性時威力：390（IL依存）' },
+          { lv:2, name:'マギ・ケアルラ', cast:'1.5秒', recast:'2.5秒', duration:'-', type:'魔法', icon:64525, effect:'対象のHPを回復する。 回復力：40000' },
+          { lv:3, name:'マギ・ライブラ', cast:'instant', recast:'5秒', duration:'120秒', type:'アビリティ', icon:64526, effect:'対象の弱点属性を看破し、弱点属性で攻撃を行った際の威力上昇を強化する。' },
+          { lv:4, name:'マギ・ブリザラ', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64527, effect:'対象とその周囲の敵に氷属性範囲魔法攻撃。 威力：300（IL依存） 追加効果：対象の弱点属性が氷属性だった場合、威力が上昇する。 弱点属性時威力：390（IL依存）', extra:'リキャストタイマーを「マギ・ファイラ」と共有する。' },
+          { lv:5, name:'マギ・サンダラ', cast:'1.5秒', recast:'30秒', duration:'-', type:'魔法', icon:64528, effect:'対象とその周囲の敵に雷属性範囲魔法攻撃。 威力：300（IL依存） 追加効果：対象の弱点属性が雷属性だった場合、威力が上昇する。 弱点属性時威力：390（IL依存）', extra:'リキャストタイマーを「マギ・ファイラ」「マギ・ブリザラ」と共有する。' },
+          { lv:6, name:'れんぞくま', cast:'-', recast:'-', duration:'-', type:'特性', icon:82218, effect:'詠唱時間を有する魔法を実行すると、自身に「連続魔」が付与される。 効果時間：15秒 連続魔効果：次の魔法を詠唱時間無しで実行することができる。 効果時間中にオートアタックかアビリティ以外のアクションを実行すると、連続魔は即座に解除される。' },
+        ],
+      },
+    ],
+  },
+
+  // ───────── 【北征編】十二都市白金貨 1,600 枚で購入 ─────────
+  {
+    id: 'group-north-gold',
+    label: '【北征編】十二都市白金貨 1,600 枚で購入',
+    jobs: [
+      {
+        id: 'dragoon', name: '竜騎士', color: tw.blue[400],
+        acquire: '十二都市白金貨 1,600 枚',
+        patch: '7.55',
+        exps: [{ lv:2, exp:600 }, { lv:3, exp:9300 }, { lv:4, exp:11700 }],
+        masterExp: 21600,
+        actions: [
+          { lv:1, name:'マギ・ジャンプ', cast:'instant', recast:'60秒', duration:'2秒', type:'ウェポンスキル', icon:64516, effect:'対象に物理攻撃。 威力：（IL依存） 追加効果：一定時間、自身の被ダメージを軽減させる。' },
+          { lv:2, name:'ふみこみ', cast:'instant', recast:'10秒', duration:'-', type:'アビリティ', icon:64517, effect:'入力した方向に10m素早く移動する。' },
+          { lv:3, name:'りゅうけん', cast:'instant', recast:'30秒', duration:'60秒', type:'アビリティ', icon:64518, effect:'対象に物理攻撃。 威力：300（IL依存） 追加効果：与えたダメージの一部をHPとして吸収する。 追加効果：吸収したHPのうち最大HPを超えた分について、ダメージを防ぐバリアとして付与する。' },
+          { lv:4, name:'マギ・ジャンプ効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82214, effect:'マギ・ジャンプの威力が500に上昇し、さらに被ダメージ低下の効果量が90%になる。' },
+        ],
+      },
+      {
+        id: 'summoner', name: '召喚士', color: tw.emerald[400],
+        acquire: '十二都市白金貨 1,600 枚',
+        patch: '7.55',
+        exps: [{ lv:2, exp:1200 }, { lv:3, exp:6600 }, { lv:4, exp:9300 }, { lv:5, exp:11700 }],
+        masterExp: 28800,
+        actions: [
+          { lv:1, name:'じごくのかえん', cast:'4秒', recast:'60秒', duration:'-', type:'魔法', icon:64519, effect:'対象とその周囲の敵に火属性範囲魔法攻撃。 威力：600（IL依存） 追加効果：対象の弱点属性が火属性だった場合、威力が上昇する。 弱点属性時威力：780（IL依存） この魔法のキャストタイム、リキャストタイムは固定となり、装備やステータスなどによって変化しない。' },
+          { lv:2, name:'さばきのいかづち', cast:'4秒', recast:'60秒', duration:'-', type:'魔法', icon:64520, effect:'対象とその周囲の敵に雷属性範囲魔法攻撃。 威力：600（IL依存） 追加効果：対象の弱点属性が雷属性だった場合、威力が上昇する。 弱点属性時威力：780（IL依存） この魔法のキャストタイム、リキャストタイムは固定となり、装備やステータスなどによって変化しない。', extra:'リキャストタイマーを「じごくのかえん」と共有する。' },
+          { lv:3, name:'アースウォール', cast:'2.5秒', recast:'120秒', duration:'10秒', type:'魔法', icon:64521, effect:'自身と周囲のパーティメンバーに、一定量のダメージを防ぐバリアを張る。 効果量：40000 この魔法のキャストタイム、リキャストタイムは固定となり、装備やステータスなどによって変化しない。' },
+          { lv:4, name:'サンダーストーム', cast:'4秒', recast:'60秒', duration:'-', type:'魔法', icon:64522, effect:'対象に向かって前方扇範囲風属性魔法攻撃。 威力：600（IL依存） 追加効果：対象の弱点属性が風属性だった場合、威力が上昇する。 弱点属性時威力：780（IL依存） この魔法のキャストタイム、リキャストタイムは固定となり、装備やステータスなどによって変化しない。', extra:'リキャストタイマーを「じごくのかえん」「さばきのいかづち」と共有する。' },
+          { lv:5, name:'メガフレア', cast:'6秒', recast:'90秒', duration:'-', type:'魔法', icon:64523, effect:'対象とその周囲の敵に無属性範囲魔法攻撃。 威力：1000（IL依存） この魔法のキャストタイム、リキャストタイムは固定となり、装備やステータスなどによって変化しない。' },
+        ],
+      },
+    ],
+  },
+
 ];
 
 // EXP サマリーテーブル用データ（合計EXP → ジョブ名リスト）
@@ -338,7 +471,7 @@ const tocItems = [
 
 <BaseLayout
   title="サポートジョブ一覧 | クレセントアイル | FF14"
-  description="FF14 クレセントアイル（パッチ 7.4）のサポートジョブ全16種。入手方法・各レベル必要EXP・アクション詳細一覧。"
+  description="FF14 クレセントアイル（パッチ 7.55）のサポートジョブ全24種（南征編16種・北征編8種）。入手方法・各レベル必要EXP・アクション詳細一覧。"
 >
   <div class="page-hero">
     <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
@@ -359,17 +492,17 @@ const tocItems = [
           <div class="section-card">
             <p class="text-slate text-sm leading-relaxed mb-4">
               サポートジョブをマスター（レベル上限まで育成）するたびに、<span class="text-teal font-semibold">与ダメージ・与回復量が恒久的に +2%</span> されます。効果はジョブ変更後も持続し、クレセントアイル滞在中は常に有効です。
-              バフアイコン「ファントムマスタリー」がスタックで表示されます（最大15）。
+              バフアイコン「サポートジョブマスター」がスタックで表示されます（最大24）。
             </p>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-2 text-sm text-center">
-              {[1,3,5,10,15].map(n => (
+              {[1,6,12,18,24].map(n => (
                 <div class="bg-teal/5 border border-teal/20 rounded-lg py-2 px-2">
                   <div class="text-[0.65rem] text-moon-dim tracking-wider mb-0.5">{n}種マスター</div>
                   <div class="font-mono text-teal font-semibold text-lg">+{n*2}%</div>
                 </div>
               ))}
             </div>
-            <p class="text-slate/50 text-xs mt-3">※ パッチ 7.4 時点で最大 15 種マスター → +30% が上限</p>
+            <p class="text-slate/50 text-xs mt-3">※ パッチ 7.55 時点で、すっぴんを含む全 24 種マスター → +48% が上限</p>
           </div>
         </section>
 

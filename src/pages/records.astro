@@ -2,154 +2,152 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MapViewer from '../components/ui/MapViewer.svelte';
 import TableOfContents from '../components/ui/TableOfContents.svelte';
-import { itemIconUrl } from '../data/items';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// ─── マップ用座標変換 (ゲーム座標 → SVG 800px) ──────────────────────────────
-const g2p = (v: number) => (v - 1) / 41 * 800;
-
-const fieldMapMarkers = [
-  // ── エーテライト ──
-  { id: 'a1', type: 'aetheryte' as const, label: '探査隊のベースキャンプ', x: g2p(38.1), y: g2p(7.5)  },
-  { id: 'a2', type: 'aetheryte' as const, label: 'さすらい人の安息地',     x: g2p(18.0), y: g2p(9.2)  },
-  { id: 'a3', type: 'aetheryte' as const, label: '水晶の洞窟',             x: g2p(14.3), y: g2p(19.0) },
-  { id: 'a4', type: 'aetheryte' as const, label: '石の沼地',               x: g2p(13.7), y: g2p(27.0) },
-  { id: 'a5', type: 'aetheryte' as const, label: '古老の森',               x: g2p(27.5), y: g2p(27.5) },
-  // ── 探査記録 ──
-  { id: 'r06', type: 'record' as const, label: 'No.06 サポートジョブ',   x: g2p(31.3), y: g2p(17.0) },
-  { id: 'r07', type: 'record' as const, label: 'No.07 円蓋の城塞',       x: g2p(31.3), y: g2p(17.0) },
-  { id: 'r08', type: 'record' as const, label: 'No.08 コイントートス',   x: g2p(20.2), y: g2p(12.3) },
-  { id: 'r09', type: 'record' as const, label: 'No.09 蜃気楼の浜',       x: g2p(20.3), y: g2p(12.3) },
-  { id: 'r12', type: 'record' as const, label: 'No.12 南部丘陵',         x: g2p(23.2), y: g2p(21.5) },
-  { id: 'r13', type: 'record' as const, label: 'No.13 岩窟の裏町',       x: g2p(10.7), y: g2p(22.4) },
-  { id: 'r15', type: 'record' as const, label: 'No.15 禁忌の廃都',       x: g2p(24.4), y: g2p(32.9) },
-  { id: 'r18', type: 'record' as const, label: 'No.18 古樹の湿原',       x: g2p(18.5), y: g2p(33.8) },
-  { id: 'r19', type: 'record' as const, label: 'No.19 階段の殿堂',       x: g2p(15.6), y: g2p(29.5) },
-  { id: 'r21', type: 'record' as const, label: 'No.21 高層住宅跡',       x: g2p(36.6), y: g2p(33.8) },
-  { id: 'r22', type: 'record' as const, label: 'No.22 石兵工房跡',       x: g2p(3.6),  y: g2p(5.5)  },
-  { id: 'r23', type: 'record' as const, label: 'No.23 放浪神聖域跡',     x: g2p(35.8), y: g2p(22.7) },
-  { id: 'r24', type: 'record' as const, label: 'No.24 大聖火台跡',       x: g2p(8.7),  y: g2p(35.8) },
-];
-
-// ─── 探査記録帳 全30種 ──────────────────────────────────────────────────────────
-// データ出典:
-//   SaintCoinach rawexd/MKDLore.csv (アイコン・英語説明)
-//   https://eomania.com/2025/05/31/crescent-isle-record-guide/
-//   https://itumononeko.com/ff14-00561/
-//   https://na.finalfantasyxiv.com/lodestone/character/4806076/blog/5574048/
+// ─── データ出典 ────────────────────────────────────────────────────────────────
+// 名前・アイコン・分類・調査地点: FF14ゲームデータ（MKDLore と、LGB の「探査地点」の位置、2026.11.03版）。
+//   座標は小数1桁で切り捨て。生成: tools/gen_records.py
+// 入手元（CE・塔・クエスト）: ゲームデータの対応（探査記録アイテム名と CE 名）と
+//   https://itumononeko.com/ff14-00561/ ・ https://itumononeko.com/ff14-00565/ で確認
 
 type HowType = 'story' | 'field' | 'ce' | 'fate' | 'tower';
-
+type Region = 'south' | 'north';
 type Record = {
   no: number;
+  region: Region;
   name: string;
-  icon: string;   // 070601〜070630
+  icon: string;
   how: HowType;
   coord?: string;
-  source?: string; // CE/FATE名 or クエスト名
+  gx?: number;
+  gy?: number;
+  source?: string;
   note?: string;
 };
 
 const icon = (n: string) => `${BASE}/icons/records/${n}.png`;
 
 const records: Record[] = [
-  // ──────────────────── ストーリー進行 ────────────────────────────────────────
-  { no:  1, name: 'ケテンラム',           icon: icon('070615'), how: 'story',  source: 'クエスト「ケテンラム、最後の冒険」' },
-  { no:  2, name: '蜃気楼の町',           icon: icon('070601'), how: 'story',  source: 'クエスト「無人の町」' },
-  { no:  3, name: 'アーカイブ',           icon: icon('070616'), how: 'story',  source: 'クエスト「使えない使い魔」' },
-  { no:  4, name: 'アイリス',             icon: icon('070617'), how: 'story',  source: 'クエスト「使えない使い魔」' },
-  { no:  5, name: '探査隊のベースキャンプ', icon: icon('070602'), how: 'story', source: 'ベースキャンプ到着時' },
-  { no: 25, name: '島の主',              icon: icon('070618'), how: 'story',  source: 'メインクエスト後半' },
-
-  // ──────────────────── フィールド探索 ────────────────────────────────────────
-  { no:  6, name: 'サポートジョブ',        icon: icon('070630'), how: 'field', coord: 'X:31.3 Y:17.0', note: '円蓋の城塞近くの輝点' },
-  { no:  7, name: '円蓋の城塞',           icon: icon('070603'), how: 'field', coord: 'X:31.3 Y:17.0', note: 'クエスト「島内に佇む古城」後' },
-  { no:  8, name: 'コイントートス',        icon: icon('070624'), how: 'field', coord: 'X:20.2 Y:12.3' },
-  { no:  9, name: '蜃気楼の浜',           icon: icon('070604'), how: 'field', coord: 'X:20.3 Y:12.3', note: 'クエスト「見えない共通項」後' },
-  { no: 12, name: '南部丘陵',            icon: icon('070608'), how: 'field', coord: 'X:23.2 Y:21.5' },
-  { no: 13, name: '岩窟の裏町',           icon: icon('070605'), how: 'field', coord: 'X:10.7 Y:22.4', note: 'クエスト進行後アクセス可' },
-  { no: 15, name: '禁忌の廃都',           icon: icon('070606'), how: 'field', coord: 'X:24.4 Y:32.9' },
-  { no: 18, name: '古樹の湿原',           icon: icon('070609'), how: 'field', coord: 'X:18.5 Y:33.8' },
-  { no: 19, name: '階段の殿堂',           icon: icon('070607'), how: 'field', coord: 'X:15.6 Y:29.5' },
-  { no: 21, name: '高層住宅跡',           icon: icon('070612'), how: 'field', coord: 'X:36.6 Y:33.8' },
-  { no: 22, name: '石兵工房跡',           icon: icon('070613'), how: 'field', coord: 'X:3.6 Y:5.5',   note: '周辺に強敵多数' },
-  { no: 23, name: '放浪神聖域跡',         icon: icon('070611'), how: 'field', coord: 'X:35.8 Y:22.7' },
-  { no: 24, name: '大聖火台跡',           icon: icon('070610'), how: 'field', coord: 'X:8.7 Y:35.8' },
-
-  // ──────────────────── CE・FATE ──────────────────────────────────────────────
-  { no: 10, name: 'ニーム・ペタロドゥス',   icon: icon('070623'), how: 'ce',   source: 'CE「二足の獅子ランパントライオン」低確率' },
-  { no: 11, name: 'おねだりポット',        icon: icon('070625'), how: 'fate', source: 'FATE「おねだりポット」' },
-  { no: 14, name: 'ミシカルアイドル',      icon: icon('070622'), how: 'ce',   source: 'CE「神秘の偶像ミシカルアイドル」低確率' },
-  { no: 16, name: '黒チョコボ',           icon: icon('070619'), how: 'ce',   source: 'CE「黒の連隊」低確率' },
-  { no: 17, name: 'クレセント・バーサーカー', icon: icon('070620'), how: 'ce', source: 'CE「怒れる人造人間クレセント・バーサーカー」低確率' },
-  { no: 20, name: 'クロイスターデーモン',   icon: icon('070621'), how: 'ce',   source: 'CE「封印大妖クロイスターデーモン」低確率' },
-
-  // ──────────────────── フォークタワー ────────────────────────────────────────
-  { no: 26, name: 'デーモンタブレット',     icon: icon('070626'), how: 'tower', source: '第1ボス撃破後の宝箱' },
-  { no: 27, name: 'デッドスターズ',        icon: icon('070627'), how: 'tower', source: '第2〜3ボス撃破後の宝箱' },
-  { no: 28, name: 'マーブルドラゴン',       icon: icon('070628'), how: 'tower', source: '第4ボス撃破後の宝箱' },
-  { no: 29, name: 'マジタウロス',          icon: icon('070629'), how: 'tower', source: '最終ボス撃破後の宝箱' },
-  { no: 30, name: '秘密の書庫',           icon: icon('070614'), how: 'tower', source: '最終ボス討伐後・最奥の部屋で調査' },
+  { no: 1, region:'south', name:'ケテンラム・ブラウフィストシン', icon:icon('070615'), how:'story', source:'クエスト「ケテンラム、最後の冒険」' },
+  { no: 2, region:'south', name:'蜃気楼の町', icon:icon('070601'), how:'story', source:'クエスト「無人の町」（蜃気楼の町）' },
+  { no: 3, region:'south', name:'アーカイブ', icon:icon('070616'), how:'story', source:'クエスト「使えない使い魔」' },
+  { no: 4, region:'south', name:'アイリス', icon:icon('070617'), how:'story', source:'クエスト「使えない使い魔」' },
+  { no: 5, region:'south', name:'探査隊のベースキャンプ', icon:icon('070602'), how:'field', coord:'X:38.6 Y:7.6', gx:38.6, gy:7.6 },
+  { no: 6, region:'south', name:'サポートジョブ', icon:icon('070630'), how:'story', source:'クエスト「古の戦闘技術」' },
+  { no: 7, region:'south', name:'円蓋の城塞', icon:icon('070603'), how:'field', coord:'X:31.3 Y:17.0', gx:31.3, gy:17.0, note:'クエスト「島内に佇む古城」後' },
+  { no: 8, region:'south', name:'コイントートス', icon:icon('070624'), how:'ce', source:'CE「呪いの商亀「コイントートス」」' },
+  { no: 9, region:'south', name:'蜃気楼の浜', icon:icon('070604'), how:'field', coord:'X:20.2 Y:12.2', gx:20.2, gy:12.2, note:'クエスト「見えない共通項」後' },
+  { no:10, region:'south', name:'ニーム・ペタロドゥス', icon:icon('070623'), how:'ce', source:'CE「伝説の鮫「ニーム・ペタロドゥス」」' },
+  { no:11, region:'south', name:'おねだりポット', icon:icon('070625'), how:'fate', source:'FATE（マジックポット）' },
+  { no:12, region:'south', name:'南部丘陵', icon:icon('070608'), how:'field', coord:'X:23.2 Y:21.5', gx:23.2, gy:21.5 },
+  { no:13, region:'south', name:'岩窟の裏町', icon:icon('070605'), how:'field', coord:'X:10.2 Y:22.5', gx:10.2, gy:22.5, note:'クエスト進行後アクセス可' },
+  { no:14, region:'south', name:'ミシカルアイドル', icon:icon('070622'), how:'ce', source:'CE「神秘の偶像「ミシカルアイドル」」' },
+  { no:15, region:'south', name:'禁忌の廃都', icon:icon('070606'), how:'field', coord:'X:24.3 Y:32.9', gx:24.3, gy:32.9 },
+  { no:16, region:'south', name:'黒チョコボ', icon:icon('070619'), how:'ce', source:'CE「黒の連隊」' },
+  { no:17, region:'south', name:'クレセント・バーサーカー', icon:icon('070620'), how:'ce', source:'CE「怒れる人造人間「クレセント・バーサーカー」」' },
+  { no:18, region:'south', name:'古樹の湿原', icon:icon('070609'), how:'field', coord:'X:18.5 Y:33.9', gx:18.5, gy:33.9 },
+  { no:19, region:'south', name:'階段の殿堂', icon:icon('070607'), how:'field', coord:'X:15.6 Y:29.6', gx:15.6, gy:29.6 },
+  { no:20, region:'south', name:'クロイスターデーモン', icon:icon('070621'), how:'ce', source:'CE「封印大妖「クロイスターデーモン」」' },
+  { no:21, region:'south', name:'高層住宅跡', icon:icon('070612'), how:'field', coord:'X:36.6 Y:33.7', gx:36.6, gy:33.7 },
+  { no:22, region:'south', name:'石兵工房跡', icon:icon('070613'), how:'field', coord:'X:36.0 Y:22.6', gx:36.0, gy:22.6 },
+  { no:23, region:'south', name:'放浪神聖域跡', icon:icon('070611'), how:'field', coord:'X:3.7 Y:5.8', gx:3.7, gy:5.8, note:'周辺に強敵多数' },
+  { no:24, region:'south', name:'大聖火台跡', icon:icon('070610'), how:'field', coord:'X:8.7 Y:35.8', gx:8.7, gy:35.8 },
+  { no:25, region:'south', name:'島の主', icon:icon('070618'), how:'story', source:'クエスト進行（後半）' },
+  { no:26, region:'south', name:'デモンズ・タブレット', icon:icon('070626'), how:'tower', source:'第1ボス撃破後の宝箱' },
+  { no:27, region:'south', name:'星頭の三人組', icon:icon('070627'), how:'tower', source:'第2〜3ボス撃破後の宝箱' },
+  { no:28, region:'south', name:'マーブルドラゴン', icon:icon('070628'), how:'tower', source:'第4ボス撃破後の宝箱' },
+  { no:29, region:'south', name:'マギタウロス', icon:icon('070629'), how:'tower', source:'最終ボス撃破後の宝箱' },
+  { no:30, region:'south', name:'隠された書庫', icon:icon('070614'), how:'tower', source:'最後の部屋で調査' },
+  { no:31, region:'north', name:'探査隊の北部ベースキャンプ', icon:icon('070631'), how:'field', coord:'X:39.1 Y:38.1', gx:39.1, gy:38.1 },
+  { no:32, region:'north', name:'カルナック城塞', icon:icon('070632'), how:'field', coord:'X:36.6 Y:31.7', gx:36.6, gy:31.7 },
+  { no:33, region:'north', name:'アルバテル', icon:icon('070646'), how:'ce', source:'CE「禁忌の魔道書「アルバテル」」' },
+  { no:34, region:'north', name:'タイニーメイジ', icon:icon('070647'), how:'ce', source:'CE「魔道兵団「タイニーメイジ」」' },
+  { no:35, region:'north', name:'アルゴル', icon:icon('070648'), how:'ce', source:'CE「大食の呪鬼「アルゴル」」' },
+  { no:36, region:'north', name:'妖火の湖', icon:icon('070633'), how:'field', coord:'X:27.7 Y:26.3', gx:27.7, gy:26.3 },
+  { no:37, region:'north', name:'青光の地下監獄', icon:icon('070634'), how:'field', coord:'X:39.8 Y:22.6', gx:39.8, gy:22.6 },
+  { no:38, region:'north', name:'メタモルファ', icon:icon('070649'), how:'ce', source:'CE「変化の使い魔「メタモルファ」」' },
+  { no:39, region:'north', name:'見晴らし塔', icon:icon('070635'), how:'field', coord:'X:27.0 Y:14.2', gx:27.0, gy:14.2 },
+  { no:40, region:'north', name:'沈んだ聖堂', icon:icon('070636'), how:'field', coord:'X:40.3 Y:3.5', gx:40.3, gy:3.5 },
+  { no:41, region:'north', name:'ペイルマギア', icon:icon('070650'), how:'ce', source:'CE「呪いを継ぐ者「ペイルマギア」」' },
+  { no:42, region:'north', name:'マギ・ネクロマンサー', icon:icon('070651'), how:'ce', source:'CE「死霊使いの亡霊「マギ・ネクロマンサー」」' },
+  { no:43, region:'north', name:'野晒し森', icon:icon('070637'), how:'field', coord:'X:17.5 Y:5.2', gx:17.5, gy:5.2 },
+  { no:44, region:'north', name:'アブダクター', icon:icon('070652'), how:'ce', source:'CE「絶島の誘拐者「アブダクター」」' },
+  { no:45, region:'north', name:'浮遊遺跡', icon:icon('070638'), how:'field', coord:'X:11.2 Y:38.8', gx:11.2, gy:38.8 },
+  { no:46, region:'north', name:'山岳神聖域', icon:icon('070639'), how:'field', coord:'X:4.7 Y:36.3', gx:4.7, gy:36.3 },
+  { no:47, region:'north', name:'球体像の神殿', icon:icon('070640'), how:'field', coord:'X:3.3 Y:24.5', gx:3.3, gy:24.5 },
+  { no:48, region:'north', name:'ルブルムドラゴン', icon:icon('070653'), how:'ce', source:'CE「暗紅の屍竜「ルブルムドラゴン」」' },
+  { no:49, region:'north', name:'腐敗した市街地', icon:icon('070641'), how:'field', coord:'X:7.4 Y:14.0', gx:7.4, gy:14.0 },
+  { no:50, region:'north', name:'アラバスターブレード', icon:icon('070654'), how:'ce', source:'CE「白の守護者「アラバスターブレード」」' },
+  { no:51, region:'north', name:'菌花の湖', icon:icon('070642'), how:'field', coord:'X:3.9 Y:3.4', gx:3.9, gy:3.4 },
+  { no:52, region:'north', name:'妖火の漁村', icon:icon('070643'), how:'field', coord:'X:21.3 Y:19.7', gx:21.3, gy:19.7 },
+  { no:53, region:'north', name:'カロフィステリ・ダブル', icon:icon('070655'), how:'ce', source:'CE「魔女の複製体「カロフィステリ・ダブル」」' },
+  { no:54, region:'north', name:'暗闇の領域', icon:icon('070644'), how:'field', coord:'X:22.7 Y:23.9', gx:22.7, gy:23.9 },
+  { no:55, region:'north', name:'ツーヘッド・エイビス', icon:icon('070656'), how:'tower', source:'第1ボス撃破後の宝箱' },
+  { no:56, region:'north', name:'ソードダンサー', icon:icon('070657'), how:'tower', source:'第2ボス撃破後の宝箱' },
+  { no:57, region:'north', name:'ネクロフォビア', icon:icon('070658'), how:'tower', source:'第3ボス撃破後の宝箱' },
+  { no:58, region:'north', name:'インデックス', icon:icon('070659'), how:'tower', source:'第4ボス撃破後の宝箱' },
+  { no:59, region:'north', name:'すべてを知っていたもの、アーカイブ', icon:icon('070660'), how:'story', source:'「フォークタワー：魔の塔」クリア後のクエスト' },
+  { no:60, region:'north', name:'隠者の収蔵庫', icon:icon('070645'), how:'tower', source:'最後の部屋で調査' },
 ];
 
-const byHow = (how: HowType) => records.filter(r => r.how === how).sort((a, b) => a.no - b.no);
+// ゲーム座標 → SVG 800px
+const g2p = (v: number) => (v - 1) / 41 * 800;
 
-const howMeta: Record<HowType, { label: string; badge: string; badgeClass: string; desc: string }> = {
-  story: {
-    label:      'ストーリー進行',
-    badge:      'Story',
-    badgeClass: 'badge-gold',
-    desc:       'メインクエストの進行中に自動入手。意識しなくても必ず取得できます。',
+const regions = [
+  {
+    id: 'south' as Region, label: '南征編', range: 'No.01〜30', map: '/crescent-isle/maps/o6b1_01.png', tower: '力の塔', towerHref: './tower', fateHref: './fate',
+    aetherytes: [
+      { label: '探査隊のベースキャンプ', gx: 38.1, gy: 7.5 },
+      { label: '放浪神聖域跡前', gx: 18.0, gy: 9.2 },
+      { label: '水晶洞窟前', gx: 14.3, gy: 19.0 },
+      { label: '石塔水沼前', gx: 13.8, gy: 27.1 },
+      { label: '古樹の湿原前', gx: 27.6, gy: 27.6 },
+    ],
   },
-  field: {
-    label:      'フィールド探索',
-    badge:      'Field',
-    badgeClass: 'badge-teal',
-    desc:       '指定の座標付近に現れる光る調査ポイントを調べて入手。一部はクエスト進行後に出現します。',
+  {
+    id: 'north' as Region, label: '北征編', range: 'No.31〜60', map: '/crescent-isle/maps/o6b2_01.png', tower: '魔の塔', towerHref: '', fateHref: './fate-north',
+    aetherytes: [
+      { label: '探査隊の北部ベースキャンプ', gx: 39.1, gy: 39.1 },
+      { label: '沈んだ聖堂前', gx: 28.6, gy: 10.4 },
+      { label: '浮遊遺跡', gx: 10.5, gy: 33.3 },
+      { label: '腐敗した市街地前', gx: 13.7, gy: 12.6 },
+      { label: '妖火の漁村', gx: 21.2, gy: 20.6 },
+      { label: 'カルナック城塞', gx: 30.5, gy: 32.0 },
+    ],
   },
-  ce: {
-    label:      'クリティカルエンカウント',
-    badge:      'CE',
-    badgeClass: 'badge-red',
-    desc:       '対応するCEクリア時に低確率でドロップ。周回が必要になる場合があります。',
-  },
-  fate: {
-    label:      'FATE',
-    badge:      'FATE',
-    badgeClass: 'badge-gold',
-    desc:       '対応するFATEクリア時にドロップ。FATEは定期発生なので比較的入手しやすいです。',
-  },
-  tower: {
-    label:      'フォークタワー（力の塔）',
-    badge:      'Tower',
-    badgeClass: 'badge-moon',
-    desc:       '力の塔の各ボス撃破後に確率ドロップ（宝箱から）。No.30のみ最奥の部屋の調査ポイントで入手。',
-  },
+];
+
+const of = (region: Region, how: HowType) => records.filter(r => r.region === region && r.how === how).sort((a, b) => a.no - b.no);
+const markersOf = (reg: typeof regions[number]) => [
+  ...reg.aetherytes.map((a, i) => ({ id: `${reg.id}-a${i}`, type: 'aetheryte' as const, label: a.label, x: g2p(a.gx), y: g2p(a.gy) })),
+  ...of(reg.id, 'field').map(r => ({ id: `${reg.id}-r${r.no}`, type: 'record' as const, label: `No.${String(r.no).padStart(2, '0')} ${r.name}`, x: g2p(r.gx!), y: g2p(r.gy!) })),
+];
+
+const howMeta: Record<HowType, { label: string; desc: string; card: string; source: string }> = {
+  story: { label: 'ストーリー進行', desc: 'クエストを進めると入手します。', card: '', source: '' },
+  field: { label: 'フィールド探索', desc: '地図の位置にある光る「探査地点」を調べて入手します。一部はクエスト進行後に出現します。', card: '', source: '' },
+  ce:    { label: 'クリティカルエンカウント', desc: '対応する CE をクリアすると低確率で入手します。周回が必要になることがあります。', card: 'border-crimson/20', source: 'text-crimson/80' },
+  fate:  { label: 'FATE', desc: '対応する FATE をクリアすると入手します。', card: 'border-gold/20', source: 'text-gold/80' },
+  tower: { label: 'フォークタワー', desc: '塔の各ボスを倒した後の宝箱から入手します。最後の部屋の記録は、部屋の探査地点を調べて入手します。', card: 'border-moon/10', source: '' },
 };
+const CARD_HOWS: HowType[] = ['story', 'ce', 'fate', 'tower'];
+const howTitle = (reg: typeof regions[number], h: HowType) => h === 'tower' ? `フォークタワー：${reg.tower}` : howMeta[h].label;
 
-const storyRecords  = byHow('story');
-const fieldRecords  = byHow('field');
-const ceRecords     = byHow('ce');
-const fateRecords   = byHow('fate');
-const towerRecords  = byHow('tower');
-
-const tocItems = [
-  { id: 'sec-overview', label: '概要' },
-  { id: 'sec-story',    label: 'ストーリー進行' },
-  { id: 'sec-field',    label: 'フィールド探索' },
-  { id: 'sec-ce',       label: 'CE' },
-  { id: 'sec-fate',     label: 'FATE' },
-  { id: 'sec-tower',    label: '力の塔' },
-  { id: 'sec-complete', label: 'コンプリート報酬' },
-];
+const tocItems = regions.map(reg => ({
+  id: `sec-${reg.id}`,
+  label: `${reg.label}（${reg.range}）`,
+  sub: [
+    { id: `sec-${reg.id}-field`, label: 'フィールド探索' },
+    ...CARD_HOWS.filter(h => of(reg.id, h).length).map(h => ({ id: `sec-${reg.id}-${h}`, label: howTitle(reg, h) })),
+  ],
+}));
 ---
 
 <BaseLayout
   title="探査記録一覧 | クレセントアイル | FF14"
-  description="FF14 クレセントアイル（パッチ 7.4）の三日月島探査記録帳 全30種一覧。ストーリー・フィールド・CE・FATE・力の塔ごとの入手方法と座標をまとめています。"
+  description="FF14 クレセントアイル（パッチ 7.55）の三日月島探査記録帳 全60種（南征編30・北征編30）。ストーリー・フィールド・CE・FATE・フォークタワーごとの入手方法と探査地点の座標をまとめています。"
 >
-  <!-- Hero -->
   <div class="page-hero">
     <div class="container mx-auto px-4 pt-16 pb-8 relative z-10">
       <h1 class="font-display text-4xl md:text-5xl text-moon-light">探査記録一覧</h1>
@@ -160,167 +158,65 @@ const tocItems = [
     <div class="flex gap-8 items-stretch">
     <div class="flex-1 min-w-0">
 
-    <!-- ━━━ ストーリー進行 ━━━ -->
-    <section id="sec-story" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-        {howMeta.story.label}
-      </h2>
-      <p class="text-slate text-xs mb-4">{howMeta.story.desc}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-        {storyRecords.map(r => (
-          <div class="section-card record-card">
-            <img src={r.icon} alt={r.name} class="record-img" />
-            <div class="record-body">
-              <div class="record-no">No.{String(r.no).padStart(2,'0')}</div>
-              <div class="record-name">{r.name}</div>
-              {r.source && <div class="record-source">{r.source}</div>}
-              {r.note && <div class="record-note">{r.note}</div>}
+    {regions.map(reg => (
+      <div id={`sec-${reg.id}`} class="mb-16">
+        <h2 class="font-display text-2xl text-moon-light mb-8">{reg.label} <span class="text-sm text-moon-dim font-mono">{reg.range}</span></h2>
+
+        <section id={`sec-${reg.id}-field`} class="mb-12">
+          <h3 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">フィールド探索</h3>
+          <p class="text-slate text-xs mb-4">{howMeta.field.desc}</p>
+          <div class="flex flex-col lg:flex-row gap-4 items-start">
+            <div class="section-card p-0 overflow-hidden lg:flex-1 w-full">
+              <table class="data-table">
+                <thead>
+                  <tr><th class="w-12">No.</th><th class="w-20">アイコン</th><th>名称</th><th>座標</th><th>備考</th></tr>
+                </thead>
+                <tbody>
+                  {of(reg.id, 'field').map(r => (
+                    <tr>
+                      <td class="font-mono text-teal text-xs text-center">{String(r.no).padStart(2, '0')}</td>
+                      <td class="text-center"><img src={r.icon} alt={r.name} class="inline-block h-10 w-auto object-contain rounded" loading="lazy" /></td>
+                      <td class="text-moon font-medium text-sm">{r.name}</td>
+                      <td class="font-mono text-teal text-xs whitespace-nowrap">{r.coord}</td>
+                      <td class="text-slate text-xs">{r.note ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div class="w-full lg:w-[420px] lg:flex-shrink-0 lg:sticky lg:top-[84px]">
+              <MapViewer client:visible markers={markersOf(reg)} mapSrc={reg.map} mapWidth={800} mapHeight={800} mapMaxHeight="420px" showPanel={false} />
             </div>
           </div>
-        ))}
-      </div>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <a href="./story" class="text-xs text-teal/80 hover:text-teal transition-colors">ストーリー攻略を見る →</a>
-      </div>
-    </section>
+        </section>
 
-    <!-- ━━━ フィールド探索 ━━━ -->
-    <section id="sec-field" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-        {howMeta.field.label}
-      </h2>
-      <p class="text-slate text-xs mb-4">{howMeta.field.desc}</p>
-      <div class="flex flex-col lg:flex-row gap-4 items-start">
-        <div class="section-card p-0 overflow-hidden lg:flex-1 w-full">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th class="w-12">No.</th>
-                <th class="w-20">アイコン</th>
-                <th>名称</th>
-                <th>座標</th>
-                <th>備考</th>
-              </tr>
-            </thead>
-            <tbody>
-              {fieldRecords.map(r => (
-                <tr>
-                  <td class="font-mono text-teal text-xs text-center">{String(r.no).padStart(2,'0')}</td>
-                  <td class="text-center">
-                    <img src={r.icon} alt={r.name} class="inline-block h-10 w-auto object-contain rounded" />
-                  </td>
-                  <td class="text-moon font-medium text-sm">{r.name}</td>
-                  <td class="font-mono text-teal text-xs whitespace-nowrap">{r.coord}</td>
-                  <td class="text-slate text-xs">{r.note ?? '—'}</td>
-                </tr>
+        {CARD_HOWS.filter(h => of(reg.id, h).length).map(h => (
+          <section id={`sec-${reg.id}-${h}`} class="mb-12">
+            <h3 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">{howTitle(reg, h)}</h3>
+            <p class="text-slate text-xs mb-4">{howMeta[h].desc}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+              {of(reg.id, h).map(r => (
+                <div class={`section-card record-card ${howMeta[h].card}`}>
+                  <img src={r.icon} alt={r.name} class="record-img" loading="lazy" />
+                  <div class="record-body">
+                    <div class="record-no">No.{String(r.no).padStart(2, '0')}</div>
+                    <div class="record-name">{r.name}</div>
+                    {r.source && <div class={`record-source ${howMeta[h].source}`}>{r.source}</div>}
+                    {r.note && <div class="record-note">{r.note}</div>}
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-        <div class="w-full lg:w-[420px] lg:flex-shrink-0 lg:sticky lg:top-[84px]">
-          <MapViewer
-            client:visible
-            markers={fieldMapMarkers}
-            mapSrc="/crescent-isle/maps/o6b1_01.png"
-            mapWidth={800}
-            mapHeight={800}
-            mapMaxHeight="420px"
-            showPanel={false}
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ━━━ CE ━━━ -->
-    <section id="sec-ce" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-        {howMeta.ce.label}
-      </h2>
-      <p class="text-slate text-xs mb-4">{howMeta.ce.desc}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-        {ceRecords.map(r => (
-          <div class="section-card record-card border-crimson/20">
-            <img src={r.icon} alt={r.name} class="record-img" />
-            <div class="record-body">
-              <div class="record-no">No.{String(r.no).padStart(2,'0')}</div>
-              <div class="record-name">{r.name}</div>
-              {r.source && <div class="record-source text-crimson/80">{r.source}</div>}
             </div>
-          </div>
+            {(h === 'ce' || h === 'fate') && (
+              <a href={reg.fateHref} class="text-xs text-teal/80 hover:text-teal transition-colors">FATE・CE 一覧（{reg.label}）を見る →</a>
+            )}
+            {h === 'tower' && reg.towerHref && (
+              <a href={reg.towerHref} class="text-xs text-teal/80 hover:text-teal transition-colors">フォークタワー：{reg.tower}を見る →</a>
+            )}
+          </section>
         ))}
       </div>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <a href="./fate" class="text-xs text-teal/80 hover:text-teal transition-colors">FATE・CE 攻略一覧を見る →</a>
-      </div>
-    </section>
-
-    <!-- ━━━ FATE ━━━ -->
-    <section id="sec-fate" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-        {howMeta.fate.label}
-      </h2>
-      <p class="text-slate text-xs mb-4">{howMeta.fate.desc}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-        {fateRecords.map(r => (
-          <div class="section-card record-card border-gold/20">
-            <img src={r.icon} alt={r.name} class="record-img" />
-            <div class="record-body">
-              <div class="record-no">No.{String(r.no).padStart(2,'0')}</div>
-              <div class="record-name">{r.name}</div>
-              {r.source && <div class="record-source text-gold/80">{r.source}</div>}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <a href="./fate" class="text-xs text-teal/80 hover:text-teal transition-colors">FATE・CE 攻略一覧を見る →</a>
-      </div>
-    </section>
-
-    <!-- ━━━ フォークタワー ━━━ -->
-    <section id="sec-tower" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-        {howMeta.tower.label}
-      </h2>
-      <p class="text-slate text-xs mb-4">{howMeta.tower.desc}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-        {towerRecords.map(r => (
-          <div class="section-card record-card border-moon/10">
-            <img src={r.icon} alt={r.name} class="record-img" />
-            <div class="record-body">
-              <div class="record-no">No.{String(r.no).padStart(2,'0')}</div>
-              <div class="record-name">{r.name}</div>
-              {r.source && <div class="record-source">{r.source}</div>}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="mt-4 flex flex-wrap gap-2">
-        <a href="./tower" class="text-xs text-teal/80 hover:text-teal transition-colors">フォークタワー：力の塔を見る →</a>
-      </div>
-    </section>
-
-    <!-- ━━━ コンプリート報酬 ━━━ -->
-    <section id="sec-complete" class="mb-12">
-      <h2 class="font-display text-sm text-moon-dim uppercase tracking-widest mb-5 border-b border-night-300/60 pb-2">
-        コンプリート報酬
-      </h2>
-      <div class="section-card border-gold/20">
-        <div class="flex items-start gap-3">
-          <span class="material-icons text-gold" style="font-size:1.25rem;margin-top:0.1rem">emoji_events</span>
-          <div class="text-sm text-slate leading-relaxed">
-            <p class="mb-2">
-              全30種を集めると
-              <span class="text-gold font-semibold">アチーブメント</span>および
-              <span class="text-gold font-semibold">称号</span>を獲得できます。
-            </p>
-            <p class="text-xs text-slate/60">
-              ※ 記録の収集そのものに報酬はなく、探査記録帳の全コンプリートがアチーブメントの達成条件になります。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    ))}
 
   </div><!-- /flex-1 -->
 
@@ -331,7 +227,6 @@ const tocItems = [
 </BaseLayout>
 
 <style>
-  /* .badge-moon / .btn-outline は global.css に集約 */
   .record-card {
     @apply flex gap-3 items-start p-3 border border-night-300/40 hover:border-teal/20 transition-colors;
   }
@@ -343,20 +238,9 @@ const tocItems = [
     border-radius: 0.25rem;
     background: theme('colors.white / 3%');
   }
-  .record-body {
-    flex: 1;
-    min-width: 0;
-  }
-  .record-no {
-    @apply font-mono text-teal text-xs mb-0.5;
-  }
-  .record-name {
-    @apply text-moon font-semibold text-sm leading-tight mb-1;
-  }
-  .record-source {
-    @apply text-slate text-xs leading-snug;
-  }
-  .record-note {
-    @apply text-gold/70 text-xs mt-1;
-  }
+  .record-body { flex: 1; min-width: 0; }
+  .record-no { @apply font-mono text-teal text-xs mb-0.5; }
+  .record-name { @apply text-moon font-semibold text-sm leading-tight mb-1; }
+  .record-source { @apply text-slate text-xs leading-snug; }
+  .record-note { @apply text-gold/70 text-xs mt-1; }
 </style>

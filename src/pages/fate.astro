@@ -57,10 +57,10 @@ const ceMultiMarkers = [
 // ─── エーテライト マーカー ────────────────────────────────────────────────────
 const aetheryteMarkers = [
   { id: 'a1', gx: 38.1, gy:  7.5, label: '探査隊のベースキャンプ' },
-  { id: 'a2', gx: 18.0, gy:  9.2, label: 'さすらい人の安息地' },
-  { id: 'a3', gx: 14.3, gy: 19.0, label: '水晶の洞窟' },
-  { id: 'a4', gx: 13.7, gy: 27.0, label: '石の沼地' },
-  { id: 'a5', gx: 27.5, gy: 27.5, label: '古老の森' },
+  { id: 'a2', gx: 18.0, gy:  9.2, label: '放浪神聖域跡前' },
+  { id: 'a3', gx: 14.3, gy: 19.0, label: '水晶洞窟前' },
+  { id: 'a4', gx: 13.8, gy: 27.1, label: '石塔水沼前' },
+  { id: 'a5', gx: 27.6, gy: 27.6, label: '古樹の湿原前' },
 ].map(a => ({ ...a, type: 'aetheryte' as const, desc: `X:${a.gx} Y:${a.gy}`, ...g2p(a.gx, a.gy) }));
 
 const allMarkers = [...fateMarkers, ...fatePotMarkers, ...ceMarkers, ...ceMultiMarkers, ...aetheryteMarkers];

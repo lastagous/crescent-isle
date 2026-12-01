@@ -9,7 +9,10 @@
     { href: '/crescent-isle/leveling/', label: 'レベリングのすすめ', separatorAfter: true },
     {
       label: 'ストーリー一覧',
-      sub: [{ href: '/crescent-isle/story/',  label: 'クレセントアイル', zone: 'south' }],
+      sub: [
+        { href: '/crescent-isle/story/',       label: '南征編', zone: 'south' },
+        { href: '/crescent-isle/story-north/', label: '北征編', zone: 'north' },
+      ],
     },
     { href: '/crescent-isle/support-jobs/', label: 'サポートジョブ一覧' },
     {
@@ -19,7 +22,10 @@
     { href: '/crescent-isle/records/',      label: '探査記録一覧' },
     {
       label: 'FATE・CE 一覧',
-      sub: [{ href: '/crescent-isle/fate/',   label: 'クレセントアイル', zone: 'south' }],
+      sub: [
+        { href: '/crescent-isle/fate/',       label: '南征編', zone: 'south' },
+        { href: '/crescent-isle/fate-north/', label: '北征編', zone: 'north' },
+      ],
     },
     {
       label: '宝箱の配置',
