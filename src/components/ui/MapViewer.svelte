@@ -27,7 +27,7 @@
     fate_pot:  { icon: '/crescent-isle/icons/060958.png',    color: palette.gold.DEFAULT, label: 'ポットFATE' },
     ce:        { icon: '/crescent-isle/icons/063909.png',    color: palette.crimson.DEFAULT, label: 'CE' },
     ce_multi:  { icon: '/crescent-isle/icons/063911.png',    color: palette.crimson.DEFAULT, label: 'CE（複数・内部用）' },
-    record:    { icon: '/crescent-isle/icons/060442.png',    color: tw.emerald[400], label: '探査記録', size: 48 },
+    record:    { icon: '/crescent-isle/icons/060442.png',    color: tw.emerald[400], label: '探査記録', size: 52 },
   };
 
   // ce_multi はフィルター上 ce と同一扱い
@@ -209,12 +209,23 @@
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M 40 0 L 0 0 0 40" fill="none" stroke={palette.teal.DEFAULT} stroke-opacity="0.08" stroke-width="1"/>
           </pattern>
-          <filter id="glow-idle" x="-60%" y="-60%" width="220%" height="220%">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color={tw.white} flood-opacity="0.6"/>
+          <!-- アイコンの形に沿った縁取り。明るい地図の上でも埋もれないようにする -->
+          <filter id="outline-idle" x="-30%" y="-30%" width="160%" height="160%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="thick"/>
+            <feFlood flood-color={palette.night.DEFAULT} flood-opacity="0.95"/>
+            <feComposite in2="thick" operator="in" result="edge"/>
+            <feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
           {#each Object.entries(ICONS) as [type, info]}
-            <filter id="glow-{type}" x="-60%" y="-60%" width="220%" height="220%">
-              <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="{info.color}" flood-opacity="1"/>
+            <!-- ホバー中・強調表示: その種類の色で太めに縁取る -->
+            <filter id="outline-{type}" x="-30%" y="-30%" width="160%" height="160%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="thick"/>
+              <feFlood flood-color="{info.color}" flood-opacity="1"/>
+              <feComposite in2="thick" operator="in" result="edge"/>
+              <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="inner"/>
+              <feFlood flood-color={palette.night.DEFAULT} flood-opacity="0.95"/>
+              <feComposite in2="inner" operator="in" result="innerEdge"/>
+              <feMerge><feMergeNode in="edge"/><feMergeNode in="innerEdge"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           {/each}
         </defs>
@@ -271,7 +282,7 @@
         {#each visibleMarkers as m}
           {@const info = ICONS[m.type]}
           {#if info}
-            {@const sz   = info.size ?? 24}
+            {@const sz   = info.size ?? 34}
             {@const half = sz / 2}
             <g transform="translate({m.x} {m.y})">
               {#if info.size}
@@ -295,7 +306,7 @@
                 <image
                   href={info.icon}
                   x={-half} y={-half} width={sz} height={sz}
-                  filter={hoverId === m.id ? `url(#glow-${m.type})` : (info.size ? `url(#glow-${m.type})` : 'url(#glow-idle)')}
+                  filter={hoverId === m.id ? `url(#outline-${m.type})` : 'url(#outline-idle)'}
                 />
               </g>
             </g>
