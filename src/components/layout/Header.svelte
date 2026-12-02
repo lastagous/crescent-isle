@@ -6,7 +6,8 @@
   // sub配列が1件 → 直リンク、2件以上 → ドロップダウン
   // separatorAfter: true → その項目の後にセパレーターを挿入
   const navItems = [
-    { href: '/crescent-isle/leveling/', label: 'レベリングのすすめ', separatorAfter: true },
+    { href: '/crescent-isle/leveling/', label: 'レベリングのすすめ' },
+    { href: '/crescent-isle/checker/', label: '入手チェッカー', separatorAfter: true },
     {
       label: 'ストーリー一覧',
       sub: [
@@ -308,7 +309,7 @@
     gap: 0.5rem;
     padding: 0.4rem 0.75rem 0.2rem;
     font-size: 0.7rem;
-    color: theme('colors.moon.faint');
+    color: theme('colors.moon.faint');
     font-weight: 600;
   }
   .zone-dot-sm {
