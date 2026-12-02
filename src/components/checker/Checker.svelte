@@ -1,64 +1,50 @@
 <script lang="ts">
-  // 入手チェッカー：欲しいものを指定すると、足りない素材と行き先を出す。手持ちの数をメモできる。
+  // 入手チェッカー：欲しいものを指定すると、足りない素材と行き先を出す。手持ち（数・装備の段階・持っているジョブ）をメモできる。
   // 保存はこのブラウザの localStorage だけ（サーバーには送らない）。
   import { onMount } from 'svelte';
-  import { MATS, JOBS, SETS, SLOTS, GEAR, QUESTS, GEAR_ICONS, QUEST_ICONS, MY_JOBS, ROLE_LABEL, TOWER_RECOMMEND, type Need } from '../../data/checker';
+  import { MATS, JOBS, SETS, SLOTS, GEAR, QUESTS, QUEST_ICONS, GEAR_ICONS, MY_JOBS, ROLE_LABEL, TOWER_RECOMMEND, type Need } from '../../data/checker';
+  import GearGrid from './GearGrid.svelte';
 
   const KEY = 'crescent-isle-checker-v1';
   const BASE = '/crescent-isle';
 
+  type GearKind = 'south' | 'north';
   type Want =
     | { key: string; kind: 'job'; ref: string }
-    | { key: string; kind: 'south' | 'north'; ref: string; slot: string; from: number; to: number }
+    | { key: string; kind: GearKind; ref: string; slot: string; to: number }
     | { key: string; kind: 'quest'; ref: string };
+  type Have = { jobs: string[]; quests: string[]; gear: Record<GearKind, Record<string, number>> };
 
   let wants: Want[] = [];
-  let owned: Record<string, number> = {};
-  let exch: Record<string, number> = {};   // 交換する素材ごとに、選んだ交換方法の番号
-  let myJob = '';                          // 自分のジョブ（空なら全部の装備を出す）
+  let owned: Record<string, number> = {};      // 素材・通貨の数
+  let have: Have = { jobs: [], quests: [], gear: { south: {}, north: {} } };  // 持っているジョブ・済んだクエスト・装備の今の段階
+  let exch: Record<string, number> = {};       // 交換する素材ごとに、選んだ交換方法の番号
+  let myJob = '';                              // 自分のジョブ（空なら全部の装備を出す）
   let loaded = false;
+
+  const newKey = () => `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  const gk = (set: string, slot: string) => `${set}:${slot}`;
 
   onMount(() => {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-      // 以前の「全部位」の指定は、部位ごとの5つに分ける
-      wants = (s.wants ?? []).flatMap((w: Want) => (w.kind === 'south' || w.kind === 'north') && w.slot === 'all'
-        ? SLOTS.map(sl => ({ ...w, key: `${w.key}-${sl}`, slot: sl })) : [w]);
+      have = { jobs: s.have?.jobs ?? [], quests: s.have?.quests ?? [], gear: { south: s.have?.gear?.south ?? {}, north: s.have?.gear?.north ?? {} } };
+      // 以前の保存データ：「全部位」は部位ごとに分け、欲しいものの「今の段階」は手持ちの装備へ移す
+      wants = (s.wants ?? []).flatMap((w: any) => {
+        if (w.kind !== 'south' && w.kind !== 'north') return [w];
+        const slots = w.slot === 'all' ? SLOTS : [w.slot];
+        return slots.map((sl: string) => {
+          if (w.from > 0) have.gear[w.kind as GearKind][gk(w.ref, sl)] = Math.max(have.gear[w.kind as GearKind][gk(w.ref, sl)] ?? 0, w.from);
+          return { key: `${w.key}-${sl}`, kind: w.kind, ref: w.ref, slot: sl, to: w.to };
+        });
+      });
       owned = s.owned ?? {}; exch = s.exch ?? {}; myJob = s.myJob ?? '';
     } catch { /* 壊れていたら空から */ }
     loaded = true;
   });
-  $: if (loaded) localStorage.setItem(KEY, JSON.stringify({ wants, owned, exch, myJob }));
+  $: if (loaded) localStorage.setItem(KEY, JSON.stringify({ wants, owned, have, exch, myJob }));
 
-  // ─── 選ぶ（タブとマス目） ───
-  const TABS: { id: Want['kind']; label: string }[] = [
-    { id: 'job', label: 'サポートジョブ' },
-    { id: 'south', label: '装備（南征編）' },
-    { id: 'north', label: '装備（北征編）' },
-    { id: 'quest', label: 'ファントムウェポン' },
-  ];
-  let tab: Want['kind'] = 'job';
-
-  const keyOf = (kind: string, ref: string, slot = '') => `${kind}:${ref}:${slot}`;
-  $: chosen = new Set(wants.map(w => keyOf(w.kind, w.ref, 'slot' in w ? w.slot : '')));
-
-  function toggle(kind: Want['kind'], ref: string, slot = '') {
-    const k = keyOf(kind, ref, slot);
-    if (chosen.has(k)) { wants = wants.filter(w => keyOf(w.kind, w.ref, 'slot' in w ? w.slot : '') !== k); return; }
-    const key = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    wants = [...wants, kind === 'south' || kind === 'north'
-      ? { key, kind, ref, slot, from: 0, to: GEAR[kind].stages.length - 1 }
-      : { key, kind, ref } as Want];
-  }
-  // セットの5部位をまとめて選ぶ／外す
-  function toggleSet(kind: Want['kind'], ref: string) {
-    const all = SLOTS.every(sl => chosen.has(keyOf(kind, ref, sl)));
-    for (const sl of SLOTS) if (all === chosen.has(keyOf(kind, ref, sl))) toggle(kind, ref, sl);
-  }
-  const remove = (key: string) => (wants = wants.filter(w => w.key !== key));
-  const short = (st: string) => (st === '未強化' ? '0' : st);  // 装備のボタンは「0 +1 +2 +3」と短く
-
-  // 自分のジョブ：装備はそのジョブのセットだけ、サポートジョブは塔でのおすすめに星
+  // ─── 自分のジョブ ───
   $: me = MY_JOBS.find(j => j.name === myJob);
   $: shownSets = me ? SETS.filter(st => st.id === me.set) : SETS;
   $: recommend = (() => {
@@ -68,64 +54,100 @@
     return r;
   })();
 
-  // 装備の +値ボタン：押した段階を目標にする。同じ段階をもう一度押すと外す
-  // wants が変わったら作り直す（画面の選択状態を追従させるため）
-  $: gearWant = (kind: string, set: string, slot: string) =>
+  // ─── 手持ちの装備から、今の段階を決める ───
+  // 北征編は、南征編の +1／+2 を同じ種類・部位の +1／+2 と交換できる（ゲームデータ SpecialShop 1771034・1771035）
+  $: haveStage = (kind: GearKind, set: string, slot: string) => have.gear[kind][gk(set, slot)] ?? 0;
+  $: fromOf = (kind: GearKind, set: string, slot: string) => {
+    const own = haveStage(kind, set, slot);
+    if (kind === 'south') return { from: own, swap: false };
+    const south = haveStage('south', set, slot);
+    return south >= 2 && south > own ? { from: south, swap: true } : { from: own, swap: false };
+  };
+
+  // ─── 欲しいもの ───
+  const TABS: { id: Want['kind']; label: string }[] = [
+    { id: 'job', label: 'サポートジョブ' }, { id: 'south', label: '装備（南征編）' },
+    { id: 'north', label: '装備（北征編）' }, { id: 'quest', label: 'ファントムウェポン' },
+  ];
+  let tab: Want['kind'] = 'job';
+  const MEMO_TABS = [{ id: 'mats', label: '素材・通貨' }, ...TABS];
+  let memoTab = 'mats';
+
+  $: isWanted = (kind: string, ref: string) => wants.some(w => w.kind === kind && w.ref === ref);
+  function toggle(kind: 'job' | 'quest', ref: string) {
+    wants = isWanted(kind, ref) ? wants.filter(w => !(w.kind === kind && w.ref === ref)) : [...wants, { key: newKey(), kind, ref }];
+  }
+  const remove = (key: string) => (wants = wants.filter(w => w.key !== key));
+
+  $: gearWant = (kind: GearKind, set: string, slot: string) =>
     wants.find(w => w.kind === kind && w.ref === set && 'slot' in w && w.slot === slot) as Extract<Want, { slot: string }> | undefined;
-  function setTarget(kind: Want['kind'], set: string, slot: string, to: number) {
+  // 欲しいもののボタン：押した段階を目標にする。同じ段階をもう一度押すと外す。今の段階以下は押せない
+  function setTarget(kind: GearKind, set: string, slot: string, to: number, force?: boolean) {
     const cur = gearWant(kind, set, slot);
-    if (cur && cur.to === to) { wants = wants.filter(w => w !== cur); return; }
-    if (cur) { wants = wants.map(w => w === cur ? { ...cur, to, from: Math.min(cur.from, to - 1) } : w); return; }
-    const key = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    wants = [...wants, { key, kind, ref: set, slot, from: 0, to } as Want];
+    if (to <= fromOf(kind, set, slot).from) return;
+    if (cur && cur.to === to && !force) { wants = wants.filter(w => w !== cur); return; }
+    wants = cur ? wants.map(w => (w === cur ? { ...cur, to } : w)) : [...wants, { key: newKey(), kind, ref: set, slot, to }];
   }
-  // 全部位の行：5部位まとめて同じ目標にする。すでに全部その目標なら外す
-  function setTargetAll(kind: Want['kind'], set: string, to: number) {
-    const all = SLOTS.every(sl => gearWant(kind, set, sl)?.to === to);
-    for (const sl of SLOTS) {
-      const cur = gearWant(kind, set, sl);
-      if (all) setTarget(kind, set, sl, to);
-      else if (!cur || cur.to !== to) setTarget(kind, set, sl, to);
-    }
+  function setTargetAll(kind: GearKind, set: string, to: number) {
+    const open = SLOTS.filter(sl => to > fromOf(kind, set, sl).from);
+    const all = open.every(sl => gearWant(kind, set, sl)?.to === to);
+    for (const sl of open) all ? setTarget(kind, set, sl, to) : setTarget(kind, set, sl, to, true);
   }
-  function setStage(key: string, field: 'from' | 'to', v: number) {
-    wants = wants.map(w => {
-      if (w.key !== key || !('from' in w)) return w;
-      const n = { ...w, [field]: v };
-      if (n.to <= n.from) field === 'from' ? (n.to = n.from + 1) : (n.from = n.to - 1);
-      return n;
-    });
+  $: wantState = (kind: GearKind) => (set: string, slot: string, i: number): '' | 'on' | 'done' =>
+    i <= fromOf(kind, set, slot).from ? 'done' : gearWant(kind, set, slot)?.to === i ? 'on' : '';
+
+  // ─── 手持ちのメモ（装備の今の段階・持っているジョブ・済んだクエスト） ───
+  function setHave(kind: GearKind, set: string, slot: string, i: number) {
+    const g = { ...have.gear[kind] };
+    if (g[gk(set, slot)] === i) delete g[gk(set, slot)]; else g[gk(set, slot)] = i;
+    have = { ...have, gear: { ...have.gear, [kind]: g } };
   }
+  function setHaveAll(kind: GearKind, set: string, i: number) {
+    const all = SLOTS.every(sl => haveStage(kind, set, sl) === i);
+    const g = { ...have.gear[kind] };
+    for (const sl of SLOTS) all ? delete g[gk(set, sl)] : (g[gk(set, sl)] = i);
+    have = { ...have, gear: { ...have.gear, [kind]: g } };
+  }
+  $: haveState = (kind: GearKind) => (set: string, slot: string, i: number): '' | 'on' | 'done' =>
+    haveStage(kind, set, slot) === i ? 'on' : '';
+  const toggleList = (list: string[], id: string) => (list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
+  const toggleHaveJob = (id: string) => (have = { ...have, jobs: toggleList(have.jobs, id) });
+  const toggleHaveQuest = (id: string) => (have = { ...have, quests: toggleList(have.quests, id) });
 
   const jobCost = (j: typeof JOBS[number]) => j.ce ? 'CE でソウルシャード'
     : j.need.map(n => `${{ silver: '銀貨', gold: '金貨', whitesilver: '白銀貨', platinum: '白金貨' }[n.id] ?? n.id} ${n.n.toLocaleString('ja-JP')}`).join('');
-  const gearIcon = (kind: string, set: string, slot: string) =>
-    `${BASE}/icons/gear/${String(GEAR_ICONS[kind as 'south' | 'north'][set][slot]).padStart(6, '0')}.png`;
+  const gearIcon = (kind: GearKind, set: string, slot: string) =>
+    `${BASE}/icons/gear/${String(GEAR_ICONS[kind][set][slot]).padStart(6, '0')}.png`;
 
   function label(w: Want) {
     if (w.kind === 'job') return JOBS.find(j => j.id === w.ref)?.name ?? '';
     if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.name.replace('ファントムウェポン：', '') ?? '';
     return `${w.kind === 'south' ? 'クレセントノート' : 'ファントムヴィジョン'} ${SETS.find(s => s.id === w.ref)?.name}・${w.slot}`;
   }
-  // 欲しいものの一覧に出すアイコン。装備の全部位は胴、クエストは集める素材を並べる
   function wantIcons(w: Want): string[] {
     if (w.kind === 'job') return [`${BASE}/icons/support-jobs/${w.ref}.png`];
     if (w.kind === 'quest') return QUEST_ICONS[w.ref] ?? [];
     return [gearIcon(w.kind, w.ref, w.slot)];
   }
+  // 選んだものの状態：手持ちで足りていれば「持っている」
+  $: doneOf = (w: Want) => w.kind === 'job' ? have.jobs.includes(w.ref)
+    : w.kind === 'quest' ? have.quests.includes(w.ref)
+    : fromOf(w.kind, w.ref, w.slot).from >= w.to;
 
   // ─── 必要数の計算 ───
   function needsOf(w: Want): Need[] {
+    if (doneOf(w)) return [];
     if (w.kind === 'job') return JOBS.find(j => j.id === w.ref)?.need ?? [];
     if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.need ?? [];
     const out: Need[] = [];
-    for (let s = w.from; s < w.to; s++) for (const n of GEAR[w.kind].step[s]) out.push({ id: n.id, n: n.n });
+    for (let s = fromOf(w.kind, w.ref, w.slot).from; s < w.to; s++) for (const n of GEAR[w.kind].step[s]) out.push({ id: n.id, n: n.n });
     return out;
   }
 
-  $: shards = wants.filter(w => w.kind === 'job').map(w => JOBS.find(j => j.id === w.ref)).filter(j => j?.ce);
+  $: shards = (doOf => wants.filter(w => w.kind === 'job' && !doOf(w)).map(w => JOBS.find(j => j.id === w.ref)).filter(j => j?.ce))(doneOf);
 
   $: result = (() => {
+    void have; void doneOf;
     const need: Record<string, number> = {};
     const viaExch: Record<string, number> = {};
     for (const w of wants) for (const n of needsOf(w)) need[n.id] = (need[n.id] ?? 0) + n.n;
@@ -140,8 +162,8 @@
       }
     }
     return MATS.filter(m => need[m.id]).map(m => {
-      const have = owned[m.id] ?? 0;
-      return { m, need: need[m.id], have, short: Math.max(0, need[m.id] - have), exchanged: viaExch[m.id] ?? 0 };
+      const hv = owned[m.id] ?? 0;
+      return { m, need: need[m.id], have: hv, short: Math.max(0, need[m.id] - hv), exchanged: viaExch[m.id] ?? 0 };
     }).sort((a, b) => Number(b.short > 0) - Number(a.short > 0));  // 足りないものを先に、そろったものは後ろへ
   })();
   $: shortCount = result.filter(r => r.short > 0).length;
@@ -152,8 +174,11 @@
     owned = { ...owned, [id]: n };
   }
   function clearAll() {
-    if (confirm('欲しいものと手持ちのメモをすべて消します。よろしいですか')) { wants = []; owned = {}; exch = {}; }
+    if (confirm('欲しいものと手持ちのメモをすべて消します。よろしいですか')) {
+      wants = []; owned = {}; exch = {}; have = { jobs: [], quests: [], gear: { south: {}, north: {} } };
+    }
   }
+  const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z';
 </script>
 
 <div class="grid lg:grid-cols-2 gap-6 items-start">
@@ -178,52 +203,33 @@
     {#if tab === 'job'}
       <div class="tile-grid">
         {#each JOBS as j (j.id)}
-          <button class="tile" class:on={chosen.has(keyOf('job', j.id))} aria-pressed={chosen.has(keyOf('job', j.id))} on:click={() => toggle('job', j.id)}>
+          <button class="tile" class:on={isWanted('job', j.id)} class:done={have.jobs.includes(j.id)} disabled={have.jobs.includes(j.id)}
+            aria-pressed={isWanted('job', j.id)} on:click={() => toggle('job', j.id)}>
             <img src={`${BASE}/icons/support-jobs/${j.id}.png`} alt="" class="tile-icon job" />
-            <span class="tile-text"><span class="tile-name">{j.name}</span><span class="tile-sub">{jobCost(j)}</span></span>
+            <span class="tile-text"><span class="tile-name">{j.name}</span><span class="tile-sub">{have.jobs.includes(j.id) ? '持っている' : jobCost(j)}</span></span>
             {#if recommend[j.name]}
-              <span class="star" title={`${ROLE_LABEL[me.role]}のおすすめ：${recommend[j.name].join('・')}`}><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>{recommend[j.name].join('・')}</span>
+              <span class="star" title={`${ROLE_LABEL[me.role]}のおすすめ：${recommend[j.name].join('・')}`}><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>{recommend[j.name].join('・')}</span>
             {/if}
           </button>
         {/each}
       </div>
       {#if me}
-        <p class="legend"><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>は{ROLE_LABEL[me.role]}で塔攻略におすすめのサポートジョブ（力＝力の塔、魔＝魔の塔、極＝極魔の塔）</p>
+        <p class="legend"><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>は{ROLE_LABEL[me.role]}で塔攻略におすすめのサポートジョブ（力＝力の塔、魔＝魔の塔、極＝極魔の塔）</p>
       {/if}
     {:else if tab === 'south' || tab === 'north'}
-      {#each shownSets as set (set.id)}
-        <div class="set-row">
-          <div class="set-head">{set.name}</div>
-          <div class="gear-grid">
-            <div class="gear-col">
-              <span class="gear-top all">全部位</span>
-              {#each GEAR[tab].stages as st, i}{#if i > 0}
-                <button class="stage-btn" class:on={SLOTS.every(sl => gearWant(tab, set.id, sl)?.to === i)} title={`全部位を${st}に`} on:click={() => setTargetAll(tab, set.id, i)}>{short(st)}</button>
-              {/if}{/each}
-            </div>
-            {#each SLOTS as sl}
-              <div class="gear-col">
-                <img src={gearIcon(tab, set.id, sl)} alt={sl} title={`${set.name}・${sl}`} class="gear-top" />
-                {#each GEAR[tab].stages as st, i}{#if i > 0}
-                  <button class="stage-btn" class:on={gearWant(tab, set.id, sl)?.to === i} aria-pressed={gearWant(tab, set.id, sl)?.to === i}
-                    title={`${sl}を${st}に`} on:click={() => setTarget(tab, set.id, sl, i)}>{short(st)}</button>
-                {/if}{/each}
-              </div>
-            {/each}
-          </div>
-        </div>
-      {/each}
+      <GearGrid kind={tab} sets={shownSets} state={wantState(tab)}
+        pick={(set, sl, i) => setTarget(tab, set, sl, i)} pickAll={(set, i) => setTargetAll(tab, set, i)} />
     {:else}
       <div class="tile-grid">
         {#each QUESTS as q (q.id)}
-          <button class="tile" class:on={chosen.has(keyOf('quest', q.id))} aria-pressed={chosen.has(keyOf('quest', q.id))} on:click={() => toggle('quest', q.id)}>
+          <button class="tile" class:on={isWanted('quest', q.id)} class:done={have.quests.includes(q.id)} disabled={have.quests.includes(q.id)}
+            aria-pressed={isWanted('quest', q.id)} on:click={() => toggle('quest', q.id)}>
             <span class="quest-icons">{#each QUEST_ICONS[q.id] as src}<img {src} alt="" />{/each}</span>
-            <span class="tile-text"><span class="tile-name">{q.name.replace('ファントムウェポン：', '')}</span></span>
+            <span class="tile-text"><span class="tile-name">{q.name.replace('ファントムウェポン：', '')}</span>{#if have.quests.includes(q.id)}<span class="tile-sub">済み</span>{/if}</span>
           </button>
         {/each}
       </div>
     {/if}
-
   </section>
 
   <div class="right-col">
@@ -235,18 +241,15 @@
     {:else}
       <ul class="want-list">
         {#each wants as w (w.key)}
-          <li>
+          <li class:done={doneOf(w)}>
             <span class="want-icons" class:many={wantIcons(w).length > 1}>{#each wantIcons(w) as src}<img {src} alt="" class="want-icon" class:job={w.kind === 'job'} />{/each}</span>
             <span class="flex-1">{label(w)}</span>
-            {#if w.kind === 'south' || w.kind === 'north'}
+            {#if doneOf(w)}
+              <span class="stage">持っている</span>
+            {:else if w.kind === 'south' || w.kind === 'north'}
               <span class="stage">
-                <select value={w.from} aria-label="今の段階" on:change={e => setStage(w.key, 'from', Number(e.currentTarget.value))}>
-                  {#each GEAR[w.kind].stages.slice(0, -1) as st, i}<option value={i}>{st}</option>{/each}
-                </select>
-                →
-                <select value={w.to} aria-label="目標の段階" on:change={e => setStage(w.key, 'to', Number(e.currentTarget.value))}>
-                  {#each GEAR[w.kind].stages as st, i}{#if i > 0}<option value={i}>{st}</option>{/if}{/each}
-                </select>
+                {GEAR[w.kind].stages[fromOf(w.kind, w.ref, w.slot).from]}{#if fromOf(w.kind, w.ref, w.slot).swap}（南征から交換）{/if}
+                → {GEAR[w.kind].stages[w.to]}
               </span>
             {/if}
             <button class="remove" on:click={() => remove(w.key)}>削除</button>
@@ -312,23 +315,61 @@
     <h2 class="text-base font-semibold text-moon-light">手持ちのメモ</h2>
     <button class="text-xs text-slate hover:text-moon" on:click={clearAll}>すべて消す</button>
   </div>
-  {#each ['南征編', '北征編'] as g}
-    <h3 class="text-xs text-moon-dim mb-2 mt-4 first:mt-0">{g}</h3>
-    <div class="owned-grid">
-      {#each MATS.filter(m => m.group === g) as m (m.id)}
-        <label class="owned">
-          <img src={m.icon} alt="" class="mat-icon" />
-          <span class="owned-name">{m.name}</span>
-          <input type="number" min="0" inputmode="numeric" value={owned[m.id] ?? ''} placeholder="0"
-            on:change={e => setOwned(m.id, e.currentTarget.value)} />
-        </label>
+  <div class="tabs" role="tablist">
+    {#each MEMO_TABS as t}
+      <button role="tab" aria-selected={memoTab === t.id} class:active={memoTab === t.id} on:click={() => (memoTab = t.id)}>{t.label}</button>
+    {/each}
+  </div>
+  {#if memoTab === 'mats'}
+    {#each ['南征編', '北征編'] as g}
+      <h3 class="text-xs text-moon-dim mb-2 mt-4 first:mt-0">{g}</h3>
+      <div class="owned-grid">
+        {#each MATS.filter(m => m.group === g) as m (m.id)}
+          <label class="owned">
+            <img src={m.icon} alt="" class="mat-icon" />
+            <span class="owned-name">{m.name}</span>
+            <input type="number" min="0" inputmode="numeric" value={owned[m.id] ?? ''} placeholder="0"
+              on:change={e => setOwned(m.id, e.currentTarget.value)} />
+          </label>
+        {/each}
+      </div>
+    {/each}
+  {:else if memoTab === 'job'}
+    <p class="memo-lead">持っているサポートジョブ（ソウルシャードを持っているものも）を押してください。</p>
+    <div class="tile-grid">
+      {#each JOBS as j (j.id)}
+        <button class="tile" class:on={have.jobs.includes(j.id)} aria-pressed={have.jobs.includes(j.id)} on:click={() => toggleHaveJob(j.id)}>
+          <img src={`${BASE}/icons/support-jobs/${j.id}.png`} alt="" class="tile-icon job" />
+          <span class="tile-text"><span class="tile-name">{j.name}</span></span>
+        </button>
       {/each}
     </div>
-  {/each}
+  {:else if memoTab === 'south' || memoTab === 'north'}
+    <p class="memo-lead">持っている装備の今の段階を押してください（もう一度押すと未所持）。{#if memoTab === 'south'}+1・+2 は北征編の同じ段階と交換できるので、北征編の計算にも使います。{/if}</p>
+    <div class="memo-gear">
+      <GearGrid kind={memoTab} sets={shownSets} state={haveState(memoTab)} verb="で持っている"
+        pick={(set, sl, i) => setHave(memoTab, set, sl, i)} pickAll={(set, i) => setHaveAll(memoTab, set, i)} />
+    </div>
+  {:else}
+    <p class="memo-lead">済んだクエストを押してください。</p>
+    <div class="tile-grid">
+      {#each QUESTS as q (q.id)}
+        <button class="tile" class:on={have.quests.includes(q.id)} aria-pressed={have.quests.includes(q.id)} on:click={() => toggleHaveQuest(q.id)}>
+          <span class="quest-icons">{#each QUEST_ICONS[q.id] as src}<img {src} alt="" />{/each}</span>
+          <span class="tile-text"><span class="tile-name">{q.name.replace('ファントムウェポン：', '')}</span></span>
+        </button>
+      {/each}
+    </div>
+  {/if}
   <p class="text-xs text-slate mt-4">入力した内容は、このブラウザの中だけに保存されます。</p>
 </section>
 
 <style>
+  .tile:disabled, .tile.done { opacity: 0.4; cursor: default; }
+  .tile.done:hover { background: theme('colors.night.100'); }
+  .want-list li.done { color: theme('colors.slate.DEFAULT'); }
+  .memo-lead { font-size: 0.78rem; color: theme('colors.slate.DEFAULT'); margin-bottom: 12px; }
+  .memo-gear { max-width: 560px; }
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid theme('colors.night.300'); margin-bottom: 16px; }
   .tabs button { padding: 8px 12px; font-size: 0.8rem; color: theme('colors.slate.DEFAULT'); border-bottom: 2px solid transparent; margin-bottom: -1px; }
   .tabs button:hover { color: theme('colors.moon.DEFAULT'); }
