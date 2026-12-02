@@ -3,55 +3,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TableOfContents from '../components/ui/TableOfContents.svelte';
 import { itemIconUrl, ITEM_ICONS } from '../data/items';
 
-// ナレッジレベル必要知見テーブル: FF14ゲームデータ MKDGrowData（2026.11.03版。キー=現在のLv、値=次のLvまでに必要な知見）
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const crestIconUrl = (id: string) => `${BASE}/icons/support-jobs/crests/${id}.png`;
 const QUEST_URL = 'https://jp.finalfantasyxiv.com/lodestone/playguide/db/quest/';
 
-// ナレッジレベル必要知見テーブル（ゲームデータ MKDGrowData）
-type KnowledgeRow = { lv: number; required: number; total: number; unlock?: string };
-const knowledgeTable: KnowledgeRow[] = [
-  { lv:  2, required:     200, total:      200 },
-  { lv:  3, required:     600, total:      800 },
-  { lv:  4, required:    2160, total:     2960 },
-  { lv:  5, required:    5000, total:     7960, unlock: 'デスペナルティ発生' },
-  { lv:  6, required:    8160, total:    16120 },
-  { lv:  7, required:   11370, total:    27490 },
-  { lv:  8, required:   12320, total:    39810 },
-  { lv:  9, required:   13220, total:    53030 },
-  { lv: 10, required:   14110, total:    67140 },
-  { lv: 11, required:   14990, total:    82130 },
-  { lv: 12, required:   15850, total:    97980 },
-  { lv: 13, required:   16690, total:   114670 },
-  { lv: 14, required:   17620, total:   132290 },
-  { lv: 15, required:   18550, total:   150840 },
-  { lv: 16, required:   19840, total:   170680 },
-  { lv: 17, required:   21110, total:   191790 },
-  { lv: 18, required:   22700, total:   214490 },
-  { lv: 19, required:   22860, total:   237350 },
-  { lv: 20, required:   23400, total:   260750, unlock: 'クエスト「断絶した文明」の進行に必要' },
-  { lv: 21, required:   30000, total:   290750 },
-  { lv: 22, required:   37540, total:   328290 },
-  { lv: 23, required:   45000, total:   373290 },
-  { lv: 24, required:   52440, total:   425730 },
-  { lv: 25, required:   59850, total:   485580 },
-  { lv: 26, required:   67250, total:   552830 },
-  { lv: 27, required:   74660, total:   627490 },
-  { lv: 28, required:   82070, total:   709560 },
-  { lv: 29, required:   89520, total:   799080 },
-  { lv: 30, required:   96990, total:   896070 },
-  { lv: 31, required:  104530, total:  1000600 },
-  { lv: 32, required:  108550, total:  1109150 },
-  { lv: 33, required:  112480, total:  1221630 },
-  { lv: 34, required:  116360, total:  1337990 },
-  { lv: 35, required:  120180, total:  1458170 },
-  { lv: 36, required:  123980, total:  1582150 },
-  { lv: 37, required:  125550, total:  1707700 },
-  { lv: 38, required:  127210, total:  1834910 },
-  { lv: 39, required:  128970, total:  1963880 },
-  { lv: 40, required:  130210, total:  2094090, unlock: 'クエスト「「魔の塔」へ」の進行・フォークタワー：魔の塔の挑戦に必要' },
-];
+// ナレッジレベルの必要知見と、CE 1回でもらえる知見
+// ・次のレベルまでに必要な知見：ゲームのクライアントデータには無く、コミュニティの実測値
+//   （consolegameswiki「Occult Crescent」の Knowledge to Next。合計 19,944,030 と一致）
+// ・CE 1回の知見：ゲームデータ MKDGrowData（2026.11.03版。キー＝今のレベル）。以前はこれを必要知見と取り違えていた
+const REQUIRED = [100, 600, 2800, 8000, 15500, 25000, 30800, 37000, 43740, 50940, 58640, 66750, 77500, 89000, 103160, 118200, 136200, 155400, 177800,
+  240000, 304000, 369000, 435200, 502700, 571600, 642000, 714000, 787700, 863200, 940700, 1020300, 1102300, 1186800, 1273900, 1363700, 1456300, 1551900, 1650800, 1770800];
+const CE_KNOWLEDGE = [200, 600, 2160, 5000, 8160, 11370, 12320, 13220, 14110, 14990, 15850, 16690, 17620, 18550, 19840, 21110, 22700, 22860, 23400,
+  30000, 37540, 45000, 52440, 59850, 67250, 74660, 82070, 89520, 96990, 104530, 108550, 112480, 116360, 120180, 123980, 125550, 127210, 128970, 130210, 130210];
+const UNLOCK: Record<number, string> = {
+  5: 'デスペナルティ発生',
+  20: 'クエスト「断絶した文明」の進行に必要',
+  40: 'クエスト「「魔の塔」へ」の進行・フォークタワー：魔の塔の挑戦に必要',
+};
+type KnowledgeRow = { lv: number; required: number | null; total: number | null; ce: number; ceTimes: number | null; unlock?: string };
+let acc = 0;
+const knowledgeTable: KnowledgeRow[] = CE_KNOWLEDGE.map((ce, i) => {
+  const lv = i + 1;
+  const required = REQUIRED[i] ?? null;
+  if (required) acc += required;
+  return { lv, required, total: required ? acc : null, ce, ceTimes: required ? Math.ceil(required / ce) : null, unlock: UNLOCK[lv] };
+});
 
 // 知見獲得源（獲得量はコンテンツ・状況により変動するため参考情報のみ）
 type KnowledgeSource = { name: string; note: string; tag: string };
@@ -227,12 +204,15 @@ const tocItems = [
               <h2 id="knowledge-dialog-title" class="text-base font-semibold text-moon-light">必要知見テーブル（Lv.1 → 40）</h2>
               <button type="button" class="text-sm text-slate hover:text-moon" data-close-dialog>閉じる</button>
             </div>
+            <p class="text-xs text-slate mb-3">「CE 1回」は今のレベルで CE を1回クリアしたときの知見、「CE 回数」は CE だけで次のレベルに上げる場合の回数です。</p>
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Lv</th>
-                  <th class="whitespace-nowrap">次Lvまで必要知見</th>
-                  <th>累計知見</th>
+                  <th class="text-right whitespace-nowrap">次のLvまで</th>
+                  <th class="text-right">累計</th>
+                  <th class="text-right whitespace-nowrap">CE 1回</th>
+                  <th class="text-right whitespace-nowrap">CE 回数</th>
                   <th>備考</th>
                 </tr>
               </thead>
@@ -246,6 +226,8 @@ const tocItems = [
                     <td class="font-mono text-slate text-right">
                       {row.total !== null ? row.total.toLocaleString() : '—'}
                     </td>
+                    <td class="font-mono text-slate text-right">{row.ce.toLocaleString()}</td>
+                    <td class="font-mono text-slate text-right">{row.ceTimes ?? '—'}</td>
                     <td class="text-xs">
                       {row.unlock && (
                         <span class="inline-flex items-center gap-1 text-gold">
@@ -586,7 +568,7 @@ const tocItems = [
   </script>
   <style>
     .lv-dialog {
-      width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 20px 24px;
+      width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 20px 24px;
       background: theme('colors.night.50'); color: theme('colors.moon.DEFAULT');
       border: 1px solid theme('colors.night.300'); border-radius: 12px;
     }
