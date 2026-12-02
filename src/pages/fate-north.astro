@@ -36,13 +36,13 @@ const potFates = [
 
 type Ce = { id: string; gx: number; gy: number; label: string; multi?: boolean; prereq?: string; disp: 'α' | 'β' | 'γ'; acc: 'イヤリング' | 'ネックレス' | 'ブレスレット'; extra?: string[] };
 const ces: Ce[] = [
-  { id: 'ce1',  gx:  4.0, gy: 10.2, label: '四つ顎の魔樹「ペレキュス」',            disp: 'α', acc: 'イヤリング',   prereq: 'マップ北西で「クレセント・ワモーラ」（Lv46）を討伐' },
-  { id: 'ce2',  gx: 17.1, gy: 20.1, label: '魔女の複製体「カロフィステリ・ダブル」', disp: 'γ', acc: 'ネックレス',   prereq: '中央エリアで「クレセント・ブラックガード」（Lv39）を複数討伐' },
+  { id: 'ce1',  gx:  4.0, gy: 10.2, label: '四つ顎の魔樹「ペレキュス」',            disp: 'α', acc: 'イヤリング',   prereq: 'マップ北西で「クレセント・ワモーラ」（Lv.46）を討伐' },
+  { id: 'ce2',  gx: 17.1, gy: 20.1, label: '魔女の複製体「カロフィステリ・ダブル」', disp: 'γ', acc: 'ネックレス',   prereq: '中央エリアで「クレセント・ブラックガード」（Lv.39）を複数討伐' },
   { id: 'ce3',  gx: 11.1, gy:  8.6, label: '白の守護者「アラバスターブレード」',     disp: 'β', acc: 'イヤリング' },
   { id: 'ce4',  gx: 34.6, gy: 34.6, label: '禁忌の魔道書「アルバテル」',             disp: 'α', acc: 'ブレスレット' },
-  { id: 'ce5',  gx:  7.7, gy: 24.5, label: '暗紅の屍竜「ルブルムドラゴン」',         disp: 'β', acc: 'ネックレス',   prereq: '発生地点の付近で「クレセント・ビッグホーン」（Lv34）を複数討伐' },
+  { id: 'ce5',  gx:  7.7, gy: 24.5, label: '暗紅の屍竜「ルブルムドラゴン」',         disp: 'β', acc: 'ネックレス',   prereq: '発生地点の付近で「クレセント・ビッグホーン」（Lv.34）を複数討伐' },
   { id: 'ce6',  gx: 36.8, gy: 21.5, label: '大食の呪鬼「アルゴル」',                 disp: 'β', acc: 'イヤリング' },
-  { id: 'ce7',  gx: 24.9, gy: 18.7, label: '猟奇の母蜘蛛「クレセント・アルケニー」', disp: 'α', acc: 'ネックレス',   prereq: '中央エリアで「クレセント・ヘルハウンド」（Lv39）を複数討伐' },
+  { id: 'ce7',  gx: 24.9, gy: 18.7, label: '猟奇の母蜘蛛「クレセント・アルケニー」', disp: 'α', acc: 'ネックレス',   prereq: '中央エリアで「クレセント・ヘルハウンド」（Lv.39）を複数討伐' },
   { id: 'ce8',  gx: 26.2, gy: 28.8, label: '反逆の使い魔「アトラス・カーバンクル」', disp: 'γ', acc: 'ブレスレット' },
   { id: 'ce9',  gx: 25.9, gy:  4.2, label: '死霊使いの亡霊「マギ・ネクロマンサー」', disp: 'β', acc: 'イヤリング',   extra: ['ソウルシャード:ネクロマンサー'] },
   { id: 'ce10', gx: 13.6, gy: 35.5, label: '求道の人造人間「エルムギガース」',       disp: 'γ', acc: 'ブレスレット' },
@@ -113,7 +113,7 @@ const silver = itemIconUrl(65142);
         <p class="text-xs text-slate mb-4 leading-relaxed">
           どの CE も <img src={silver} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> 十二都市白銀貨 200 枚と、ファントムディスペラー 10 個がもらえます。
           アクセサリーのファイター用・ソーサラー用はランダムです。
-          湧かせ条件が空欄の CE は、手元の情報源では条件を確認できていません。
+          湧かせ条件が空欄の CE は、条件が分かっていません。
         </p>
         <table class="data-table">
           <thead>

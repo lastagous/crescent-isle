@@ -24,7 +24,7 @@ type VisionSet = { id: string; typeName: string; roleLabel: string; color: strin
 
 const visionSets: VisionSet[] = [
   {
-    id: 'defender', typeName: 'ディフェンダー', roleLabel: 'タンク', color: palette.gold.DEFAULT, jobs: [...JOB_GROUPS.tank], mainStat: 'STR / VIT',
+    id: 'defender', typeName: 'ディフェンダー', roleLabel: 'タンク', color: palette.gold.DEFAULT, jobs: [...JOB_GROUPS.tank], mainStat: 'STR／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・ディフェンダーマスク', icon: 56947, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・ディフェンダーコースリット', icon: 57376, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: '不屈', subStat2Val: 293 },
@@ -34,7 +34,7 @@ const visionSets: VisionSet[] = [
     ],
   },
   {
-    id: 'slayer', typeName: 'スレイヤー', roleLabel: '竜騎士 / リーパー', color: tw.red[400], jobs: ['竜騎士', 'リーパー'], mainStat: 'STR / VIT',
+    id: 'slayer', typeName: 'スレイヤー', roleLabel: '竜騎士／リーパー', color: tw.red[400], jobs: ['竜騎士', 'リーパー'], mainStat: 'STR／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・スレイヤーマスク', icon: 56948, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・スレイヤーコースリット', icon: 57377, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
@@ -44,7 +44,7 @@ const visionSets: VisionSet[] = [
     ],
   },
   {
-    id: 'striker', typeName: 'ストライカー', roleLabel: 'モンク / 侍', color: tw.orange[400], jobs: ['モンク', '侍'], mainStat: 'STR / VIT',
+    id: 'striker', typeName: 'ストライカー', roleLabel: 'モンク／侍', color: tw.orange[400], jobs: ['モンク', '侍'], mainStat: 'STR／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・ストライカーターバン', icon: 56950, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'CR', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・ストライカーローブ', icon: 57379, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'DH', subStat1Val: 418, subStat2: 'CR', subStat2Val: 293 },
@@ -54,7 +54,7 @@ const visionSets: VisionSet[] = [
     ],
   },
   {
-    id: 'ranger', typeName: 'レンジャー', roleLabel: '', color: tw.blue[400], jobs: [...JOB_GROUPS.ranged], mainStat: 'DEX / VIT',
+    id: 'ranger', typeName: 'レンジャー', roleLabel: '', color: tw.blue[400], jobs: [...JOB_GROUPS.ranged], mainStat: 'DEX／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・レンジャーターバン', icon: 56949, mainStat1Val: 485, mainStat2Val: 539, subStat1: '意思力', subStat1Val: 263, subStat2: 'DH', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・レンジャーローブ', icon: 57378, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
@@ -64,7 +64,7 @@ const visionSets: VisionSet[] = [
     ],
   },
   {
-    id: 'scout', typeName: 'スカウト', roleLabel: '忍者 / ヴァイパー', color: tw.violet[400], jobs: ['忍者', 'ヴァイパー'], mainStat: 'DEX / VIT',
+    id: 'scout', typeName: 'スカウト', roleLabel: '忍者／ヴァイパー', color: tw.violet[400], jobs: ['忍者', 'ヴァイパー'], mainStat: 'DEX／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・スカウトターバン', icon: 56951, mainStat1Val: 485, mainStat2Val: 539, subStat1: 'CR', subStat1Val: 263, subStat2: 'DH', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・スカウトローブ', icon: 57380, mainStat1Val: 770, mainStat2Val: 856, subStat1: 'CR', subStat1Val: 418, subStat2: '意思力', subStat2Val: 293 },
@@ -74,7 +74,7 @@ const visionSets: VisionSet[] = [
     ],
   },
   {
-    id: 'healer', typeName: 'ヒーラー', roleLabel: '', color: tw.emerald[400], jobs: [...JOB_GROUPS.healer], mainStat: 'MND / VIT',
+    id: 'healer', typeName: 'ヒーラー', roleLabel: '', color: tw.emerald[400], jobs: [...JOB_GROUPS.healer], mainStat: 'MND／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・ヒーラーナイトキャップ', icon: 56946, mainStat1Val: 485, mainStat2Val: 485, subStat1: 'CR', subStat1Val: 263, subStat2: '信仰心', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・ヒーラーアクトン', icon: 57375, mainStat1Val: 770, mainStat2Val: 770, subStat1: 'CR', subStat1Val: 418, subStat2: '信仰心', subStat2Val: 293 },
@@ -84,7 +84,7 @@ const visionSets: VisionSet[] = [
     ],
   },
   {
-    id: 'caster', typeName: 'キャスター', roleLabel: '', color: tw.purple[400], jobs: [...JOB_GROUPS.caster], mainStat: 'INT / VIT',
+    id: 'caster', typeName: 'キャスター', roleLabel: '', color: tw.purple[400], jobs: [...JOB_GROUPS.caster], mainStat: 'INT／VIT',
     pieces: [
       { slot: '頭', name: 'ファントムヴィジョン・キャスターナイトキャップ', icon: 56945, mainStat1Val: 485, mainStat2Val: 485, subStat1: 'CR', subStat1Val: 263, subStat2: '意思力', subStat2Val: 184 },
       { slot: '胴', name: 'ファントムヴィジョン・キャスターアクトン', icon: 57374, mainStat1Val: 770, mainStat2Val: 770, subStat1: 'CR', subStat1Val: 418, subStat2: 'DH', subStat2Val: 293 },
@@ -129,7 +129,7 @@ const levels = [
           <h3 class="text-moon-light font-semibold mb-2">入手と強化</h3>
           <ul class="text-sm text-slate space-y-2 leading-relaxed">
             <li>購入：<img src={silver} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> 十二都市白銀貨 <span class="font-mono text-moon">4,000</span> 枚 / 1部位</li>
-            <li>交換：クレセントノート装備 +1 / +2 を、同じ部位のファントムヴィジョン +1 / +2 と 1 対 1 で交換できます。</li>
+            <li>交換：クレセントノート装備 +1／+2 を、同じ部位のファントムヴィジョン +1／+2 と 1 対 1 で交換できます。</li>
             <li>強化：<img src={fixative} alt="" class="inline align-middle w-4 h-4 rounded" style="image-rendering:pixelated" /> ラストフィキサチーフで +3 まで。強化は探査隊の被服係（北部ベースキャンプ X:39.4 Y:39.0）。</li>
           </ul>
         </div>

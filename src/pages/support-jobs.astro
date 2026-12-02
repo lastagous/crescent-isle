@@ -61,7 +61,7 @@ const groups: Group[] = [
       {
         id: 'freelancer', name: 'すっぴん', color: palette.slate.DEFAULT,
         acquire: '最初から選択可能',
-        specialExp: '他のサポートジョブをマスターするごとにLvが1上がる特殊仕様。すっぴん自体のEXP稼ぎは不要。',
+        specialExp: '他のサポートジョブをマスターするごとにLvが1上がる。すっぴん自体の経験値稼ぎは不要。',
         exps: [], masterExp: 449000,
         actions: [
           { lv:5, name:'マギ・ファーストエイド', cast:'instant', recast:'2.5秒', duration:'-', type:'ウェポンスキル', icon:64572, effect:'自身のHPを最大値の30%回復する。' },
@@ -86,7 +86,7 @@ const groups: Group[] = [
         masterExp: 16800,
         actions: [
           { lv:1, name:'まもり', cast:'instant', recast:'120秒', duration:'10秒', type:'アビリティ', icon:64762, effect:'一定時間、自身の被ダメージを軽減させる。' },
-          { lv:2, name:'いのり', cast:'instant', recast:'2.5秒', duration:'-', type:'ウェポンスキル', icon:64763, effect:'自身のHPを継続回復する。 回復力： 効果時間：30秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「いのり［守］」を付与する。 効果時間：30分 いのり［守］効果：対象の被ダメージを10%軽減させる。' },
+          { lv:2, name:'いのり', cast:'instant', recast:'2.5秒', duration:'-', type:'ウェポンスキル', icon:64763, effect:'自身のHPを継続回復する。 回復力：（サポートジョブのレベルで変わる） 効果時間：30秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「いのり［守］」を付与する。 効果時間：30分 いのり［守］効果：対象の被ダメージを10%軽減させる。' },
           { lv:3, name:'マギ・ヒール', cast:'instant', recast:'5秒', duration:'-', type:'アビリティ', icon:64764, effect:'対象のHPを回復する。 回復力：30000' },
           { lv:4, name:'まもり効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82201, effect:'「まもり」の効果量を90%に上昇させる。' },
           { lv:5, name:'いのり効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82202, effect:'「いのり」の回復力を5000に上昇させる。' },
@@ -116,7 +116,7 @@ const groups: Group[] = [
           { lv:1, name:'こうげきのうた', cast:'instant', recast:'5秒', duration:'70秒', type:'アビリティ', icon:64781, effect:'自身と周囲のパーティメンバーの与ダメージを上昇させる。' },
           { lv:2, name:'あいのうた', cast:'instant', recast:'15秒', duration:'-', type:'アビリティ', icon:64782, effect:'自身の周囲の敵の時間を停止させる。 効果時間：3秒 追加効果：ナレッジクリスタルの周囲で実行すると自身とパーティメンバーに「あいのうた」を付与する。 効果時間：30分 あいのうた効果：モンスター討伐時の獲得サポート経験値が10%上昇する。' },
           { lv:2, name:'うた効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82209, effect:'うたの効果量をサポート吟遊詩人のサポートジョブレベルに応じて上昇させる。' },
-          { lv:3, name:'たいりょくのうた', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64780, effect:'一定時間、自身と周囲のパーティメンバーのHPを継続回復する。 回復力： さらに、対象の最大HPを20%上昇させ、実行した時点での最大HPの20%分のHPを回復する。' },
+          { lv:3, name:'たいりょくのうた', cast:'instant', recast:'120秒', duration:'30秒', type:'アビリティ', icon:64780, effect:'一定時間、自身と周囲のパーティメンバーのHPを継続回復する。 回復力：（サポートジョブのレベルで変わる） さらに、対象の最大HPを20%上昇させ、実行した時点での最大HPの20%分のHPを回復する。' },
           { lv:4, name:'えいゆうのうた', cast:'instant', recast:'120秒', duration:'20秒', type:'アビリティ', icon:64783, effect:'一定時間、自身と周囲のパーティメンバーの与ダメージと回復量を10%上昇させ、さらに被ダメージを10%軽減させる。 こうげきのうたとは同時に付与されない。' },
         ],
       },
@@ -255,7 +255,7 @@ const groups: Group[] = [
         actions: [
           { lv:1, name:'たたかいのベル', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64784, effect:'対象に「たたかいのベル」を付与する。 効果時間：60秒 「たたかいのベル」の効果時間中に対象がダメージを受けると、対象に「たたかいのベル［被］」を付与する。 たたかいのベル［被］効果：与ダメージが1スタックにつき上昇する。 最大スタック数：8 効果時間：30秒' },
           { lv:2, name:'てんき', cast:'instant', recast:'40秒', duration:'-', type:'魔法', icon:64574, effect:'自身と周囲のパーティメンバーに支援効果を発動する。 効果は現在の天候により異なる。 にっこうよく効果：自身と周囲のパーティメンバーのHPを回復する。 ゆうすずみ効果：一定時間、自身と周囲のパーティメンバーが受けるHP回復効果を30%上昇させる。 めぐみのあめ効果：自身と周囲のパーティメンバーに、一定量のダメージを防ぐバリアを張る。 しんきろう効果：一定時間、自身と周囲のパーティメンバーの回避率を40%上昇させる。 にげみず効果：一定時間、自身と周囲のパーティメンバーの移動速度を20%上昇させる。 エーテルよく効果：一定時間、自身と周囲のパーティメンバーの与ダメージを10%上昇させる。' },
-          { lv:3, name:'いこいのベル', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64791, effect:'対象に「いこいのベル」を付与する。 「いこいのベル」の効果時間中に付与対象がダメージを受けると、付与対象を回復する。 効果時間：60秒 回復力：' },
+          { lv:3, name:'いこいのベル', cast:'instant', recast:'30秒', duration:'-', type:'アビリティ', icon:64791, effect:'対象に「いこいのベル」を付与する。 「いこいのベル」の効果時間中に付与対象がダメージを受けると、付与対象を回復する。 効果時間：60秒 回復力：（サポートジョブのレベルで変わる）' },
           { lv:4, name:'ふゆう', cast:'instant', recast:'2.5秒', duration:'60秒', type:'アビリティ', icon:64792, effect:'自身か対象のパーティメンバーひとりを浮遊状態にする。 浮遊状態では、一部のギミックを無効化することが出来る。', extra:'リキャストタイマーをウェポンスキルおよび魔法と共有する。' },
           { lv:5, name:'ベル効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82210, effect:'「たたかいのベル」の効果量を5%に上昇させる。 さらに「いこいのベル」の回復力を3000に上昇させる。' },
         ],
@@ -268,7 +268,7 @@ const groups: Group[] = [
         actions: [
           { lv:1, name:'みねうち', cast:'instant', recast:'10秒', duration:'6秒', type:'ウェポンスキル', icon:64776, effect:'対象をスタンさせる。' },
           { lv:2, name:'しらはどり', cast:'instant', recast:'30秒', duration:'4秒', type:'アビリティ', icon:64777, effect:'自身が受ける一部の物理攻撃を一度だけ無効化する。' },
-          { lv:3, name:'いあいぬき', cast:'1.3秒', recast:'40秒', duration:'-', type:'ウェポンスキル', icon:64778, effect:'対象に向かって前方扇範囲物理攻撃。 威力：（IL依存） 追加効果：の確率で一部の対象を即死させる。' },
+          { lv:3, name:'いあいぬき', cast:'1.3秒', recast:'40秒', duration:'-', type:'ウェポンスキル', icon:64778, effect:'対象に向かって前方扇範囲物理攻撃。 威力：（サポートジョブのレベルで変わる）（IL依存） 追加効果：確率（サポートジョブのレベルで変わる）で一部の対象を即死させる。' },
           { lv:4, name:'ぜになげ', cast:'instant', recast:'120秒', duration:'-', type:'ウェポンスキル', icon:64779, effect:'「サポートアイテム:古びた銭箱」を1つ消費し、対象に物理攻撃。この攻撃は必ず命中する。 威力：1500（IL依存） 発動条件：「サポートアイテム:古びた銭箱」の所持' },
           { lv:5, name:'いあいぬき効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82208, effect:'いあいぬきの威力を500に上昇させる。さらに即死の確率を10%に上昇させる。' },
         ],
@@ -422,7 +422,7 @@ const groups: Group[] = [
         exps: [{ lv:2, exp:600 }, { lv:3, exp:9300 }, { lv:4, exp:11700 }],
         masterExp: 21600,
         actions: [
-          { lv:1, name:'マギ・ジャンプ', cast:'instant', recast:'60秒', duration:'2秒', type:'ウェポンスキル', icon:64516, effect:'対象に物理攻撃。 威力：（IL依存） 追加効果：一定時間、自身の被ダメージを軽減させる。' },
+          { lv:1, name:'マギ・ジャンプ', cast:'instant', recast:'60秒', duration:'2秒', type:'ウェポンスキル', icon:64516, effect:'対象に物理攻撃。 威力：（サポートジョブのレベルで変わる）（IL依存） 追加効果：一定時間、自身の被ダメージを軽減させる。' },
           { lv:2, name:'ふみこみ', cast:'instant', recast:'10秒', duration:'-', type:'アビリティ', icon:64517, effect:'入力した方向に10m素早く移動する。' },
           { lv:3, name:'りゅうけん', cast:'instant', recast:'30秒', duration:'60秒', type:'アビリティ', icon:64518, effect:'対象に物理攻撃。 威力：300（IL依存） 追加効果：与えたダメージの一部をHPとして吸収する。 追加効果：吸収したHPのうち最大HPを超えた分について、ダメージを防ぐバリアとして付与する。' },
           { lv:4, name:'マギ・ジャンプ効果アップ', cast:'-', recast:'-', duration:'-', type:'特性', icon:82214, effect:'マギ・ジャンプの威力が500に上昇し、さらに被ダメージ低下の効果量が90%になる。' },
@@ -460,7 +460,7 @@ const expRows = [...expSummary.entries()].sort((a, b) => a[0] - b[0]);
 // 目次データ
 const tocItems = [
   { id: 'section-master-bonus', label: 'ジョブマスターボーナス' },
-  { id: 'section-exp-summary',  label: '必要EXP早見表' },
+  { id: 'section-exp-summary',  label: 'マスターに必要な経験値' },
   ...groups.map(g => ({
     id: g.id,
     label: g.label,
@@ -471,7 +471,7 @@ const tocItems = [
 
 <BaseLayout
   title="サポートジョブ一覧 | クレセントアイル | FF14"
-  description="FF14 クレセントアイル（パッチ 7.55）のサポートジョブ全24種（南征編16種・北征編8種）。入手方法・各レベル必要EXP・アクション詳細一覧。"
+  description="FF14 クレセントアイル（パッチ 7.55）のサポートジョブ全24種（南征編16種・北征編8種）。入手方法・各レベルの必要経験値・アクション詳細一覧。"
 >
   <div class="page-hero">
     <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
@@ -507,12 +507,12 @@ const tocItems = [
 
         <!-- EXP早見表 -->
         <section id="section-exp-summary" class="mb-8" data-toc>
-          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">マスター必要EXP早見表</h2>
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">マスターに必要な経験値</h2>
           <div class="section-card">
             <table class="w-full text-sm border-collapse">
               <thead>
                 <tr class="border-b border-night-line">
-                  <th class="text-left py-2 px-3 text-moon-dim font-normal text-xs">マスター合計EXP</th>
+                  <th class="text-left py-2 px-3 text-moon-dim font-normal text-xs">マスターまでの経験値</th>
                   <th class="text-left py-2 px-3 text-moon-dim font-normal text-xs">ジョブ</th>
                 </tr>
               </thead>
@@ -561,7 +561,7 @@ const tocItems = [
                     <div class="flex items-center gap-4">
                       <img src={crestIconUrl(job.id)} alt={job.name} class="w-7 h-7 object-contain crest-glow" />
                       <div class="text-right">
-                        <div class="text-[0.65rem] text-slate">マスター EXP</div>
+                        <div class="text-[0.65rem] text-slate">マスターまでの経験値</div>
                         <div class="font-mono text-teal font-semibold text-xl">{job.masterExp.toLocaleString()}</div>
                       </div>
                     </div>
@@ -620,7 +620,7 @@ const tocItems = [
                           <th class="text-center py-1.5 px-2 text-moon-dim font-normal w-24">リキャスト</th>
                           <th class="text-center py-1.5 px-2 text-moon-dim font-normal w-20">効果時間</th>
                           <th class="text-left py-1.5 px-2 text-moon-dim font-normal w-16">種類</th>
-                          <th class="text-left py-1.5 px-2 text-moon-dim font-normal">効果 / 追加効果</th>
+                          <th class="text-left py-1.5 px-2 text-moon-dim font-normal">効果／追加効果</th>
                         </tr>
                       </thead>
                       <tbody>

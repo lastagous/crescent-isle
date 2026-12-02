@@ -57,8 +57,8 @@ const quests: Quest[] = [
     ldsId: '91b7394742c',
     type: 'サブクエスト（特殊コンテンツ）',
     npc: 'ケテンラム（探査隊のベースキャンプ X:38.3 Y:7.4）',
-    desc: '「使えない使い魔」クリア後に受注できる。アーカイブからソウルシャードを受け取り、最初の3つのサポートジョブが解放される。',
-    unlock: 'ナイト・モンク・吟遊詩人 解放',
+    desc: '「使えない使い魔」クリア後に受注できる。アーカイブからソウルシャードを受け取り、最初の3つのサポートジョブが開放される。',
+    unlock: 'ナイト・モンク・吟遊詩人 開放',
   },
   {
     order: 5,
@@ -99,7 +99,7 @@ const quests: Quest[] = [
     type: 'サブクエスト（特殊コンテンツ）',
     npc: 'アーカイブ（探査隊のベースキャンプ X:38.0 Y:7.9）',
     desc: '石塔水沼北などの調査地点を巡り、魔大戦による第五星暦文明の滅亡が語られる。島の主が「世界を滅びに導く禁断の知識」を封印するためフォークタワーに結界を張り、妖異を番人として配置していたことが判明する。大妖異「クロイスターデーモン」の討伐が進行条件。',
-    unlock: 'ナレッジ Lv.20 必要 / フォークタワー解放への布石',
+    unlock: 'ナレッジ Lv.20 必要／フォークタワー開放への布石',
   },
   {
     order: 10,
@@ -155,8 +155,8 @@ const tocItems = [
     <div class="section-card mb-8 flex items-start gap-3 border-teal/20">
       <span class="material-icons text-teal" style="font-size:1.25rem;margin-top:0.125rem">assignment</span>
       <div class="text-sm text-slate leading-relaxed">
-        <span class="text-teal font-medium">解放条件：</span>
-        メインクエスト「黄金のレガシー」クリア済み、ファイター／ソーサラー Lv.100、平均 IL 690〜700 以上。
+        <span class="text-teal font-medium">開放条件：</span>
+        メインクエスト「黄金のレガシー」クリア済み、ファイター／ソーサラー Lv.100、平均 IL690〜700 以上。
         トライヨラ（X:17.1 Y:11.8）の NPC <span class="text-moon">探査隊の連絡員</span> に話しかけてクエストを受注する。
         <a href="./story-north" class="text-teal/80 hover:text-teal">北征編のストーリーはこちら →</a>
       </div>
@@ -211,8 +211,8 @@ const tocItems = [
 
       <div class="section-card mb-4">
         <p class="text-slate text-sm leading-relaxed mb-4">
-          島内のエーテライトはクエスト進行に関係なく、<span class="text-teal font-medium">現地に赴いて調べる</span>だけで解放できます。
-          デスペナが発生しない序盤のうちに全箇所を解放しておくと、島内移動が大幅に楽になります。
+          島内のエーテライトはクエスト進行に関係なく、<span class="text-teal font-medium">現地に行って交感する</span>だけで使えるようになります。
+          デスペナルティが発生しない序盤のうちにすべてに交感しておくと、島内移動が大幅に楽になります。
         </p>
         <table class="data-table">
           <thead>
@@ -242,7 +242,7 @@ const tocItems = [
       <div class="section-card mb-4">
         <p class="text-slate text-sm leading-relaxed mb-4">
           クレセントアイル専用の成長指標。「<span class="text-teal font-medium"><img src={itemIconUrl(65117)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />知見</span>」という専用経験値を積んでレベルアップします。
-          上限は <span class="text-gold font-semibold">Lv.20</span>（パッチ 7.25 時点）。
+          上限は <span class="text-gold font-semibold">Lv.40</span> です（パッチ 7.55 時点。南征編の時点では Lv.20）。
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-sm">
@@ -261,7 +261,7 @@ const tocItems = [
             <ul class="text-slate text-xs space-y-1 leading-relaxed">
               <li>・死亡後に蘇生を受けずに離脱すると知見が減少</li>
               <li>・知見が 0 を下回るとナレッジレベルが 1 下がる</li>
-              <li>・Lv.5 未満はデスペナなし</li>
+              <li>・Lv.5 未満はデスペナルティなし</li>
             </ul>
           </div>
         </div>
@@ -279,13 +279,13 @@ const tocItems = [
         <p class="text-slate text-sm leading-relaxed mb-4">
           「<span class="text-teal font-medium">使えない使い魔</span>」クリア後、アーカイブとの
           「<span class="text-gold font-medium">サポートジョブの継承</span>」クエストが自動発生します。
-          ソウルシャードを受け取ることで以下の 3 ジョブが即時解放されます。
+          ソウルシャードを受け取ることで以下の 3 ジョブが即時開放されます。
         </p>
         <table class="data-table">
           <thead>
             <tr>
               <th>ジョブ</th>
-              <th>解放タイミング</th>
+              <th>開放タイミング</th>
             </tr>
           </thead>
           <tbody>
