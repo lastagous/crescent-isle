@@ -2,7 +2,7 @@
   // 入手チェッカー：欲しいものを指定すると、足りない素材と行き先を出す。手持ちの数をメモできる。
   // 保存はこのブラウザの localStorage だけ（サーバーには送らない）。
   import { onMount } from 'svelte';
-  import { MATS, MAT, JOBS, SETS, SLOTS, GEAR, QUESTS, type Need } from '../../data/checker';
+  import { MATS, JOBS, SETS, SLOTS, GEAR, QUESTS, GEAR_ICONS, QUEST_ICONS, type Need } from '../../data/checker';
 
   const KEY = 'crescent-isle-checker-v1';
   const BASE = '/crescent-isle';
@@ -54,9 +54,12 @@
     const set = SETS.find(s => s.id === w.ref)?.name;
     return `${g.label.replace(/（.*）/, '')} ${set}・${w.slot === 'all' ? '全部位' : w.slot}　${g.stages[w.from]} → ${g.stages[w.to]}`;
   }
-  function wantIcon(w: Want) {
-    if (w.kind === 'job') return `${BASE}/icons/support-jobs/${w.ref}.png`;
-    return null;
+  // 欲しいものの一覧に出すアイコン。装備の全部位は胴、クエストは集める素材を並べる
+  function wantIcons(w: Want): string[] {
+    if (w.kind === 'job') return [`${BASE}/icons/support-jobs/${w.ref}.png`];
+    if (w.kind === 'quest') return QUEST_ICONS[w.ref] ?? [];
+    const id = GEAR_ICONS[w.kind][w.ref]?.[w.slot === 'all' ? '胴' : w.slot];
+    return id ? [`${BASE}/icons/gear/${String(id).padStart(6, '0')}.png`] : [];
   }
 
   // ─── 必要数の計算 ───
@@ -152,7 +155,7 @@
       <ul class="want-list">
         {#each wants as w (w.key)}
           <li>
-            {#if wantIcon(w)}<img src={wantIcon(w)} alt="" class="want-icon" />{/if}
+            <span class="want-icons" class:many={wantIcons(w).length > 1}>{#each wantIcons(w) as src}<img {src} alt="" class="want-icon" class:job={w.kind === 'job'} />{/each}</span>
             <span class="flex-1">{label(w)}</span>
             <button class="remove" on:click={() => remove(w.key)} aria-label="削除">削除</button>
           </li>
@@ -251,7 +254,11 @@
 
   .want-list { margin-top: 20px; border-top: 1px solid theme('colors.night.300'); }
   .want-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid theme('colors.night.300 / 50%'); font-size: 0.85rem; color: theme('colors.moon.DEFAULT'); }
-  .want-icon { height: 24px; width: auto; image-rendering: pixelated; }
+  .want-icons { display: flex; flex-shrink: 0; gap: 2px; }
+  .want-icon { width: 28px; height: 28px; object-fit: contain; border-radius: 4px; }
+  .want-icon.job { width: auto; image-rendering: pixelated; }
+  .many { display: grid; grid-template-columns: repeat(3, 16px); gap: 0; }
+  .many .want-icon { width: 16px; height: 16px; border-radius: 2px; }
   .remove { font-size: 0.72rem; color: theme('colors.slate.DEFAULT'); padding: 2px 8px; border-radius: 4px; }
   .remove:hover { color: theme('colors.red.300'); background: theme('colors.night.300 / 50%'); }
 
