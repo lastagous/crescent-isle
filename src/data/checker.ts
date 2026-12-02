@@ -132,3 +132,34 @@ export const QUEST_ICONS: Record<string, string[]> = {
   atma: ['azurite', 'verdigris', 'malachite', 'realgar', 'caput_mortuum', 'orpiment'].map(f => `/crescent-isle/icons/demiatma/${f}.png`),
   disp: [26229, 26231, 26230].map(i => `/crescent-isle/icons/items/0${i}.png`),
 };
+
+// ─── 自分のジョブ ───────────────────────────────────────────────────────────
+// 装備のセットはジョブで決まる（装備一覧ページと同じ割り当て）
+export type Role = 'tank' | 'healer' | 'melee' | 'ranged' | 'caster';
+export const MY_JOBS: { name: string; icon: number; role: Role; set: string }[] = [
+  { name: 'ナイト', icon: 62119, role: 'tank', set: 'defender' }, { name: '戦士', icon: 62121, role: 'tank', set: 'defender' },
+  { name: '暗黒騎士', icon: 62132, role: 'tank', set: 'defender' }, { name: 'ガンブレイカー', icon: 62137, role: 'tank', set: 'defender' },
+  { name: '白魔道士', icon: 62124, role: 'healer', set: 'healer' }, { name: '学者', icon: 62128, role: 'healer', set: 'healer' },
+  { name: '占星術師', icon: 62133, role: 'healer', set: 'healer' }, { name: '賢者', icon: 62140, role: 'healer', set: 'healer' },
+  { name: 'モンク', icon: 62120, role: 'melee', set: 'striker' }, { name: '侍', icon: 62134, role: 'melee', set: 'striker' },
+  { name: '竜騎士', icon: 62122, role: 'melee', set: 'slayer' }, { name: 'リーパー', icon: 62139, role: 'melee', set: 'slayer' },
+  { name: '忍者', icon: 62130, role: 'melee', set: 'scout' }, { name: 'ヴァイパー', icon: 62141, role: 'melee', set: 'scout' },
+  { name: '吟遊詩人', icon: 62123, role: 'ranged', set: 'ranger' }, { name: '機工士', icon: 62131, role: 'ranged', set: 'ranger' },
+  { name: '踊り子', icon: 62138, role: 'ranged', set: 'ranger' },
+  { name: '黒魔道士', icon: 62125, role: 'caster', set: 'caster' }, { name: '召喚士', icon: 62127, role: 'caster', set: 'caster' },
+  { name: '赤魔道士', icon: 62135, role: 'caster', set: 'caster' }, { name: 'ピクトマンサー', icon: 62142, role: 'caster', set: 'caster' },
+];
+export const ROLE_LABEL: Record<Role, string> = { tank: 'タンク', healer: 'ヒーラー', melee: '近接DPS', ranged: '遠隔物理DPS', caster: 'キャスター' };
+
+// 塔攻略のおすすめサポートジョブ（サポートジョブの名前）。
+// 力の塔・極魔の塔は Game8 の「ロール別おすすめサポートジョブ」（698229・805047、2026-09-01 更新）、
+// 魔の塔（ノーマル）はロール別の記載が無く、全体のおすすめ（802882、2026-08-20 更新）。
+export const TOWER_RECOMMEND: { tower: string; short: string; byRole?: Record<Role, string[]>; all?: string[] }[] = [
+  { tower: '力の塔', short: '力', byRole: {
+    tank: ['ナイト', '薬師', 'バーサーカー'], healer: ['風水士', '吟遊詩人', '砲撃士'], melee: ['侍', '狩人', 'シーフ'],
+    ranged: ['シーフ', '吟遊詩人', '狩人', '侍'], caster: ['時魔道士', '狩人', 'シーフ', '侍'] } },
+  { tower: '魔の塔', short: '魔', all: ['砲撃士', 'シーフ', '剣闘士', '侍', '竜騎士', '召喚士', '黒魔道士', '白魔道士', 'バーサーカー'] },
+  { tower: '極魔の塔', short: '極', byRole: {
+    tank: ['ナイト', '白魔道士', 'すっぴん'], healer: ['踊り子', '吟遊詩人', '魔法剣士', '白魔道士', 'シーフ'], melee: ['侍', '狩人'],
+    ranged: ['シーフ', '踊り子', '狩人', '魔法剣士'], caster: ['時魔道士', '黒魔道士', '狩人', '侍'] } },
+];

@@ -2,7 +2,7 @@
   // 入手チェッカー：欲しいものを指定すると、足りない素材と行き先を出す。手持ちの数をメモできる。
   // 保存はこのブラウザの localStorage だけ（サーバーには送らない）。
   import { onMount } from 'svelte';
-  import { MATS, JOBS, SETS, SLOTS, GEAR, QUESTS, GEAR_ICONS, QUEST_ICONS, type Need } from '../../data/checker';
+  import { MATS, JOBS, SETS, SLOTS, GEAR, QUESTS, GEAR_ICONS, QUEST_ICONS, MY_JOBS, ROLE_LABEL, TOWER_RECOMMEND, type Need } from '../../data/checker';
 
   const KEY = 'crescent-isle-checker-v1';
   const BASE = '/crescent-isle';
@@ -15,6 +15,7 @@
   let wants: Want[] = [];
   let owned: Record<string, number> = {};
   let exch: Record<string, number> = {};   // 交換する素材ごとに、選んだ交換方法の番号
+  let myJob = '';                          // 自分のジョブ（空なら全部の装備を出す）
   let loaded = false;
 
   onMount(() => {
@@ -23,11 +24,11 @@
       // 以前の「全部位」の指定は、部位ごとの5つに分ける
       wants = (s.wants ?? []).flatMap((w: Want) => (w.kind === 'south' || w.kind === 'north') && w.slot === 'all'
         ? SLOTS.map(sl => ({ ...w, key: `${w.key}-${sl}`, slot: sl })) : [w]);
-      owned = s.owned ?? {}; exch = s.exch ?? {};
+      owned = s.owned ?? {}; exch = s.exch ?? {}; myJob = s.myJob ?? '';
     } catch { /* 壊れていたら空から */ }
     loaded = true;
   });
-  $: if (loaded) localStorage.setItem(KEY, JSON.stringify({ wants, owned, exch }));
+  $: if (loaded) localStorage.setItem(KEY, JSON.stringify({ wants, owned, exch, myJob }));
 
   // ─── 選ぶ（タブとマス目） ───
   const TABS: { id: Want['kind']; label: string }[] = [
@@ -55,6 +56,37 @@
     for (const sl of SLOTS) if (all === chosen.has(keyOf(kind, ref, sl))) toggle(kind, ref, sl);
   }
   const remove = (key: string) => (wants = wants.filter(w => w.key !== key));
+
+  // 自分のジョブ：装備はそのジョブのセットだけ、サポートジョブは塔でのおすすめに星
+  $: me = MY_JOBS.find(j => j.name === myJob);
+  $: shownSets = me ? SETS.filter(st => st.id === me.set) : SETS;
+  $: recommend = (() => {
+    const r: Record<string, string[]> = {};
+    if (!me) return r;
+    for (const t of TOWER_RECOMMEND) for (const n of (t.byRole ? t.byRole[me.role] : t.all) ?? []) (r[n] ??= []).push(t.short);
+    return r;
+  })();
+
+  // 装備の +値ボタン：押した段階を目標にする。同じ段階をもう一度押すと外す
+  // wants が変わったら作り直す（画面の選択状態を追従させるため）
+  $: gearWant = (kind: string, set: string, slot: string) =>
+    wants.find(w => w.kind === kind && w.ref === set && 'slot' in w && w.slot === slot) as Extract<Want, { slot: string }> | undefined;
+  function setTarget(kind: Want['kind'], set: string, slot: string, to: number) {
+    const cur = gearWant(kind, set, slot);
+    if (cur && cur.to === to) { wants = wants.filter(w => w !== cur); return; }
+    if (cur) { wants = wants.map(w => w === cur ? { ...cur, to, from: Math.min(cur.from, to - 1) } : w); return; }
+    const key = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    wants = [...wants, { key, kind, ref: set, slot, from: 0, to } as Want];
+  }
+  // 全部位の行：5部位まとめて同じ目標にする。すでに全部その目標なら外す
+  function setTargetAll(kind: Want['kind'], set: string, to: number) {
+    const all = SLOTS.every(sl => gearWant(kind, set, sl)?.to === to);
+    for (const sl of SLOTS) {
+      const cur = gearWant(kind, set, sl);
+      if (all) setTarget(kind, set, sl, to);
+      else if (!cur || cur.to !== to) setTarget(kind, set, sl, to);
+    }
+  }
   function setStage(key: string, field: 'from' | 'to', v: number) {
     wants = wants.map(w => {
       if (w.key !== key || !('from' in w)) return w;
@@ -126,7 +158,16 @@
 <div class="grid lg:grid-cols-2 gap-6 items-start">
   <!-- 欲しいもの -->
   <section class="section-card">
-    <h2 class="text-base font-semibold text-moon-light mb-4">欲しいもの</h2>
+    <h2 class="text-base font-semibold text-moon-light mb-2">自分のジョブ</h2>
+    <div class="my-jobs">
+      {#each MY_JOBS as j (j.name)}
+        <button class="my-job" class:on={myJob === j.name} aria-pressed={myJob === j.name} title={j.name} on:click={() => (myJob = myJob === j.name ? '' : j.name)}>
+          <img src={`${BASE}/icons/jobs/${String(j.icon).padStart(6, '0')}.png`} alt={j.name} />
+        </button>
+      {/each}
+    </div>
+
+    <h2 class="text-base font-semibold text-moon-light mt-6 mb-4">欲しいもの</h2>
     <div class="tabs" role="tablist">
       {#each TABS as t}
         <button role="tab" aria-selected={tab === t.id} class:active={tab === t.id} on:click={() => (tab = t.id)}>{t.label}</button>
@@ -139,27 +180,42 @@
           <button class="tile" class:on={chosen.has(keyOf('job', j.id))} aria-pressed={chosen.has(keyOf('job', j.id))} on:click={() => toggle('job', j.id)}>
             <img src={`${BASE}/icons/support-jobs/${j.id}.png`} alt="" class="tile-icon job" />
             <span class="tile-text"><span class="tile-name">{j.name}</span><span class="tile-sub">{jobCost(j)}</span></span>
+            {#if recommend[j.name]}
+              <span class="star" title={`${ROLE_LABEL[me.role]}のおすすめ：${recommend[j.name].join('・')}`}>★ {recommend[j.name].join('・')}</span>
+            {/if}
           </button>
         {/each}
       </div>
+      {#if me}
+        <p class="legend">★ は{ROLE_LABEL[me.role]}で塔攻略におすすめのサポートジョブ（力＝力の塔、魔＝魔の塔、極＝極魔の塔）</p>
+      {/if}
     {:else if tab === 'south' || tab === 'north'}
-      {#each SETS as set (set.id)}
+      {#each shownSets as set (set.id)}
         <div class="set-row">
-          <div class="set-head">
-            <span>{set.name}</span>
-            <button class="set-all" on:click={() => toggleSet(tab, set.id)}>
-              {SLOTS.every(sl => chosen.has(keyOf(tab, set.id, sl))) ? '全部位を外す' : '全部位を選ぶ'}
-            </button>
-          </div>
-          <div class="slot-grid">
-            {#each SLOTS as sl}
-              <button class="tile slot" class:on={chosen.has(keyOf(tab, set.id, sl))} aria-pressed={chosen.has(keyOf(tab, set.id, sl))}
-                title={`${set.name}・${sl}`} on:click={() => toggle(tab, set.id, sl)}>
-                <img src={gearIcon(tab, set.id, sl)} alt="" class="tile-icon" />
-                <span class="tile-name">{sl}</span>
-              </button>
-            {/each}
-          </div>
+          <div class="set-head">{set.name}</div>
+          <table class="gear-table">
+            <tbody>
+              <tr class="all-row">
+                <td class="slot-cell"><span class="slot-name">全部位</span></td>
+                <td class="stage-cell"><div class="stage-btns">
+                  {#each GEAR[tab].stages as st, i}{#if i > 0}
+                    <button class="stage-btn" class:on={SLOTS.every(sl => gearWant(tab, set.id, sl)?.to === i)} on:click={() => setTargetAll(tab, set.id, i)}>{st}</button>
+                  {/if}{/each}
+                </div></td>
+              </tr>
+              {#each SLOTS as sl}
+                <tr>
+                  <td class="slot-cell"><img src={gearIcon(tab, set.id, sl)} alt="" class="tile-icon" /><span class="slot-name">{sl}</span></td>
+                  <td class="stage-cell"><div class="stage-btns">
+                    {#each GEAR[tab].stages as st, i}{#if i > 0}
+                      <button class="stage-btn" class:on={gearWant(tab, set.id, sl)?.to === i} aria-pressed={gearWant(tab, set.id, sl)?.to === i}
+                        on:click={() => setTarget(tab, set.id, sl, i)}>{st}</button>
+                    {/if}{/each}
+                  </div></td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
         </div>
       {/each}
     {:else}
@@ -173,8 +229,15 @@
       </div>
     {/if}
 
-    {#if wants.length}
-      <h3 class="text-xs text-moon-dim mt-6 mb-1">選んだもの（{wants.length}）</h3>
+  </section>
+
+  <div class="right-col">
+  <!-- 選んだもの -->
+  <section class="section-card">
+    <h2 class="text-base font-semibold text-moon-light mb-2">選んだもの{#if wants.length}<span class="count">{wants.length}</span>{/if}</h2>
+    {#if !wants.length}
+      <p class="text-sm text-slate">まだ選んでいません。</p>
+    {:else}
       <ul class="want-list">
         {#each wants as w (w.key)}
           <li>
@@ -204,7 +267,7 @@
       足りないもの{#if result.length}<span class="count">{shortCount} 種類</span>{/if}
     </h2>
     {#if !result.length && !shards.length}
-      <p class="text-sm text-slate">左で欲しいものを追加してください。</p>
+      <p class="text-sm text-slate">欲しいものを選ぶと、ここに出ます。</p>
     {:else}
       <ul class="result-list">
         {#each shards as j}
@@ -245,6 +308,7 @@
       </ul>
     {/if}
   </section>
+  </div>
 </div>
 
 <!-- 手持ちのメモ -->
@@ -291,13 +355,30 @@
   .quest-icons { display: grid; grid-template-columns: repeat(3, 16px); flex-shrink: 0; }
   .quest-icons img { width: 16px; height: 16px; }
 
-  .set-row + .set-row { margin-top: 12px; }
-  .set-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 0.8rem; color: theme('colors.moon.dim'); margin-bottom: 4px; }
-  .set-all { font-size: 0.72rem; color: theme('colors.teal.DEFAULT'); }
-  .set-all:hover { color: theme('colors.teal.glow'); }
-  .slot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
-  .tile.slot { flex-direction: column; gap: 4px; padding: 4px; }
-  .tile.slot .tile-name { font-size: 0.72rem; }
+  .right-col { display: flex; flex-direction: column; gap: 24px; }
+  .my-jobs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .my-job { padding: 2px; border: 1px solid transparent; border-radius: 6px; }
+  .my-job img { width: 28px; height: 28px; display: block; }
+  .my-job:hover { background: theme('colors.night.200'); }
+  .my-job.on { border-color: theme('colors.teal.DEFAULT'); background: theme('colors.teal.DEFAULT / 15%'); }
+  .my-jobs:has(.on) .my-job:not(.on) img { opacity: 0.45; }
+
+  .tile { position: relative; }
+  .star { position: absolute; top: 4px; right: 4px; font-size: 0.62rem; color: theme('colors.gold.DEFAULT'); white-space: nowrap; }
+  .legend { margin-top: 12px; font-size: 0.72rem; color: theme('colors.slate.DEFAULT'); }
+
+  .set-row + .set-row { margin-top: 16px; }
+  .set-head { font-size: 0.8rem; color: theme('colors.moon.dim'); margin-bottom: 4px; }
+  .gear-table { width: 100%; border-collapse: collapse; }
+  .gear-table td { padding: 4px 0; border-bottom: 1px solid theme('colors.night.300 / 50%'); vertical-align: middle; }
+  .slot-cell { width: 1%; white-space: nowrap; padding-right: 12px !important; }
+  .slot-cell .tile-icon { width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .slot-name { font-size: 0.8rem; color: theme('colors.moon.DEFAULT'); vertical-align: middle; }
+  .all-row .slot-name { color: theme('colors.moon.dim'); }
+  .stage-btns { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .stage-btn { min-width: 56px; padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; border: 1px solid theme('colors.night.300'); color: theme('colors.slate.DEFAULT'); background: theme('colors.night.100'); }
+  .stage-btn:hover { background: theme('colors.night.200'); color: theme('colors.moon.DEFAULT'); }
+  .stage-btn.on { border-color: theme('colors.teal.DEFAULT'); background: theme('colors.teal.DEFAULT / 15%'); color: theme('colors.moon.light'); }
 
   .stage { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: theme('colors.slate.DEFAULT'); }
   .stage select { padding: 4px 4px; font-size: 0.75rem; }
