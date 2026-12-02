@@ -58,7 +58,7 @@ type KnowledgeSource = { name: string; note: string; tag: string };
 const knowledgeSources: KnowledgeSource[] = [
   { name: 'CE（クリティカルエンカウント）', note: '最も効率が高い。ナレッジ知見とサポートEXPを同時に稼げる', tag: 'high' },
   { name: 'FATE',                          note: 'ゴールド評価で最大量獲得。CE待ち時間の合間に周回',        tag: 'mid' },
-  { name: '攻略手帳',                       note: '初回クリア報酬のみ。新エリアに踏み込む前に確認する',      tag: 'mid' },
+  { name: '攻略手帳（ウィークリー）',         note: '毎週火曜 17:00 に更新。クレセントアイルの課題 8 つで知見とサポート経験値',  tag: 'mid' },
   { name: 'フィールドモンスター討伐',        note: 'チェーンボーナスで最大30連鎖まで増加',                   tag: 'low' },
   { name: 'メインクエスト進行',             note: 'ストーリー進行ボーナス',                                  tag: 'low' },
 ];
@@ -101,13 +101,25 @@ const supportSources: SupportSource[] = [
   { name: '吟遊詩人「あいのうた」',   amount: '+10%',                    note: 'ナレッジクリスタルで使うとサポートEXP増加バフ付与（30分）。CEやFATEには効果なし', tag: 'tip' },
 ];
 
+// ウィークリーの攻略手帳（ゲームデータ ContentsNote 76〜83。報酬：知見 75／150 を基準にナレッジレベルで増減、サポート経験値 700／1,400）
+const weeklyNotes = [
+  { name: 'モンスター討伐数1', cond: '自分と同じかそれ以上のナレッジレベルのモンスターを 30 体倒す', exp: 700 },
+  { name: 'モンスター討伐数2', cond: '同じく 60 体倒す', exp: 1400 },
+  { name: 'CE攻略回数1', cond: 'クリティカルエンカウントを 8 回攻略する', exp: 700 },
+  { name: 'CE攻略回数2', cond: 'クリティカルエンカウントを 15 回攻略する', exp: 1400 },
+  { name: 'F.A.T.E.攻略回数1', cond: 'F.A.T.E. を 10 回攻略する', exp: 700 },
+  { name: 'F.A.T.E.攻略回数2', cond: 'F.A.T.E. を 20 回攻略する', exp: 1400 },
+  { name: 'チェーン回数1', cond: '20 チェーンを達成する', exp: 700 },
+  { name: 'チェーン回数2', cond: '40 チェーンを達成する', exp: 1400 },
+];
+
 const tocItems = [
   { id: 'sec-knowledge-overview', label: 'ナレッジレベルとは' },
   { id: 'sec-knowledge-sources',  label: '知見の獲得方法' },
-  { id: 'sec-knowledge-table',    label: '必要知見テーブル' },
   { id: 'sec-support-overview',   label: 'サポートジョブのレベリング' },
   { id: 'sec-support-sources',    label: 'サポートEXP獲得方法' },
   { id: 'sec-support-table',      label: 'マスター必要EXP一覧' },
+  { id: 'sec-weekly',             label: 'ウィークリーの攻略手帳' },
   { id: 'sec-south-efficiency',   label: '南征編のレベル上げ' },
   { id: 'sec-north-efficiency',   label: '北征編のレベル上げ' },
   { id: 'sec-collect-jobs',       label: 'サポートジョブの集め方' },
@@ -162,7 +174,7 @@ const tocItems = [
                 <div class="text-teal text-xs mb-1.5">序盤の優先事項</div>
                 <ul class="text-slate text-xs space-y-1 leading-relaxed">
                   <li>・Lv.5 に達する前に島内エーテライトを全解放</li>
-                  <li>・攻略手帳のタスクを意識しながら周回</li>
+                  <li>・ウィークリーの攻略手帳の課題を意識しながら周回</li>
                   <li>・CE・FATE のポップを見逃さない</li>
                 </ul>
               </div>
@@ -206,20 +218,20 @@ const tocItems = [
               <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate/50"></span>低効率</span>
             </div>
           </div>
-        </section>
 
-        <!-- ━━━ 必要知見テーブル ━━━ -->
-        <section id="sec-knowledge-table" class="mb-12">
-          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
-            必要知見テーブル（Lv.1 → 40）
-          </h2>
-
-          <div class="section-card">
+          <p class="mt-4 text-sm">
+            <button type="button" class="text-teal hover:text-teal-glow underline underline-offset-4" data-open-dialog="knowledge-dialog">必要知見テーブル（Lv.1 → 40）を見る</button>
+          </p>
+          <dialog id="knowledge-dialog" class="lv-dialog" aria-labelledby="knowledge-dialog-title">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <h2 id="knowledge-dialog-title" class="text-base font-semibold text-moon-light">必要知見テーブル（Lv.1 → 40）</h2>
+              <button type="button" class="text-sm text-slate hover:text-moon" data-close-dialog>閉じる</button>
+            </div>
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Lv</th>
-                  <th>次Lvまで必要知見</th>
+                  <th class="whitespace-nowrap">次Lvまで必要知見</th>
                   <th>累計知見</th>
                   <th>備考</th>
                 </tr>
@@ -246,7 +258,7 @@ const tocItems = [
                 ))}
               </tbody>
             </table>
-          </div>
+          </dialog>
         </section>
 
         <!-- ━━━ サポートジョブのレベリング ━━━ -->
@@ -355,6 +367,31 @@ const tocItems = [
                       }
                     </td>
                     <td class="text-slate text-xs">{j.acquire}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ━━━ ウィークリーの攻略手帳 ━━━ -->
+        <section id="sec-weekly" class="mb-12">
+          <h2 class="text-lg font-semibold text-moon-light mb-4 border-b border-night-300/60 pb-2">
+            ウィークリーの攻略手帳
+          </h2>
+          <div class="section-card">
+            <p class="text-slate text-sm leading-relaxed mb-4">
+              攻略手帳（探索型コンテンツ）に、クレセントアイルの課題が 8 つあります。毎週火曜 17:00 に更新されます。
+              どの課題も知見とサポート経験値がもらえ、知見は自分のナレッジレベルに応じて増えます。
+            </p>
+            <table class="data-table">
+              <thead><tr><th>課題</th><th>条件</th><th class="text-right whitespace-nowrap">サポート経験値</th></tr></thead>
+              <tbody>
+                {weeklyNotes.map(w => (
+                  <tr>
+                    <td class="text-moon whitespace-nowrap">{w.name}</td>
+                    <td class="text-slate text-xs">{w.cond}</td>
+                    <td class="font-mono text-right text-teal">{w.exp.toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -493,10 +530,10 @@ const tocItems = [
             <div class="section-card flex items-start gap-3">
               <span class="material-icons text-teal flex-shrink-0" style="font-size:1.25rem;margin-top:0.125rem">menu_book</span>
               <div>
-                <div class="text-moon font-medium text-sm mb-1">攻略手帳を消化する</div>
+                <div class="text-moon font-medium text-sm mb-1">ウィークリーの攻略手帳を消化する</div>
                 <p class="text-slate text-xs leading-relaxed">
-                  攻略手帳は初回クリアのみ知見ボーナスが入ります。
-                  新エリアに踏み込む際は手帳を開いてタスクを確認し、取りこぼしのないように進めましょう。
+                  攻略手帳のクレセントアイルの課題は毎週やり直せます。CE・FATE・モンスター討伐を回っていれば自然に進むので、
+                  週の初めに手帳を開いて残りを確かめておきましょう（<a href="#sec-weekly">課題の一覧</a>）。
                 </p>
               </div>
             </div>
@@ -536,4 +573,22 @@ const tocItems = [
       </aside>
     </div><!-- /flex -->
   </div>
+  <script>
+    // 「必要知見テーブルを見る」でダイアログを開く。閉じるボタンと外側のクリックで閉じる
+    document.querySelectorAll<HTMLElement>('[data-open-dialog]').forEach(btn => {
+      const dlg = document.getElementById(btn.dataset.openDialog!) as HTMLDialogElement | null;
+      if (!dlg) return;
+      btn.addEventListener('click', () => dlg.showModal());
+      dlg.querySelector('[data-close-dialog]')?.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    });
+  </script>
+  <style>
+    .lv-dialog {
+      width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 20px 24px;
+      background: theme('colors.night.50'); color: theme('colors.moon.DEFAULT');
+      border: 1px solid theme('colors.night.300'); border-radius: 12px;
+    }
+    .lv-dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  </style>
 </BaseLayout>

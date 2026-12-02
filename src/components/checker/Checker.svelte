@@ -56,6 +56,7 @@
     for (const sl of SLOTS) if (all === chosen.has(keyOf(kind, ref, sl))) toggle(kind, ref, sl);
   }
   const remove = (key: string) => (wants = wants.filter(w => w.key !== key));
+  const short = (st: string) => (st === '未強化' ? '0' : st);  // 装備のボタンは「0 +1 +2 +3」と短く
 
   // 自分のジョブ：装備はそのジョブのセットだけ、サポートジョブは塔でのおすすめに星
   $: me = MY_JOBS.find(j => j.name === myJob);
@@ -193,29 +194,23 @@
       {#each shownSets as set (set.id)}
         <div class="set-row">
           <div class="set-head">{set.name}</div>
-          <table class="gear-table">
-            <tbody>
-              <tr class="all-row">
-                <td class="slot-cell"><span class="slot-name">全部位</span></td>
-                <td class="stage-cell"><div class="stage-btns">
-                  {#each GEAR[tab].stages as st, i}{#if i > 0}
-                    <button class="stage-btn" class:on={SLOTS.every(sl => gearWant(tab, set.id, sl)?.to === i)} on:click={() => setTargetAll(tab, set.id, i)}>{st}</button>
-                  {/if}{/each}
-                </div></td>
-              </tr>
-              {#each SLOTS as sl}
-                <tr>
-                  <td class="slot-cell"><img src={gearIcon(tab, set.id, sl)} alt="" class="tile-icon" /><span class="slot-name">{sl}</span></td>
-                  <td class="stage-cell"><div class="stage-btns">
-                    {#each GEAR[tab].stages as st, i}{#if i > 0}
-                      <button class="stage-btn" class:on={gearWant(tab, set.id, sl)?.to === i} aria-pressed={gearWant(tab, set.id, sl)?.to === i}
-                        on:click={() => setTarget(tab, set.id, sl, i)}>{st}</button>
-                    {/if}{/each}
-                  </div></td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
+          <div class="gear-grid">
+            <div class="gear-col">
+              <span class="gear-top all">全部位</span>
+              {#each GEAR[tab].stages as st, i}{#if i > 0}
+                <button class="stage-btn" class:on={SLOTS.every(sl => gearWant(tab, set.id, sl)?.to === i)} title={`全部位を${st}に`} on:click={() => setTargetAll(tab, set.id, i)}>{short(st)}</button>
+              {/if}{/each}
+            </div>
+            {#each SLOTS as sl}
+              <div class="gear-col">
+                <img src={gearIcon(tab, set.id, sl)} alt={sl} title={`${set.name}・${sl}`} class="gear-top" />
+                {#each GEAR[tab].stages as st, i}{#if i > 0}
+                  <button class="stage-btn" class:on={gearWant(tab, set.id, sl)?.to === i} aria-pressed={gearWant(tab, set.id, sl)?.to === i}
+                    title={`${sl}を${st}に`} on:click={() => setTarget(tab, set.id, sl, i)}>{short(st)}</button>
+                {/if}{/each}
+              </div>
+            {/each}
+          </div>
         </div>
       {/each}
     {:else}
@@ -370,14 +365,11 @@
 
   .set-row + .set-row { margin-top: 16px; }
   .set-head { font-size: 0.8rem; color: theme('colors.moon.dim'); margin-bottom: 4px; }
-  .gear-table { width: 100%; border-collapse: collapse; }
-  .gear-table td { padding: 4px 0; border-bottom: 1px solid theme('colors.night.300 / 50%'); vertical-align: middle; }
-  .slot-cell { width: 1%; white-space: nowrap; padding-right: 12px !important; }
-  .slot-cell .tile-icon { width: 28px; height: 28px; display: inline-block; vertical-align: middle; margin-right: 8px; }
-  .slot-name { font-size: 0.8rem; color: theme('colors.moon.DEFAULT'); vertical-align: middle; }
-  .all-row .slot-name { color: theme('colors.moon.dim'); }
-  .stage-btns { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-  .stage-btn { min-width: 56px; padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; border: 1px solid theme('colors.night.300'); color: theme('colors.slate.DEFAULT'); background: theme('colors.night.100'); }
+  .gear-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .gear-col { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  .gear-top { width: 36px; height: 36px; margin: 0 auto; border-radius: 4px; object-fit: contain; }
+  .gear-top.all { display: flex; align-items: center; justify-content: center; width: auto; font-size: 0.68rem; color: theme('colors.moon.dim'); }
+  .stage-btn { padding: 4px 0; font-size: 0.75rem; border-radius: 6px; border: 1px solid theme('colors.night.300'); color: theme('colors.slate.DEFAULT'); background: theme('colors.night.100'); }
   .stage-btn:hover { background: theme('colors.night.200'); color: theme('colors.moon.DEFAULT'); }
   .stage-btn.on { border-color: theme('colors.teal.DEFAULT'); background: theme('colors.teal.DEFAULT / 15%'); color: theme('colors.moon.light'); }
 
