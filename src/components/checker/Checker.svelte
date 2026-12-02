@@ -181,13 +181,13 @@
             <img src={`${BASE}/icons/support-jobs/${j.id}.png`} alt="" class="tile-icon job" />
             <span class="tile-text"><span class="tile-name">{j.name}</span><span class="tile-sub">{jobCost(j)}</span></span>
             {#if recommend[j.name]}
-              <span class="star" title={`${ROLE_LABEL[me.role]}のおすすめ：${recommend[j.name].join('・')}`}>★ {recommend[j.name].join('・')}</span>
+              <span class="star" title={`${ROLE_LABEL[me.role]}のおすすめ：${recommend[j.name].join('・')}`}><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>{recommend[j.name].join('・')}</span>
             {/if}
           </button>
         {/each}
       </div>
       {#if me}
-        <p class="legend">★ は{ROLE_LABEL[me.role]}で塔攻略におすすめのサポートジョブ（力＝力の塔、魔＝魔の塔、極＝極魔の塔）</p>
+        <p class="legend"><svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>は{ROLE_LABEL[me.role]}で塔攻略におすすめのサポートジョブ（力＝力の塔、魔＝魔の塔、極＝極魔の塔）</p>
       {/if}
     {:else if tab === 'south' || tab === 'north'}
       {#each shownSets as set (set.id)}
@@ -365,6 +365,7 @@
 
   .tile { position: relative; }
   .star { position: absolute; top: 4px; right: 4px; font-size: 0.62rem; color: theme('colors.gold.DEFAULT'); white-space: nowrap; }
+  .star-icon { display: inline-block; width: 10px; height: 10px; fill: theme('colors.gold.DEFAULT'); vertical-align: -1px; margin-right: 2px; }
   .legend { margin-top: 12px; font-size: 0.72rem; color: theme('colors.slate.DEFAULT'); }
 
   .set-row + .set-row { margin-top: 16px; }
