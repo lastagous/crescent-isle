@@ -240,11 +240,11 @@
   select, input {
     background: theme('colors.night.100'); color: theme('colors.moon.DEFAULT');
     border: 1px solid theme('colors.night.300'); border-radius: 6px;
-    padding: 6px 8px; font-size: 0.85rem;
+    padding: 8px 8px; font-size: 0.85rem;
   }
   select:focus, input:focus { outline: none; border-color: theme('colors.teal.DEFAULT'); }
   .add-btn {
-    align-self: flex-start; padding: 6px 20px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
+    align-self: flex-start; padding: 8px 20px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
     background: theme('colors.teal.DEFAULT'); color: theme('colors.night.DEFAULT');
   }
   .add-btn:hover { background: theme('colors.teal.glow'); }
@@ -256,7 +256,7 @@
   .remove:hover { color: theme('colors.red.300'); background: theme('colors.night.300 / 50%'); }
 
   .count { margin-left: 8px; font-size: 0.75rem; font-weight: 400; color: theme('colors.slate.DEFAULT'); }
-  .result-list > li { padding: 10px 0; border-bottom: 1px solid theme('colors.night.300 / 50%'); }
+  .result-list > li { padding: 12px 0; border-bottom: 1px solid theme('colors.night.300 / 50%'); }
   .result-list > li:first-child { padding-top: 0; }
   .res-head { display: flex; align-items: center; gap: 8px; }
   .mat-icon { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
@@ -266,7 +266,7 @@
   .short .res-num strong { color: theme('colors.gold.DEFAULT'); }
   .res-sub { display: block; font-size: 0.7rem; }
   .exch { margin: 8px 0 0 28px; max-width: 240px; }
-  .where, .where-list { margin: 6px 0 0 28px; font-size: 0.75rem; color: theme('colors.slate.DEFAULT'); line-height: 1.7; }
+  .where, .where-list { margin: 4px 0 0 28px; font-size: 0.75rem; color: theme('colors.slate.DEFAULT'); line-height: 1.7; }
   .where-list li { list-style: disc; margin-left: 1em; padding: 0; border: 0; }
 
   .owned-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 16px; }
