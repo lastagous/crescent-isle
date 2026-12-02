@@ -20,55 +20,73 @@
   onMount(() => {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-      wants = s.wants ?? []; owned = s.owned ?? {}; exch = s.exch ?? {};
+      // 以前の「全部位」の指定は、部位ごとの5つに分ける
+      wants = (s.wants ?? []).flatMap((w: Want) => (w.kind === 'south' || w.kind === 'north') && w.slot === 'all'
+        ? SLOTS.map(sl => ({ ...w, key: `${w.key}-${sl}`, slot: sl })) : [w]);
+      owned = s.owned ?? {}; exch = s.exch ?? {};
     } catch { /* 壊れていたら空から */ }
     loaded = true;
   });
   $: if (loaded) localStorage.setItem(KEY, JSON.stringify({ wants, owned, exch }));
 
-  // ─── 追加フォーム ───
-  let kind: Want['kind'] = 'job';
-  let ref = JOBS[0].id;
-  let slot = 'all';
-  let from = 0;
-  let to = 1;
-  $: options = kind === 'job' ? JOBS.map(j => ({ id: j.id, name: j.name }))
-    : kind === 'quest' ? QUESTS.map(q => ({ id: q.id, name: q.name }))
-    : SETS;
-  $: if (!options.some(o => o.id === ref)) ref = options[0].id;
-  $: stages = kind === 'south' || kind === 'north' ? GEAR[kind].stages : [];
-  $: if (stages.length && to > stages.length - 1) to = stages.length - 1;
-  $: if (to <= from) to = Math.min(from + 1, Math.max(stages.length - 1, 1));
+  // ─── 選ぶ（タブとマス目） ───
+  const TABS: { id: Want['kind']; label: string }[] = [
+    { id: 'job', label: 'サポートジョブ' },
+    { id: 'south', label: '装備（南征編）' },
+    { id: 'north', label: '装備（北征編）' },
+    { id: 'quest', label: 'ファントムウェポン' },
+  ];
+  let tab: Want['kind'] = 'job';
 
-  function add() {
-    const key = `${Date.now()}`;
-    const w: Want = kind === 'south' || kind === 'north' ? { key, kind, ref, slot, from, to } : { key, kind, ref } as Want;
-    wants = [...wants, w];
+  const keyOf = (kind: string, ref: string, slot = '') => `${kind}:${ref}:${slot}`;
+  $: chosen = new Set(wants.map(w => keyOf(w.kind, w.ref, 'slot' in w ? w.slot : '')));
+
+  function toggle(kind: Want['kind'], ref: string, slot = '') {
+    const k = keyOf(kind, ref, slot);
+    if (chosen.has(k)) { wants = wants.filter(w => keyOf(w.kind, w.ref, 'slot' in w ? w.slot : '') !== k); return; }
+    const key = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    wants = [...wants, kind === 'south' || kind === 'north'
+      ? { key, kind, ref, slot, from: 0, to: GEAR[kind].stages.length - 1 }
+      : { key, kind, ref } as Want];
+  }
+  // セットの5部位をまとめて選ぶ／外す
+  function toggleSet(kind: Want['kind'], ref: string) {
+    const all = SLOTS.every(sl => chosen.has(keyOf(kind, ref, sl)));
+    for (const sl of SLOTS) if (all === chosen.has(keyOf(kind, ref, sl))) toggle(kind, ref, sl);
   }
   const remove = (key: string) => (wants = wants.filter(w => w.key !== key));
+  function setStage(key: string, field: 'from' | 'to', v: number) {
+    wants = wants.map(w => {
+      if (w.key !== key || !('from' in w)) return w;
+      const n = { ...w, [field]: v };
+      if (n.to <= n.from) field === 'from' ? (n.to = n.from + 1) : (n.from = n.to - 1);
+      return n;
+    });
+  }
+
+  const jobCost = (j: typeof JOBS[number]) => j.ce ? 'CE でソウルシャード'
+    : j.need.map(n => `${{ silver: '銀貨', gold: '金貨', whitesilver: '白銀貨', platinum: '白金貨' }[n.id] ?? n.id} ${n.n.toLocaleString('ja-JP')}`).join('');
+  const gearIcon = (kind: string, set: string, slot: string) =>
+    `${BASE}/icons/gear/${String(GEAR_ICONS[kind as 'south' | 'north'][set][slot]).padStart(6, '0')}.png`;
 
   function label(w: Want) {
-    if (w.kind === 'job') return `サポートジョブ：${JOBS.find(j => j.id === w.ref)?.name}`;
-    if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.name ?? '';
-    const g = GEAR[w.kind];
-    const set = SETS.find(s => s.id === w.ref)?.name;
-    return `${g.label.replace(/（.*）/, '')} ${set}・${w.slot === 'all' ? '全部位' : w.slot}　${g.stages[w.from]} → ${g.stages[w.to]}`;
+    if (w.kind === 'job') return JOBS.find(j => j.id === w.ref)?.name ?? '';
+    if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.name.replace('ファントムウェポン：', '') ?? '';
+    return `${w.kind === 'south' ? 'クレセントノート' : 'ファントムヴィジョン'} ${SETS.find(s => s.id === w.ref)?.name}・${w.slot}`;
   }
   // 欲しいものの一覧に出すアイコン。装備の全部位は胴、クエストは集める素材を並べる
   function wantIcons(w: Want): string[] {
     if (w.kind === 'job') return [`${BASE}/icons/support-jobs/${w.ref}.png`];
     if (w.kind === 'quest') return QUEST_ICONS[w.ref] ?? [];
-    const id = GEAR_ICONS[w.kind][w.ref]?.[w.slot === 'all' ? '胴' : w.slot];
-    return id ? [`${BASE}/icons/gear/${String(id).padStart(6, '0')}.png`] : [];
+    return [gearIcon(w.kind, w.ref, w.slot)];
   }
 
   // ─── 必要数の計算 ───
   function needsOf(w: Want): Need[] {
     if (w.kind === 'job') return JOBS.find(j => j.id === w.ref)?.need ?? [];
     if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.need ?? [];
-    const pieces = w.slot === 'all' ? SLOTS.length : 1;
     const out: Need[] = [];
-    for (let s = w.from; s < w.to; s++) for (const n of GEAR[w.kind].step[s]) out.push({ id: n.id, n: n.n * pieces });
+    for (let s = w.from; s < w.to; s++) for (const n of GEAR[w.kind].step[s]) out.push({ id: n.id, n: n.n });
     return out;
   }
 
@@ -109,55 +127,71 @@
   <!-- 欲しいもの -->
   <section class="section-card">
     <h2 class="text-base font-semibold text-moon-light mb-4">欲しいもの</h2>
-    <div class="form">
-      <label>
-        <span>種類</span>
-        <select bind:value={kind}>
-          <option value="job">サポートジョブ</option>
-          <option value="south">{GEAR.south.label}</option>
-          <option value="north">{GEAR.north.label}</option>
-          <option value="quest">ファントムウェポン</option>
-        </select>
-      </label>
-      <label>
-        <span>{kind === 'south' || kind === 'north' ? '装備の種類' : '名前'}</span>
-        <select bind:value={ref}>
-          {#each options as o (o.id)}<option value={o.id}>{o.name}</option>{/each}
-        </select>
-      </label>
-      {#if kind === 'south' || kind === 'north'}
-        <label>
-          <span>部位</span>
-          <select bind:value={slot}>
-            <option value="all">全部位（5つ）</option>
-            {#each SLOTS as s}<option value={s}>{s}</option>{/each}
-          </select>
-        </label>
-        <div class="stage-row">
-          <label>
-            <span>今</span>
-            <select bind:value={from}>
-              {#each stages.slice(0, -1) as st, i}<option value={i}>{st}</option>{/each}
-            </select>
-          </label>
-          <label>
-            <span>目標</span>
-            <select bind:value={to}>
-              {#each stages as st, i}{#if i > from}<option value={i}>{st}</option>{/if}{/each}
-            </select>
-          </label>
-        </div>
-      {/if}
-      <button class="add-btn" on:click={add}>追加</button>
+    <div class="tabs" role="tablist">
+      {#each TABS as t}
+        <button role="tab" aria-selected={tab === t.id} class:active={tab === t.id} on:click={() => (tab = t.id)}>{t.label}</button>
+      {/each}
     </div>
 
+    {#if tab === 'job'}
+      <div class="tile-grid">
+        {#each JOBS as j (j.id)}
+          <button class="tile" class:on={chosen.has(keyOf('job', j.id))} aria-pressed={chosen.has(keyOf('job', j.id))} on:click={() => toggle('job', j.id)}>
+            <img src={`${BASE}/icons/support-jobs/${j.id}.png`} alt="" class="tile-icon job" />
+            <span class="tile-text"><span class="tile-name">{j.name}</span><span class="tile-sub">{jobCost(j)}</span></span>
+          </button>
+        {/each}
+      </div>
+    {:else if tab === 'south' || tab === 'north'}
+      {#each SETS as set (set.id)}
+        <div class="set-row">
+          <div class="set-head">
+            <span>{set.name}</span>
+            <button class="set-all" on:click={() => toggleSet(tab, set.id)}>
+              {SLOTS.every(sl => chosen.has(keyOf(tab, set.id, sl))) ? '全部位を外す' : '全部位を選ぶ'}
+            </button>
+          </div>
+          <div class="slot-grid">
+            {#each SLOTS as sl}
+              <button class="tile slot" class:on={chosen.has(keyOf(tab, set.id, sl))} aria-pressed={chosen.has(keyOf(tab, set.id, sl))}
+                title={`${set.name}・${sl}`} on:click={() => toggle(tab, set.id, sl)}>
+                <img src={gearIcon(tab, set.id, sl)} alt="" class="tile-icon" />
+                <span class="tile-name">{sl}</span>
+              </button>
+            {/each}
+          </div>
+        </div>
+      {/each}
+    {:else}
+      <div class="tile-grid">
+        {#each QUESTS as q (q.id)}
+          <button class="tile" class:on={chosen.has(keyOf('quest', q.id))} aria-pressed={chosen.has(keyOf('quest', q.id))} on:click={() => toggle('quest', q.id)}>
+            <span class="quest-icons">{#each QUEST_ICONS[q.id] as src}<img {src} alt="" />{/each}</span>
+            <span class="tile-text"><span class="tile-name">{q.name.replace('ファントムウェポン：', '')}</span></span>
+          </button>
+        {/each}
+      </div>
+    {/if}
+
     {#if wants.length}
+      <h3 class="text-xs text-moon-dim mt-6 mb-1">選んだもの（{wants.length}）</h3>
       <ul class="want-list">
         {#each wants as w (w.key)}
           <li>
             <span class="want-icons" class:many={wantIcons(w).length > 1}>{#each wantIcons(w) as src}<img {src} alt="" class="want-icon" class:job={w.kind === 'job'} />{/each}</span>
             <span class="flex-1">{label(w)}</span>
-            <button class="remove" on:click={() => remove(w.key)} aria-label="削除">削除</button>
+            {#if w.kind === 'south' || w.kind === 'north'}
+              <span class="stage">
+                <select value={w.from} aria-label="今の段階" on:change={e => setStage(w.key, 'from', Number(e.currentTarget.value))}>
+                  {#each GEAR[w.kind].stages.slice(0, -1) as st, i}<option value={i}>{st}</option>{/each}
+                </select>
+                →
+                <select value={w.to} aria-label="目標の段階" on:change={e => setStage(w.key, 'to', Number(e.currentTarget.value))}>
+                  {#each GEAR[w.kind].stages as st, i}{#if i > 0}<option value={i}>{st}</option>{/if}{/each}
+                </select>
+              </span>
+            {/if}
+            <button class="remove" on:click={() => remove(w.key)}>削除</button>
           </li>
         {/each}
       </ul>
@@ -236,23 +270,47 @@
 </section>
 
 <style>
-  .form { display: flex; flex-direction: column; gap: 12px; }
-  .form label, .exch { display: flex; flex-direction: column; gap: 4px; }
-  .form label span, .exch span { font-size: 0.72rem; color: theme('colors.moon.dim'); }
-  .stage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid theme('colors.night.300'); margin-bottom: 16px; }
+  .tabs button { padding: 8px 12px; font-size: 0.8rem; color: theme('colors.slate.DEFAULT'); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button:hover { color: theme('colors.moon.DEFAULT'); }
+  .tabs button.active { color: theme('colors.moon.light'); border-bottom-color: theme('colors.teal.DEFAULT'); }
+
+  .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+  .tile {
+    display: flex; align-items: center; gap: 8px; padding: 8px; text-align: left;
+    border: 1px solid theme('colors.night.300'); border-radius: 8px; background: theme('colors.night.100');
+  }
+  .tile:hover { background: theme('colors.night.200'); }
+  .tile.on { border-color: theme('colors.teal.DEFAULT'); background: theme('colors.teal.DEFAULT / 10%'); }
+  .tile-icon { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; border-radius: 4px; }
+  .tile-icon.job { width: auto; image-rendering: pixelated; }
+  .tile-text { display: flex; flex-direction: column; min-width: 0; }
+  .tile-name { font-size: 0.82rem; color: theme('colors.moon.DEFAULT'); line-height: 1.4; }
+  .tile.on .tile-name { color: theme('colors.moon.light'); }
+  .tile-sub { font-size: 0.68rem; color: theme('colors.slate.DEFAULT'); }
+  .quest-icons { display: grid; grid-template-columns: repeat(3, 16px); flex-shrink: 0; }
+  .quest-icons img { width: 16px; height: 16px; }
+
+  .set-row + .set-row { margin-top: 12px; }
+  .set-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 0.8rem; color: theme('colors.moon.dim'); margin-bottom: 4px; }
+  .set-all { font-size: 0.72rem; color: theme('colors.teal.DEFAULT'); }
+  .set-all:hover { color: theme('colors.teal.glow'); }
+  .slot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .tile.slot { flex-direction: column; gap: 4px; padding: 4px; }
+  .tile.slot .tile-name { font-size: 0.72rem; }
+
+  .stage { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: theme('colors.slate.DEFAULT'); }
+  .stage select { padding: 4px 4px; font-size: 0.75rem; }
+  .exch { display: flex; flex-direction: column; gap: 4px; }
+  .exch span { font-size: 0.72rem; color: theme('colors.moon.dim'); }
   select, input {
     background: theme('colors.night.100'); color: theme('colors.moon.DEFAULT');
     border: 1px solid theme('colors.night.300'); border-radius: 6px;
     padding: 8px 8px; font-size: 0.85rem;
   }
   select:focus, input:focus { outline: none; border-color: theme('colors.teal.DEFAULT'); }
-  .add-btn {
-    align-self: flex-start; padding: 8px 20px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
-    background: theme('colors.teal.DEFAULT'); color: theme('colors.night.DEFAULT');
-  }
-  .add-btn:hover { background: theme('colors.teal.glow'); }
 
-  .want-list { margin-top: 20px; border-top: 1px solid theme('colors.night.300'); }
+  .want-list { border-top: 1px solid theme('colors.night.300'); }
   .want-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid theme('colors.night.300 / 50%'); font-size: 0.85rem; color: theme('colors.moon.DEFAULT'); }
   .want-icons { display: flex; flex-shrink: 0; gap: 2px; }
   .want-icon { width: 28px; height: 28px; object-fit: contain; border-radius: 4px; }
