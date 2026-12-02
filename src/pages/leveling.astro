@@ -103,14 +103,14 @@ const supportSources: SupportSource[] = [
 
 // ウィークリーの攻略手帳（ゲームデータ ContentsNote 76〜83。報酬：知見 75／150 を基準にナレッジレベルで増減、サポート経験値 700／1,400）
 const weeklyNotes = [
-  { name: 'モンスター討伐数1', cond: '自分と同じかそれ以上のナレッジレベルのモンスターを 30 体倒す', exp: 700 },
-  { name: 'モンスター討伐数2', cond: '同じく 60 体倒す', exp: 1400 },
-  { name: 'CE攻略回数1', cond: 'クリティカルエンカウントを 8 回攻略する', exp: 700 },
-  { name: 'CE攻略回数2', cond: 'クリティカルエンカウントを 15 回攻略する', exp: 1400 },
-  { name: 'F.A.T.E.攻略回数1', cond: 'F.A.T.E. を 10 回攻略する', exp: 700 },
-  { name: 'F.A.T.E.攻略回数2', cond: 'F.A.T.E. を 20 回攻略する', exp: 1400 },
-  { name: 'チェーン回数1', cond: '20 チェーンを達成する', exp: 700 },
-  { name: 'チェーン回数2', cond: '40 チェーンを達成する', exp: 1400 },
+  { name: 'モンスター討伐数1', cond: '自分と同じかそれ以上のナレッジレベルのモンスターを 30 体倒す', knowledge: '×1', exp: 700 },
+  { name: 'モンスター討伐数2', cond: '同じく 60 体倒す', knowledge: '×2', exp: 1400 },
+  { name: 'CE攻略回数1', cond: 'クリティカルエンカウントを 8 回攻略する', knowledge: '×1', exp: 700 },
+  { name: 'CE攻略回数2', cond: 'クリティカルエンカウントを 15 回攻略する', knowledge: '×2', exp: 1400 },
+  { name: 'F.A.T.E.攻略回数1', cond: 'F.A.T.E. を 10 回攻略する', knowledge: '×1', exp: 700 },
+  { name: 'F.A.T.E.攻略回数2', cond: 'F.A.T.E. を 20 回攻略する', knowledge: '×2', exp: 1400 },
+  { name: 'チェーン回数1', cond: '20 チェーンを達成する', knowledge: '×1', exp: 700 },
+  { name: 'チェーン回数2', cond: '40 チェーンを達成する', knowledge: '×2', exp: 1400 },
 ];
 
 const tocItems = [
@@ -382,15 +382,16 @@ const tocItems = [
           <div class="section-card">
             <p class="text-slate text-sm leading-relaxed mb-4">
               攻略手帳（探索型コンテンツ）に、クレセントアイルの課題が 8 つあります。毎週火曜 17:00 に更新されます。
-              どの課題も知見とサポート経験値がもらえ、知見は自分のナレッジレベルに応じて増えます。
+              どの課題も<img src={itemIconUrl(65117)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />知見と<img src={itemIconUrl(65120)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />サポート経験値がもらえます。知見は自分のナレッジレベルに応じて増え、回数の多い方（2）は少ない方（1）の 2 倍です。
             </p>
             <table class="data-table">
-              <thead><tr><th>課題</th><th>条件</th><th class="text-right whitespace-nowrap">サポート経験値</th></tr></thead>
+              <thead><tr><th>課題</th><th>条件</th><th class="whitespace-nowrap"><img src={itemIconUrl(65117)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />知見</th><th class="text-right whitespace-nowrap"><img src={itemIconUrl(65120)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />サポート経験値</th></tr></thead>
               <tbody>
                 {weeklyNotes.map(w => (
                   <tr>
                     <td class="text-moon whitespace-nowrap">{w.name}</td>
                     <td class="text-slate text-xs">{w.cond}</td>
+                    <td class="text-slate text-xs whitespace-nowrap">{w.knowledge}</td>
                     <td class="font-mono text-right text-teal">{w.exp.toLocaleString()}</td>
                   </tr>
                 ))}
@@ -417,7 +418,7 @@ const tocItems = [
           <div class="section-card">
             <h3 class="text-moon-light mb-2">稼ぎ方</h3>
             <table class="data-table">
-              <thead><tr><th class="whitespace-nowrap">獲得元</th><th class="text-right whitespace-nowrap">サポート経験値</th><th>備考</th></tr></thead>
+              <thead><tr><th class="whitespace-nowrap">獲得元</th><th class="text-right whitespace-nowrap"><img src={itemIconUrl(65120)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />サポート経験値</th><th>備考</th></tr></thead>
               <tbody>
                 <tr><td class="text-moon whitespace-nowrap">CE（1回）</td><td class="font-mono text-right text-teal">480</td><td class="text-xs text-slate">知見・サポート経験値・銀貨がまとめて入る。出ていれば最優先</td></tr>
                 <tr><td class="text-moon whitespace-nowrap">FATE（金評価）</td><td class="font-mono text-right text-teal">80</td><td class="text-xs text-slate">CE の待ち時間に回る</td></tr>
@@ -443,7 +444,7 @@ const tocItems = [
               北部の CE と FATE を行き来し、空いた時間にモンスターをチェーンで狩ります。
             </p>
             <table class="data-table">
-              <thead><tr><th>サポート経験値の獲得元</th><th class="text-right">南征編</th><th class="text-right">北征編</th></tr></thead>
+              <thead><tr><th><img src={itemIconUrl(65120)} alt="" class="inline align-middle w-4 h-4 rounded mr-0.5" style="image-rendering:pixelated" />サポート経験値の獲得元</th><th class="text-right">南征編</th><th class="text-right">北征編</th></tr></thead>
               <tbody>
                 <tr><td class="text-moon whitespace-nowrap">CE（1回）</td><td class="font-mono text-right text-slate">480</td><td class="font-mono text-right text-teal">720</td></tr>
                 <tr><td class="text-moon whitespace-nowrap">FATE（金評価）</td><td class="font-mono text-right text-slate">80</td><td class="font-mono text-right text-teal">270</td></tr>
