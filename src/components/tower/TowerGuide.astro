@@ -284,7 +284,7 @@ const rich = (text: string) => withJobs(text).replace(/\(\(([^)]+)\)\)/g, (_, na
   .dmg-scroll { max-height: 32rem; overflow: auto; border: 1px solid theme('colors.white / 7%'); border-radius: 0.5rem; }
   .dmg-scroll thead th { position: sticky; top: 0; z-index: 1; background: theme('colors.night.100'); }
   /* 日本語名が分からない技・バフは英語名を斜体で書く */
-  :global(.en-name) { font-style: italic; }
+  :global(.en-name) { font-style: italic; }  /* check-ui-ignore 英語名だけに使う（本人の指定） */
   :global(.status-icon) { display: inline-block; height: 1.25rem; width: auto; margin: 0 0.1rem; vertical-align: middle; }
   :global(.status-ref) { white-space: nowrap; }
   :global(.sj-ref) { color: theme('colors.moon.light'); }
