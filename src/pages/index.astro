@@ -1,4 +1,82 @@
 ---
-// ルートアクセス時に /crescent-isle/support-jobs/ へリダイレクト
-return Astro.redirect('/crescent-isle/support-jobs/');
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// トップページ：各ページへの入口。検索で「クレセントアイル 攻略」から来た人が、目的のページへ進めるようにする。
+const B = '/crescent-isle';
+const groups: { title: string; items: { href: string; name: string; text: string }[] }[] = [
+  {
+    title: '進め方',
+    items: [
+      { href: `${B}/leveling/`,    name: 'レベリングのすすめ',     text: 'ナレッジレベルとサポートジョブの上げ方、毎週の攻略手帳。' },
+      { href: `${B}/story/`,       name: 'ストーリー一覧（南征編）', text: 'クエストの受注場所と進行条件。' },
+      { href: `${B}/story-north/`, name: 'ストーリー一覧（北征編）', text: 'クエストの受注場所と進行条件、魔道通路の位置。' },
+    ],
+  },
+  {
+    title: 'サポートジョブと装備',
+    items: [
+      { href: `${B}/support-jobs/`, name: 'サポートジョブ一覧',     text: '全24種の入手方法、必要経験値、アクション。' },
+      { href: `${B}/gear/`,         name: '装備一覧（南征編）',     text: 'クレセントノートの入手と強化の素材。' },
+      { href: `${B}/gear-north/`,   name: '装備一覧（北征編）',     text: 'ファントムヴィジョンの入手と強化の素材。' },
+      { href: `${B}/checker/`,      name: '入手チェッカー',         text: '欲しいサポートジョブ・装備・探査記録から、足りない素材と行き先を出す。' },
+    ],
+  },
+  {
+    title: 'フィールド',
+    items: [
+      { href: `${B}/fate/`,         name: 'FATE・CE 一覧（南征編）', text: '出現場所、湧かせ条件、報酬。' },
+      { href: `${B}/fate-north/`,   name: 'FATE・CE 一覧（北征編）', text: '出現場所、湧かせ条件、報酬。' },
+      { href: `${B}/chests/`,       name: '宝箱の場所（南征編）',     text: '銀箱・銅箱とにんじんの位置を地図で。' },
+      { href: `${B}/chests-north/`, name: '宝箱の場所（北征編）',     text: '銀箱・銅箱・マジックポット宝箱の位置を地図で。' },
+      { href: `${B}/records/`,      name: '探査記録一覧',             text: '全60種の入手方法と探査地点の座標。' },
+    ],
+  },
+  {
+    title: 'フォークタワー',
+    items: [
+      { href: `${B}/tower/`,          name: 'フォークタワー：力の塔',       text: 'ボスと道中のギミック、タイムライン、報酬。' },
+      { href: `${B}/tower-north/`,    name: 'フォークタワー：魔の塔',       text: 'ノーマルのギミック、隠し宝箱、報酬。' },
+      { href: `${B}/tower-north-ex/`, name: '極フォークタワー：魔の塔',     text: '入場方法とルール、ボスと道中のギミック、報酬。' },
+    ],
+  },
+];
 ---
+
+<BaseLayout
+  title="FF14 クレセントアイル情報まとめ（南征編・北征編）"
+  description="FF14 のクレセントアイル（南征編・北征編、パッチ 7.55）の攻略情報。サポートジョブ、装備、探査記録、FATE・CE、フォークタワー（力の塔・魔の塔・極）、宝箱の場所、ナレッジレベルの上げ方をまとめています。"
+>
+  <div class="page-hero">
+    <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
+      <h1 class="text-2xl md:text-3xl font-bold text-moon-light">FF14 クレセントアイル情報まとめ</h1>
+      <p class="text-sm text-slate mt-3 leading-relaxed">
+        蜃気楼の島クレセントアイル（南征編・北征編）の攻略情報をまとめています。ゲームデータとプレイヤーの記録をもとにしています（パッチ 7.55 時点）。
+      </p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-10 max-w-6xl">
+    {groups.map(g => (
+      <section class="mb-10">
+        <h2 class="text-base font-semibold text-moon-light mb-4">{g.title}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map(it => (
+            <li>
+              <a href={it.href} class="hub-link section-card">
+                <span class="hub-name">{it.name}</span>
+                <span class="hub-text">{it.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .hub-link { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; }
+  .hub-link:hover { background: theme('colors.night.300'); border-color: theme('colors.teal.DEFAULT / 40%'); }
+  .hub-name { font-size: 0.95rem; font-weight: 600; color: theme('colors.moon.light'); }
+  .hub-text { font-size: 0.8rem; color: theme('colors.slate.DEFAULT'); line-height: 1.7; }
+</style>

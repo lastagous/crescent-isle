@@ -3,6 +3,7 @@
   // 保存はこのブラウザの localStorage だけ（サーバーには送らない）。
   import { onMount } from 'svelte';
   import { MATS, JOBS, SETS, SLOTS, GEAR, QUESTS, QUEST_ICONS, GEAR_ICONS, MY_JOBS, ROLE_LABEL, TOWER_RECOMMEND, type Need } from '../../data/checker';
+  import { RECORDS, type LoreRecord } from '../../data/records';
   import GearGrid from './GearGrid.svelte';
 
   const KEY = 'crescent-isle-checker-v1';
@@ -12,12 +13,13 @@
   type Want =
     | { key: string; kind: 'job'; ref: string }
     | { key: string; kind: GearKind; ref: string; slot: string; to: number }
-    | { key: string; kind: 'quest'; ref: string };
-  type Have = { jobs: string[]; quests: string[]; gear: Record<GearKind, Record<string, number>> };
+    | { key: string; kind: 'quest'; ref: string }
+    | { key: string; kind: 'record'; ref: string };
+  type Have = { jobs: string[]; quests: string[]; records: string[]; gear: Record<GearKind, Record<string, number>> };
 
   let wants: Want[] = [];
   let owned: Record<string, number> = {};      // 素材・通貨の数
-  let have: Have = { jobs: [], quests: [], gear: { south: {}, north: {} } };  // 持っているジョブ・済んだクエスト・装備の今の段階
+  let have: Have = { jobs: [], quests: [], records: [], gear: { south: {}, north: {} } };  // 持っているジョブ・済んだクエスト・持っている探査記録・装備の今の段階
   let exch: Record<string, number> = {};       // 交換する素材ごとに、選んだ交換方法の番号
   let myJob = '';                              // 自分のジョブ（空なら全部の装備を出す）
   let loaded = false;
@@ -28,7 +30,7 @@
   onMount(() => {
     try {
       const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-      have = { jobs: s.have?.jobs ?? [], quests: s.have?.quests ?? [], gear: { south: s.have?.gear?.south ?? {}, north: s.have?.gear?.north ?? {} } };
+      have = { jobs: s.have?.jobs ?? [], quests: s.have?.quests ?? [], records: s.have?.records ?? [], gear: { south: s.have?.gear?.south ?? {}, north: s.have?.gear?.north ?? {} } };
       // 以前の保存データ：「全部位」は部位ごとに分け、欲しいものの「今の段階」は手持ちの装備へ移す
       wants = (s.wants ?? []).flatMap((w: any) => {
         if (w.kind !== 'south' && w.kind !== 'north') return [w];
@@ -66,15 +68,16 @@
 
   // ─── 欲しいもの ───
   const TABS: { id: Want['kind']; label: string }[] = [
-    { id: 'job', label: 'サポートジョブ' }, { id: 'south', label: '装備（南征編）' },
-    { id: 'north', label: '装備（北征編）' }, { id: 'quest', label: 'ファントムウェポン' },
+    { id: 'job', label: 'サポートジョブ' }, { id: 'south', label: '南征装備' },
+    { id: 'north', label: '北征装備' }, { id: 'quest', label: 'ファントムウェポン' },
+    { id: 'record', label: '探査記録' },
   ];
   let tab: Want['kind'] = 'job';
   const MEMO_TABS = [{ id: 'mats', label: '素材・通貨' }, ...TABS];
   let memoTab = 'mats';
 
   $: isWanted = (kind: string, ref: string) => wants.some(w => w.kind === kind && w.ref === ref);
-  function toggle(kind: 'job' | 'quest', ref: string) {
+  function toggle(kind: 'job' | 'quest' | 'record', ref: string) {
     wants = isWanted(kind, ref) ? wants.filter(w => !(w.kind === kind && w.ref === ref)) : [...wants, { key: newKey(), kind, ref }];
   }
   const remove = (key: string) => (wants = wants.filter(w => w.key !== key));
@@ -93,6 +96,33 @@
     const all = open.every(sl => gearWant(kind, set, sl)?.to === to);
     for (const sl of open) all ? setTarget(kind, set, sl, to) : setTarget(kind, set, sl, to, true);
   }
+  // 表示中のタブで、まだ持っていないもの（装備は表示中のセットで、最大まで強化していない部位）を全部選ぶ。全部選ばれていれば外す
+  type Pick = { kind: Want['kind']; ref: string; slot?: string; to?: number };
+  $: gearTop = (kind: GearKind) => GEAR[kind].stages.length - 1;
+  $: rest = ((): Pick[] => {
+    if (tab === 'job') return JOBS.filter(j => !have.jobs.includes(j.id)).map(j => ({ kind: 'job', ref: j.id }));
+    if (tab === 'quest') return QUESTS.filter(q => !have.quests.includes(q.id)).map(q => ({ kind: 'quest', ref: q.id }));
+    if (tab === 'record') return RECORDS.filter(r => !have.records.includes(String(r.no))).map(r => ({ kind: 'record', ref: String(r.no) }));
+    const kind = tab, top = gearTop(kind);
+    return shownSets.flatMap(st => SLOTS.filter(sl => fromOf(kind, st.id, sl).from < top).map(sl => ({ kind, ref: st.id, slot: sl, to: top })));
+  })();
+  $: pickedOf = (p: Pick) => p.slot ? gearWant(p.kind as GearKind, p.ref, p.slot)?.to === p.to : isWanted(p.kind, p.ref);
+  $: restAllOn = rest.length > 0 && rest.every(pickedOf);
+  function pickRest() {
+    if (restAllOn) {
+      wants = wants.filter(w => !rest.some(p => p.kind === w.kind && p.ref === w.ref && (!p.slot || ('slot' in w && w.slot === p.slot))));
+      return;
+    }
+    for (const p of rest) {
+      if (pickedOf(p)) continue;
+      if (p.slot) setTarget(p.kind as GearKind, p.ref, p.slot, p.to!, true);
+      else wants = [...wants, { key: newKey(), kind: p.kind as 'job' | 'quest' | 'record', ref: p.ref }];
+    }
+  }
+  $: restLabel = restAllOn ? '全部選んだのを外す'
+    : tab === 'south' || tab === 'north' ? `残りの部位を全部${GEAR[tab].stages[gearTop(tab)]}にする`
+    : '持っていないものを全部選ぶ';
+
   $: wantState = (kind: GearKind) => (set: string, slot: string, i: number): '' | 'on' | 'done' =>
     i <= fromOf(kind, set, slot).from ? 'done' : gearWant(kind, set, slot)?.to === i ? 'on' : '';
 
@@ -113,6 +143,20 @@
   const toggleList = (list: string[], id: string) => (list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
   const toggleHaveJob = (id: string) => (have = { ...have, jobs: toggleList(have.jobs, id) });
   const toggleHaveQuest = (id: string) => (have = { ...have, quests: toggleList(have.quests, id) });
+  const toggleHaveRecord = (id: string) => (have = { ...have, records: toggleList(have.records, id) });
+
+  // ─── 探査記録 ───
+  const REC_REGIONS = [{ id: 'south', label: '南征編（No.01〜30）', tower: '力の塔' }, { id: 'north', label: '北征編（No.31〜60）', tower: '魔の塔' }] as const;
+  const recOf = (ref: string) => RECORDS.find(r => String(r.no) === ref);
+  const recNo = (r: LoreRecord) => `No.${String(r.no).padStart(2, '0')}`;
+  const recTower = (r: LoreRecord) => REC_REGIONS.find(g => g.id === r.region)!.tower;
+  const recHow = (r: LoreRecord) => ({ story: 'クエスト', field: '探査地点', ce: 'CE', fate: 'FATE', tower: recTower(r) })[r.how];
+  // 入手先：探査地点は座標、それ以外は対応する CE・FATE・塔・クエスト
+  const recWhere = (r: LoreRecord) =>
+    r.how === 'field' ? `${r.region === 'south' ? '南征編' : '北征編'}の探査地点 ${r.coord}${r.note ? `（${r.note}）` : ''}`
+    : r.how === 'ce' ? `${r.source}でまれに出る`
+    : r.how === 'tower' ? `フォークタワー：${recTower(r)}の${r.source}`
+    : r.source ?? '';
 
   const jobCost = (j: typeof JOBS[number]) => j.ce ? 'CE でソウルシャード'
     : j.need.map(n => `${{ silver: '銀貨', gold: '金貨', whitesilver: '白銀貨', platinum: '白金貨' }[n.id] ?? n.id} ${n.n.toLocaleString('ja-JP')}`).join('');
@@ -122,16 +166,19 @@
   function label(w: Want) {
     if (w.kind === 'job') return JOBS.find(j => j.id === w.ref)?.name ?? '';
     if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.name.replace('ファントムウェポン：', '') ?? '';
+    if (w.kind === 'record') { const r = recOf(w.ref); return r ? `探査記録 ${recNo(r)} ${r.name}` : ''; }
     return `${w.kind === 'south' ? 'クレセントノート' : 'ファントムヴィジョン'} ${SETS.find(s => s.id === w.ref)?.name}・${w.slot}`;
   }
   function wantIcons(w: Want): string[] {
     if (w.kind === 'job') return [`${BASE}/icons/support-jobs/${w.ref}.png`];
     if (w.kind === 'quest') return QUEST_ICONS[w.ref] ?? [];
+    if (w.kind === 'record') return [recOf(w.ref)?.icon ?? ''];
     return [gearIcon(w.kind, w.ref, w.slot)];
   }
   // 選んだものの状態：手持ちで足りていれば「持っている」
   $: doneOf = (w: Want) => w.kind === 'job' ? have.jobs.includes(w.ref)
     : w.kind === 'quest' ? have.quests.includes(w.ref)
+    : w.kind === 'record' ? have.records.includes(w.ref)
     : fromOf(w.kind, w.ref, w.slot).from >= w.to;
 
   // ─── 必要数の計算 ───
@@ -139,12 +186,14 @@
     if (doneOf(w)) return [];
     if (w.kind === 'job') return JOBS.find(j => j.id === w.ref)?.need ?? [];
     if (w.kind === 'quest') return QUESTS.find(q => q.id === w.ref)?.need ?? [];
+    if (w.kind === 'record') return [];
     const out: Need[] = [];
     for (let s = fromOf(w.kind, w.ref, w.slot).from; s < w.to; s++) for (const n of GEAR[w.kind].step[s]) out.push({ id: n.id, n: n.n });
     return out;
   }
 
   $: shards = (doOf => wants.filter(w => w.kind === 'job' && !doOf(w)).map(w => JOBS.find(j => j.id === w.ref)).filter(j => j?.ce))(doneOf);
+  $: wantRecords = (doOf => wants.filter(w => w.kind === 'record' && !doOf(w)).map(w => recOf(w.ref)!).filter(Boolean).sort((a, b) => a.no - b.no))(doneOf);
 
   $: result = (() => {
     void have; void doneOf;
@@ -175,13 +224,13 @@
   }
   function clearAll() {
     if (confirm('欲しいものと手持ちのメモをすべて消します。よろしいですか')) {
-      wants = []; owned = {}; exch = {}; have = { jobs: [], quests: [], gear: { south: {}, north: {} } };
+      wants = []; owned = {}; exch = {}; have = { jobs: [], quests: [], records: [], gear: { south: {}, north: {} } };
     }
   }
   const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z';
 </script>
 
-<div class="grid lg:grid-cols-2 gap-6 items-start">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
   <!-- 欲しいもの -->
   <section class="section-card">
     <h2 class="text-base font-semibold text-moon-light mb-2">自分のジョブ</h2>
@@ -198,6 +247,9 @@
       {#each TABS as t}
         <button role="tab" aria-selected={tab === t.id} class:active={tab === t.id} on:click={() => (tab = t.id)}>{t.label}</button>
       {/each}
+    </div>
+    <div class="tab-tools">
+      <button class="pick-rest" disabled={!rest.length} on:click={pickRest}>{restLabel}</button>
     </div>
 
     {#if tab === 'job'}
@@ -219,6 +271,19 @@
     {:else if tab === 'south' || tab === 'north'}
       <GearGrid kind={tab} sets={shownSets} state={wantState(tab)}
         pick={(set, sl, i) => setTarget(tab, set, sl, i)} pickAll={(set, i) => setTargetAll(tab, set, i)} />
+    {:else if tab === 'record'}
+      {#each REC_REGIONS as g}
+        <h3 class="rec-head">{g.label}</h3>
+        <div class="tile-grid">
+          {#each RECORDS.filter(r => r.region === g.id) as r (r.no)}
+            <button class="tile" class:on={isWanted('record', String(r.no))} class:done={have.records.includes(String(r.no))} disabled={have.records.includes(String(r.no))}
+              aria-pressed={isWanted('record', String(r.no))} on:click={() => toggle('record', String(r.no))}>
+              <img src={r.icon} alt="" class="tile-icon" />
+              <span class="tile-text"><span class="tile-name">{recNo(r)} {r.name}</span><span class="tile-sub">{have.records.includes(String(r.no)) ? '持っている' : recHow(r)}</span></span>
+            </button>
+          {/each}
+        </div>
+      {/each}
     {:else}
       <div class="tile-grid">
         {#each QUESTS as q (q.id)}
@@ -264,7 +329,7 @@
     <h2 class="text-base font-semibold text-moon-light mb-4">
       足りないもの{#if result.length}<span class="count">{shortCount} 種類</span>{/if}
     </h2>
-    {#if !result.length && !shards.length}
+    {#if !result.length && !shards.length && !wantRecords.length}
       <p class="text-sm text-slate">欲しいものを選ぶと、ここに出ます。</p>
     {:else}
       <ul class="result-list">
@@ -276,6 +341,15 @@
               <span class="res-num">1 個</span>
             </div>
             <p class="where">CE「{j?.ce?.name}」でまれに出る</p>
+          </li>
+        {/each}
+        {#each wantRecords as r (r.no)}
+          <li class="short">
+            <div class="res-head">
+              <img src={r.icon} alt="" class="mat-icon" />
+              <span class="res-name">探査記録 {recNo(r)} {r.name}</span>
+            </div>
+            <p class="where">{recWhere(r)}{#if r.how === 'field'}　<a href={`${BASE}/records/#sec-${r.region}-field`} class="rec-link">地図で見る</a>{/if}</p>
           </li>
         {/each}
         {#each result as r (r.m.id)}
@@ -350,6 +424,19 @@
       <GearGrid kind={memoTab} sets={shownSets} state={haveState(memoTab)} verb="で持っている"
         pick={(set, sl, i) => setHave(memoTab, set, sl, i)} pickAll={(set, i) => setHaveAll(memoTab, set, i)} />
     </div>
+  {:else if memoTab === 'record'}
+    <p class="memo-lead">持っている探査記録を押してください。</p>
+    {#each REC_REGIONS as g}
+      <h3 class="rec-head">{g.label}</h3>
+      <div class="tile-grid">
+        {#each RECORDS.filter(r => r.region === g.id) as r (r.no)}
+          <button class="tile" class:on={have.records.includes(String(r.no))} aria-pressed={have.records.includes(String(r.no))} on:click={() => toggleHaveRecord(String(r.no))}>
+            <img src={r.icon} alt="" class="tile-icon" />
+            <span class="tile-text"><span class="tile-name">{recNo(r)} {r.name}</span></span>
+          </button>
+        {/each}
+      </div>
+    {/each}
   {:else}
     <p class="memo-lead">済んだクエストを押してください。</p>
     <div class="tile-grid">
@@ -370,8 +457,12 @@
   .want-list li.done { color: theme('colors.slate.DEFAULT'); }
   .memo-lead { font-size: 0.78rem; color: theme('colors.slate.DEFAULT'); margin-bottom: 12px; }
   .memo-gear { max-width: 560px; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid theme('colors.night.300'); margin-bottom: 16px; }
-  .tabs button { padding: 8px 12px; font-size: 0.8rem; color: theme('colors.slate.DEFAULT'); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs { display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-bottom: 1px solid theme('colors.night.300'); margin-bottom: 16px; }
+  .tabs button { flex-shrink: 0; white-space: nowrap; padding: 8px; font-size: 0.8rem; color: theme('colors.slate.DEFAULT'); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab-tools { display: flex; justify-content: flex-end; margin: -8px 0 12px; }
+  .pick-rest { padding: 4px 12px; font-size: 0.75rem; color: theme('colors.moon.dim'); border: 1px solid theme('colors.night.300'); border-radius: 6px; }
+  .pick-rest:hover:not(:disabled) { background: theme('colors.night.200'); color: theme('colors.moon.DEFAULT'); }
+  .pick-rest:disabled { opacity: 0.4; cursor: default; }
   .tabs button:hover { color: theme('colors.moon.DEFAULT'); }
   .tabs button.active { color: theme('colors.moon.light'); border-bottom-color: theme('colors.teal.DEFAULT'); }
 
@@ -390,6 +481,9 @@
   .tile-sub { font-size: 0.68rem; color: theme('colors.slate.DEFAULT'); }
   .quest-icons { display: grid; grid-template-columns: repeat(3, 16px); flex-shrink: 0; }
   .quest-icons img { width: 16px; height: 16px; }
+  .rec-head { font-size: 0.75rem; color: theme('colors.moon.dim'); margin: 16px 0 8px; }
+  .rec-head:first-of-type { margin-top: 0; }
+  .rec-link { color: theme('colors.teal.DEFAULT'); text-decoration: underline; }
 
   .right-col { display: flex; flex-direction: column; gap: 24px; }
   .my-jobs { display: flex; flex-wrap: wrap; gap: 4px; }

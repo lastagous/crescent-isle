@@ -74,12 +74,12 @@
   <div class="container mx-auto px-4 flex items-center justify-between h-16">
 
     <!-- Logo -->
-    <span class="text-lg font-semibold text-moon-light">
-      クレセントアイル攻略サイト
-    </span>
+    <a href="/crescent-isle/" class="shrink-0 whitespace-nowrap text-base font-semibold text-moon-light hover:text-teal transition-colors">
+      FF14 クレセントアイル情報まとめ
+    </a>
 
     <!-- Desktop Nav -->
-    <nav class="hidden lg:flex items-center gap-0.5">
+    <nav class="hidden xl:flex items-center gap-0.5 ml-4">
       {#each navItems as item}
         {#if item.href}
           <!-- 直リンク -->
@@ -135,7 +135,7 @@
 
     <!-- Mobile Toggle -->
     <button
-      class="lg:hidden p-2 rounded-lg hover:bg-night-200 transition-colors text-moon"
+      class="xl:hidden p-2 rounded-lg hover:bg-night-200 transition-colors text-moon"
       on:click={() => mobileOpen = !mobileOpen}
       aria-label="メニュー"
     >
@@ -151,7 +151,7 @@
 
   <!-- Mobile Menu -->
   {#if mobileOpen}
-    <div class="lg:hidden bg-night-100 border-t border-night-line px-4 py-3">
+    <div class="xl:hidden bg-night-100 border-t border-night-line px-4 py-3">
       <nav class="grid grid-cols-2 gap-1">
         {#each navItems as item}
           {#if item.href}
@@ -222,7 +222,7 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.375rem 0.625rem;
+    padding: 0.375rem 0.5rem;
     border-radius: 0.5rem;
     font-size: 0.8rem;
     color: theme('colors.moon.dim');

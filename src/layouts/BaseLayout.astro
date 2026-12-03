@@ -9,6 +9,7 @@ export interface Props {
   description: string;
   ogImage?: string;
   ogType?: string;
+  noindex?: boolean;   // 404 など、検索結果に出したくないページ
 }
 
 const {
@@ -16,10 +17,35 @@ const {
   description,
   ogImage = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/og-default.png`,
   ogType = 'website',
+  noindex = false,
 } = Astro.props;
 
 const siteUrl   = 'https://lastagous.com';
-const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const SITE_NAME = 'FF14 クレセントアイル情報まとめ';
+const homeUrl   = `${siteUrl}/crescent-isle/`;
+// 末尾のスラッシュをそろえる（サイトマップと同じ形）
+const path      = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, siteUrl).href;
+const isHome    = canonical === homeUrl;
+const pageName  = title.split(' | ')[0];
+
+// 構造化データ：サイト、このページ、パンくず（トップ > このページ）
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${homeUrl}#website`, name: SITE_NAME, url: homeUrl, inLanguage: 'ja',
+      description: 'FF14 のクレセントアイル（南征編・北征編）の攻略情報：サポートジョブ、装備、探査記録、FATE・CE、フォークタワー、宝箱。' },
+    { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'ja',
+      isPartOf: { '@id': `${homeUrl}#website` } },
+    ...(isHome || noindex ? [] : [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: pageName, item: canonical },
+      ],
+    }]),
+  ],
+};
 ---
 
 <!DOCTYPE html>
@@ -33,8 +59,7 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
   <!-- SEO -->
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="FF14, FFXIV, クレセントアイル, 攻略, ガイド, Final Fantasy XIV" />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 
   <!-- OGP -->
   <meta property="og:type"        content={ogType} />
@@ -42,8 +67,10 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
   <meta property="og:title"       content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image"       content={`${siteUrl}${ogImage}`} />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale"      content="ja_JP" />
-  <meta property="og:site_name"   content="クレセントアイル攻略ガイド" />
+  <meta property="og:site_name"   content={SITE_NAME} />
 
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image" />
@@ -62,14 +89,7 @@ const canonical = new URL(Astro.url.pathname, siteUrl).href;
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
 
   <!-- Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "クレセントアイル攻略ガイド",
-    "url": siteUrl,
-    "description": "FF14 クレセントアイルの総合攻略ガイド",
-    "inLanguage": "ja",
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
 
 <body>
