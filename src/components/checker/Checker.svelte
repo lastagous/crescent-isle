@@ -144,6 +144,13 @@
   const toggleHaveJob = (id: string) => (have = { ...have, jobs: toggleList(have.jobs, id) });
   const toggleHaveQuest = (id: string) => (have = { ...have, quests: toggleList(have.quests, id) });
   const toggleHaveRecord = (id: string) => (have = { ...have, records: toggleList(have.records, id) });
+  // 選んだものの「入手」：手持ちのメモに入れる（装備は押した段階を今の段階にする。途中の段階も押せる）
+  function got(w: Want, stage?: number) {
+    if (w.kind === 'job') have = { ...have, jobs: [...have.jobs, w.ref] };
+    else if (w.kind === 'quest') have = { ...have, quests: [...have.quests, w.ref] };
+    else if (w.kind === 'record') have = { ...have, records: [...have.records, w.ref] };
+    else have = { ...have, gear: { ...have.gear, [w.kind]: { ...have.gear[w.kind], [gk(w.ref, w.slot)]: stage ?? w.to } } };
+  }
 
   // ─── 探査記録 ───
   const REC_REGIONS = [{ id: 'south', label: '南征編（No.01〜30）', tower: '力の塔' }, { id: 'north', label: '北征編（No.31〜60）', tower: '魔の塔' }] as const;
@@ -308,14 +315,26 @@
         {#each wants as w (w.key)}
           <li class:done={doneOf(w)}>
             <span class="want-icons" class:many={wantIcons(w).length > 1}>{#each wantIcons(w) as src}<img {src} alt="" class="want-icon" class:job={w.kind === 'job'} />{/each}</span>
-            <span class="flex-1">{label(w)}</span>
-            {#if doneOf(w)}
-              <span class="stage">持っている</span>
-            {:else if w.kind === 'south' || w.kind === 'north'}
-              <span class="stage">
-                {GEAR[w.kind].stages[fromOf(w.kind, w.ref, w.slot).from]}{#if fromOf(w.kind, w.ref, w.slot).swap}（南征から交換）{/if}
-                → {GEAR[w.kind].stages[w.to]}
+            {#if (w.kind === 'south' || w.kind === 'north') && !doneOf(w)}
+              <span class="want-body">
+                <span>{label(w)}</span>
+                <span class="stage">
+                  {GEAR[w.kind].stages[fromOf(w.kind, w.ref, w.slot).from]}{#if fromOf(w.kind, w.ref, w.slot).swap}（南征から交換）{/if}
+                  → {GEAR[w.kind].stages[w.to]}
+                </span>
               </span>
+              <span class="got-group"><span class="got-lead">入手</span>
+                {#each GEAR[w.kind].stages as st, i}{#if i > fromOf(w.kind, w.ref, w.slot).from && i <= w.to}
+                  <button class="got" title={`${st}を入手した`} on:click={() => got(w, i)}>{st}</button>
+                {/if}{/each}
+              </span>
+            {:else}
+              <span class="flex-1">{label(w)}</span>
+              {#if doneOf(w)}
+                <span class="stage">持っている</span>
+              {:else}
+                <button class="got" on:click={() => got(w)}>入手</button>
+              {/if}
             {/if}
             <button class="remove" on:click={() => remove(w.key)}>削除</button>
           </li>
@@ -526,6 +545,11 @@
   .want-icon.job { width: auto; image-rendering: pixelated; }
   .many { display: grid; grid-template-columns: repeat(3, 16px); gap: 0; }
   .many .want-icon { width: 16px; height: 16px; border-radius: 2px; }
+  .got { font-size: 0.72rem; color: theme('colors.teal.DEFAULT'); padding: 2px 8px; border: 1px solid theme('colors.teal.DEFAULT / 40%'); border-radius: 4px; }
+  .want-body { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .got-group { display: inline-flex; flex-shrink: 0; align-items: center; gap: 4px; }
+  .got-lead { font-size: 0.72rem; color: theme('colors.slate.DEFAULT'); }
+  .got:hover { background: theme('colors.teal.DEFAULT / 15%'); color: theme('colors.moon.light'); }
   .remove { font-size: 0.72rem; color: theme('colors.slate.DEFAULT'); padding: 2px 8px; border-radius: 4px; }
   .remove:hover { color: theme('colors.red.300'); background: theme('colors.night.300 / 50%'); }
 
