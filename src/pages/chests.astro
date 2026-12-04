@@ -1,4 +1,5 @@
 ---
+import LastUpdated from '../components/layout/LastUpdated.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MapViewer from '../components/ui/MapViewer.svelte';
 import { itemIconUrl } from '../data/items';
@@ -227,6 +228,7 @@ const areaLabels = [
   <div class="page-hero">
     <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
       <h1 class="text-2xl md:text-3xl font-bold text-moon-light">宝箱の配置（南征編）</h1>
+      <LastUpdated />
     </div>
   </div>
 

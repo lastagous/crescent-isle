@@ -1,0 +1,7 @@
+---
+// 見出しの下に出す「最終更新日」。日付は git のコミット日時から（src/lib/lastmod.mjs）
+import { lastmodOf } from '../../lib/lastmod.mjs';
+const d = lastmodOf(Astro.url.pathname);
+const text = d && new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+---
+{d && <p class="text-xs text-slate mt-2">最終更新日：<time datetime={d.toISOString()}>{text}</time></p>}

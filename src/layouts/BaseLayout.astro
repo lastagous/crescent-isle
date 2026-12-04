@@ -2,6 +2,7 @@
 import { palette } from '../styles/palette.mjs';
 import Header from '../components/layout/Header.svelte';
 import Footer from '../components/layout/Footer.astro';
+import { lastmodOf } from '../lib/lastmod.mjs';
 import '../styles/global.css';
 
 export interface Props {
@@ -28,6 +29,7 @@ const path      = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Ast
 const canonical = new URL(path, siteUrl).href;
 const isHome    = canonical === homeUrl;
 const pageName  = title.split(' | ')[0];
+const modified  = noindex ? undefined : lastmodOf(Astro.url.pathname);
 
 // 構造化データ：サイト、このページ、パンくず（トップ > このページ）
 const jsonLd = {
@@ -36,6 +38,7 @@ const jsonLd = {
     { '@type': 'WebSite', '@id': `${homeUrl}#website`, name: SITE_NAME, url: homeUrl, inLanguage: 'ja',
       description: 'FF14 のクレセントアイル（南征編・北征編）の攻略情報：サポートジョブ、装備、探査記録、FATE・CE、フォークタワー、宝箱。' },
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: 'ja',
+      ...(modified ? { dateModified: modified.toISOString() } : {}),
       isPartOf: { '@id': `${homeUrl}#website` } },
     ...(isHome || noindex ? [] : [{
       '@type': 'BreadcrumbList',

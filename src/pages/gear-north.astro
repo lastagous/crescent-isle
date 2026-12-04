@@ -1,4 +1,5 @@
 ---
+import LastUpdated from '../components/layout/LastUpdated.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { palette, tw } from '../styles/palette.mjs';
 import { itemIconUrl } from '../data/items';
@@ -117,6 +118,7 @@ const levels = [
   <div class="page-hero">
     <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
       <h1 class="text-2xl md:text-3xl font-bold text-moon-light">装備一覧（北征編）</h1>
+      <LastUpdated />
     </div>
   </div>
 

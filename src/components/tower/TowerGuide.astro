@@ -1,4 +1,5 @@
 ---
+import LastUpdated from '../layout/LastUpdated.astro';
 // フォークタワー（力の塔・魔の塔・極魔の塔）共通のページ部品。
 // 方針: ギミックの「何が起きるか」だけを載せ、攻略のやり方（割り当て・マーカー・安全地帯の取り方・担当ジョブ）は載せない。
 //       攻略法は時期や募集によって変わるため（2026-12-01 本人の指示）。
@@ -63,6 +64,7 @@ const rich = (text: string) => withJobs(text).replace(/\(\(([^)]+)\)\)/g, (_, na
   <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
     <h1 class="text-2xl md:text-3xl font-bold text-moon-light">{title}</h1>
     <p class="text-xs text-slate mt-2">{lead}</p>
+    <LastUpdated />
   </div>
 </div>
 
