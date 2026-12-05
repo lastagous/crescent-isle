@@ -3,7 +3,7 @@
   import { palette, tw } from '../../styles/palette.mjs';
   import FateTimer from './FateTimer.svelte';
 
-  /** @type {{ id: string; x: number; y: number; label: string; type: 'chest'|'copper'|'pot'|'carrot'|'aetheryte'|'fate'|'fate_pot'|'ce'|'ce_multi'|'record'; desc?: string }[]} */
+  /** @type {{ id: string; x: number; y: number; label: string; type: 'chest'|'copper'|'pot_north'|'pot_south'|'pot_second'|'carrot'|'aetheryte'|'fate'|'fate_pot'|'ce'|'ce_multi'|'record'; desc?: string }[]} */
   export let markers = [];
   export let mapWidth  = 800;
   export let mapHeight = 600;
@@ -13,6 +13,8 @@
   export let mapSrc = '';
   export let mapMaxHeight = '';
   export let showTimer = false;
+  /** @type {'south'|'north'} */
+  export let timerRegion = 'south';
   export let showPanel = true;
   /** @type {{ id: string; color: string; label: string; icon?: string; points: string }[]} */
   export let zones = [];
@@ -20,7 +22,10 @@
   const ICONS = {
     chest:     { icon: '/crescent-isle/icons/chest.png',     color: tw.blue[400], label: '銀箱' },
     copper:    { icon: '/crescent-isle/icons/copper.png',    color: tw.red[400], label: '銅箱' },
-    pot:       { icon: '/crescent-isle/icons/pot.png',       color: palette.teal.DEFAULT, label: 'マジックポット' },
+    // ポット宝箱はどのポット FATE の宝箱かで出る場所が分かれる（南征編・北征編とも）
+    pot_north:  { icon: '/crescent-isle/icons/pot.png',      color: palette.gold.DEFAULT, label: 'ポット宝箱（北側FATE）', ring: true },
+    pot_south:  { icon: '/crescent-isle/icons/pot.png',      color: tw.blue[500], label: 'ポット宝箱（南側FATE）', ring: true },
+    pot_second: { icon: '/crescent-isle/icons/pot.png',      color: tw.amber[800], label: 'ポット宝箱（セカンドチャンス）', ring: true },
     carrot:    { icon: '/crescent-isle/icons/carrot.png',    color: tw.orange[500], label: 'にんじん' },
     aetheryte: { icon: '/crescent-isle/icons/aetheryte.png', color: tw.violet[400], label: 'エーテライト' },
     fate:      { icon: '/crescent-isle/icons/060722.png',    color: tw.green[400], label: '通常FATE' },
@@ -294,6 +299,11 @@
                   pointer-events="none"
                 />
               {/if}
+              {#if info.ring}
+                <!-- 同じアイコンを使う種類を見分けるための下地の色 -->
+                <circle r={half * 0.6} fill={info.color} fill-opacity="0.85"
+                  stroke={palette.night.DEFAULT} stroke-width="1.5" pointer-events="none" />
+              {/if}
               <g
                 class="marker"
                 class:active={hoverId === m.id}
@@ -375,7 +385,7 @@
     {#if showTimer}
       <div class="timer-divider"></div>
       <div class="timer-wrap">
-        <FateTimer />
+        <FateTimer region={timerRegion} />
       </div>
     {/if}
 
@@ -413,11 +423,13 @@
   .map-canvas {
     position: relative;
     display: block;
+    align-self: center; /* 右の欄が地図より高いとき、地図を上下の中央に置く */
     flex: 1;
     min-width: 0;
     overflow: hidden;
   }
   .fullscreen .map-canvas {
+    align-self: stretch;
     height: 100%;
     max-height: none;
     width: auto;

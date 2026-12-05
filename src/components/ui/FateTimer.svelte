@@ -1,8 +1,15 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
 
+  /** 南征編と北征編で湧く時刻がずれる（南征：残り170分から、北征：残り160分から。どちらも北側が先で30分おきに交互） */
+  /** @type {'south'|'north'} */
+  export let region = 'south';
+
   const INTERVAL_MS = 30 * 60 * 1000; // 30分
-  const STORAGE_KEY = 'crescent-fate-timer-v1';
+  // 南征編は以前からのキーを使い続ける（記録を消さないため）
+  const STORAGE_KEY = region === 'north' ? 'crescent-fate-timer-north-v1' : 'crescent-fate-timer-v1';
+  const FIRST = region === 'north' ? 160 : 170;
+  const SCHEDULE = Array.from({ length: 6 }, (_, i) => ({ min: FIRST - i * 30, side: i % 2 === 0 ? 'north' : 'south' }));
 
   let lastTime  = /** @type {number|null} */ (null);
   let lastSide  = /** @type {'north'|'south'|null} */ (null);
@@ -104,12 +111,9 @@
         <tr><th>残り時間</th><th>湧きサイド</th></tr>
       </thead>
       <tbody>
-        <tr><td>170分</td><td><span class="side side-north">北側</span></td></tr>
-        <tr><td>140分</td><td><span class="side side-south">南側</span></td></tr>
-        <tr><td>110分</td><td><span class="side side-north">北側</span></td></tr>
-        <tr><td> 80分</td><td><span class="side side-south">南側</span></td></tr>
-        <tr><td> 50分</td><td><span class="side side-north">北側</span></td></tr>
-        <tr><td> 20分</td><td><span class="side side-south">南側</span></td></tr>
+        {#each SCHEDULE as r}
+          <tr><td>{r.min}分</td><td><span class="side side-{r.side}">{LABEL[r.side]}</span></td></tr>
+        {/each}
       </tbody>
     </table>
     <div class="tip-warn">新島の場合は＋そのプレイヤーが現地にいるか確認</div>

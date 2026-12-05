@@ -7,6 +7,7 @@ import MapViewer from '../components/ui/MapViewer.svelte';
 // 銀箱・銅箱・ポット宝箱・にんじんの座標: クレセント・コンパス 北征編（https://north-compass.herpa-games.com/）の掲載データ。
 //   同ツールの出典: Game8（https://game8.jp/ff14/694492 ほか）、Icy Veins（Infi 氏作成マップ）、FFXIV Community Wiki、lynn.pet。
 //   座標はおおよその目安（同ツールの注記どおり）。宝箱の出現地点はゲームのクライアントデータに含まれない。
+// ポット宝箱の区分とセカンドチャンス: https://game8.jp/ff14/694493
 // 中身: https://game8.jp/ff14/696125 ・ https://game8.jp/ff14/694493 ・ https://game8.jp/ff14/696429（北征編の目玉アイテム）
 // 魔道通路: ゲームデータ（MapMarker 741）
 
@@ -88,7 +89,10 @@ const copperData = [
   { gx: 15.7, gy: 24.0, under: true },
   { gx: 25.9, gy: 39.8 },
 ];
-const potData = [
+// ポット宝箱：どちらのポット FATE で当選したかで出る場所が違う（Game8 の地図・クレセント・コンパスの区分）
+//   北側FATE＝「隠されのマジックポット」（クリムゾン・グレムリン）、南側FATE＝「飛ばされのマジックポット」（グレート・ファン）
+//   セカンドチャンス＝1つ目を開けたあとにたまに起きる2回目の宝探し
+const potNorthData = [
   { gx: 30.4, gy: 3.0 },
   { gx: 28.0, gy: 3.7 },
   { gx: 16.5, gy: 4.2 },
@@ -118,6 +122,60 @@ const potData = [
   { gx: 32.5, gy: 24.4 },
   { gx: 39.4, gy: 24.7 },
   { gx: 35.9, gy: 26.8 },
+];
+const potSouthData = [
+  { gx: 9.8, gy: 7.2 },
+  { gx: 14.9, gy: 9.0 },
+  { gx: 4.8, gy: 9.7 },
+  { gx: 2.0, gy: 11.0 },
+  { gx: 6.6, gy: 11.6 },
+  { gx: 9.0, gy: 12.5 },
+  { gx: 2.3, gy: 13.0 },
+  { gx: 11.2, gy: 13.7 },
+  { gx: 4.3, gy: 15.0 },
+  { gx: 22.5, gy: 17.1 },
+  { gx: 19.3, gy: 17.3 },
+  { gx: 25.3, gy: 17.4 },
+  { gx: 23.4, gy: 19.2 },
+  { gx: 19.3, gy: 20.0 },
+  { gx: 21.2, gy: 21.1 },
+  { gx: 22.1, gy: 21.2 },
+  { gx: 19.8, gy: 21.6 },
+  { gx: 16.3, gy: 22.7 },
+  { gx: 18.1, gy: 23.6 },
+  { gx: 26.3, gy: 27.7 },
+  { gx: 25.4, gy: 28.6 },
+  { gx: 22.6, gy: 32.6 },
+  { gx: 21.5, gy: 34.0 },
+  { gx: 17.9, gy: 34.9 },
+  { gx: 21.7, gy: 37.5 },
+  { gx: 19.0, gy: 37.8 },
+  { gx: 14.7, gy: 38.8 },
+  { gx: 16.1, gy: 39.1 },
+  { gx: 25.7, gy: 39.9 },
+  { gx: 23.0, gy: 40.4 },
+];
+const potSecondData = [
+  { gx: 12.6, gy: 2.1 },
+  { gx: 11.7, gy: 2.4 },
+  { gx: 8.7, gy: 2.5 },
+  { gx: 35.6, gy: 2.6 },
+  { gx: 39.7, gy: 2.3 },
+  { gx: 39.8, gy: 3.3 },
+  { gx: 5.3, gy: 3.9 },
+  { gx: 40.4, gy: 3.9 },
+  { gx: 9.4, gy: 4.1 },
+  { gx: 34.1, gy: 4.6 },
+  { gx: 8.4, gy: 5.5 },
+  { gx: 4.1, gy: 6.0 },
+  { gx: 37.2, gy: 9.3 },
+  { gx: 35.0, gy: 10.5 },
+  { gx: 4.7, gy: 36.4 },
+  { gx: 8.8, gy: 37.8 },
+  { gx: 10.9, gy: 38.3 },
+  { gx: 9.8, gy: 38.4 },
+  { gx: 9.0, gy: 39.3 },
+  { gx: 8.2, gy: 40.3 },
 ];
 const carrotData = [
   { gx: 40.7, gy: 3.9 },
@@ -164,7 +222,9 @@ const mk = (list: P[], type: string, name: string, prefix: string) =>
 const allMarkers = [
   ...mk(silverData, 'chest', '銀箱', 's'),
   ...mk(copperData, 'copper', '銅箱', 'c'),
-  ...mk(potData, 'pot', 'マジックポット', 'p'),
+  ...mk(potNorthData, 'pot_north', 'ポット宝箱（北側FATE）', 'pn'),
+  ...mk(potSouthData, 'pot_south', 'ポット宝箱（南側FATE）', 'ps'),
+  ...mk(potSecondData, 'pot_second', 'ポット宝箱（セカンドチャンス）', 'p2'),
   ...mk(carrotData, 'carrot', 'にんじん', 'r'),
   ...aetherytes.map((a, i) => ({ id: `a${i + 1}`, type: 'aetheryte', label: a.label, desc: pos(a.gx, a.gy), ...g2p(a.gx, a.gy) })),
 ];
@@ -172,7 +232,7 @@ const allMarkers = [
 
 <BaseLayout
   title="宝箱の場所（北征編）銀箱・銅箱マップ | FF14 クレセントアイル情報まとめ"
-  description="FF14 クレセントアイル：北征編（パッチ 7.55）の銀箱8か所・銅箱60か所・マジックポット宝箱・にんじんの位置をマップで確認できます。地下の宝箱も表示します。"
+  description="FF14 クレセントアイル：北征編（パッチ 7.55）の銀箱8か所・銅箱60か所・マジックポット宝箱（北側FATE・南側FATE・セカンドチャンス）・にんじんの位置をマップで確認できます。地下の宝箱も表示します。"
 >
   <div class="page-hero">
     <div class="container mx-auto px-4 pt-10 pb-6 max-w-6xl">
@@ -195,6 +255,8 @@ const allMarkers = [
         mapAlt="クレセントアイル北部 宝箱・にんじん・魔道通路 マップ"
         mapSrc="/crescent-isle/maps/o6b2_01.png"
         mapMaxHeight="640px"
+        showTimer={true}
+        timerRegion="north"
       />
       <p class="text-xs text-slate mt-3 leading-relaxed">
         座標はおおよその目安です。「（地下）」の宝箱は、中央の島の南西にある小屋から入る地下空洞にあります（地下も地上と同じ座標で表示しています）。
@@ -220,7 +282,12 @@ const allMarkers = [
         </div>
         <div class="section-card">
           <h3 class="text-moon-light font-semibold mb-1">マジックポット</h3>
-          <p class="text-xs text-slate mb-3">ポット FATE（「隠されのマジックポット」「飛ばされのマジックポット」）で手に入るマジカルエリクサーを使うと、宝箱のある方向へ誘導されます。</p>
+          <p class="text-xs text-slate mb-3">ポット FATE をクリアすると、抽選でマジックポットが付いてきます。マジカルエリクサーを使うと宝箱のある方向へ誘導され、近くで使うと宝箱が現れます。宝箱の出る場所は、どちらの FATE かで分かれます。</p>
+          <ul class="text-xs text-slate space-y-1 mb-3">
+            <li>・北側FATE：「隠されのマジックポット」（X:26.1 Y:12.0）のあとに出る場所（29か所）</li>
+            <li>・南側FATE：「飛ばされのマジックポット」（X:11.3 Y:26.3）のあとに出る場所（30か所）</li>
+            <li>・セカンドチャンス：1つ目を開けたあと、たまに2回目の宝探しが起きたときに出る場所（20か所）。CE などに参加すると消えます</li>
+          </ul>
           <ul class="text-xs text-slate space-y-1">
             <li>・クワイエットコリブリ、ピューニィメイジ など</li>
             <li>・はずれはマテリア、マジックプリズム</li>
