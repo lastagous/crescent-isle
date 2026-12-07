@@ -30,6 +30,9 @@ const canonical = new URL(path, siteUrl).href;
 const isHome    = canonical === homeUrl;
 const pageName  = title.split(' | ')[0];
 const modified  = noindex ? undefined : lastmodOf(Astro.url.pathname);
+// 背景画像：北征編のページ（*-north*）は北部、それ以外は南部の風景
+const bgArea    = /-north/.test(Astro.url.pathname) ? 'north' : 'south';
+const bgImage   = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/bg/${bgArea}.jpg`;
 
 // 構造化データ：サイト、このページ、パンくず（トップ > このページ）
 const jsonLd = {
@@ -96,6 +99,7 @@ const jsonLd = {
 </head>
 
 <body>
+  <div class="site-bg" style={`--site-bg-image: url('${bgImage}')`} aria-hidden="true"></div>
   <Header client:load />
 
   <main class="pt-16 min-h-screen">

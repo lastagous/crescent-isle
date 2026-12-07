@@ -89,6 +89,11 @@
 
 <style>
 .toc-nav {
+  /* 背景画像を透かさない（塔のページの目次とそろえた面） */
+  padding: 0.75rem;
+  background: theme('colors.night.50');
+  border: 1px solid theme('colors.white / 7%');
+  border-radius: 0.75rem;
   font-size: 0.75rem;
   line-height: 1.4;
   overflow-y: auto;

@@ -79,7 +79,21 @@
   }
 
   .page-hero {
-    @apply relative border-b border-night-line;
+    /* タイトル帯は背景画像を透かさない */
+    @apply relative border-b border-night-line bg-night;
+  }
+
+  /* ページ全体の背景画像（公式の画面写真を加工せずに使い、地色を重ねて暗くする）。
+     background-attachment: fixed は iPhone で効かないため、固定配置の層にする。
+     地色の濃さ 88%（moon-dim の文字が 4.5:1 を保つ下限は 80%） */
+  .site-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(theme('colors.night.DEFAULT / 88%'), theme('colors.night.DEFAULT / 88%')),
+      var(--site-bg-image) center / cover no-repeat;
   }
 
   .data-table {

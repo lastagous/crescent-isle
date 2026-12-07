@@ -197,12 +197,11 @@
 </header>
 
 <style>
+  /* 背景画像を透かさない */
   header {
-    background: transparent;
+    background: theme('colors.night.DEFAULT');
   }
   header.scrolled {
-    background: theme('colors.night.DEFAULT / 95%');
-    backdrop-filter: blur(12px);
     border-bottom: 1px solid theme('colors.teal.DEFAULT / 10%');
     box-shadow: 0 4px 24px theme('colors.black / 40%');
   }
@@ -252,7 +251,7 @@
   .nav-dropdown.open .dropdown-wrap { display: block; }
   .dropdown-panel {
     min-width: 10rem;
-    background: theme('colors.night.DEFAULT / 97%');
+    background: theme('colors.night.DEFAULT');
     border: 1px solid theme('colors.teal.DEFAULT / 20%');
     border-radius: 0.5rem;
     padding: 0.375rem;
